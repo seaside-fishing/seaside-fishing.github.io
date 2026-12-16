@@ -1,0 +1,17 @@
+{
+  "name": "漁港海產店",
+  "short_name": "漁港海產店",
+  "description": "出海釣魚、經營自己的海產店的像素風休閒遊戲",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#7fcef2",
+  "theme_color": "#1f3b4d",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,272 @@
+/* 漁港海產店・安裝 App → 綁定帳號 → 開始遊戲；雲端存檔與排行榜（Firebase） */
+(() => {
+  window.SEASIDE_GATE = true;
+  const cfg = window.SEASIDE_FB;
+  const KEY = "seaside-v3", OWNER = "seaside-owner";
+  const V = "10.12.2", base = `https://www.gstatic.com/firebasejs/${V}/`;
+  const ls = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }, del(k) { try { localStorage.removeItem(k) } catch (e) {} } };
+  const params = new URLSearchParams(location.search);
+  const isStandalone = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(ua);
+  const isSafari = /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(ua);
+
+  // ---------- styles & shell ----------
+  const css = `
+#gate{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(#7fcef2,#bfe8f6 55%,#2878aa 55%,#1f5f88);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#3a2a20;overflow:auto}
+#gate[hidden]{display:none}
+#gate .card{width:min(420px,100%);background:#fffaf0;border:3px solid #3a2a20;border-radius:20px;padding:20px 18px;box-shadow:0 10px 0 #0003;text-align:center}
+#gate img.logo{width:84px;height:84px;border-radius:20px;border:3px solid #3a2a20;image-rendering:pixelated;display:block;margin:0 auto 8px}
+#gate h1{font-size:24px;margin:4px 0 2px;letter-spacing:.04em}
+#gate .sub{color:#7a6a5a;font-size:14px;margin:0 0 14px}
+#gate .steps{display:flex;justify-content:center;gap:6px;margin:0 0 14px;font-size:12px;font-weight:700}
+#gate .steps span{padding:3px 10px;border-radius:999px;background:#efe4cc;color:#8a7a6a}
+#gate .steps span.on{background:#ffd34d;color:#3a2a20}
+#gate .steps span.ok{background:#cdeccd;color:#2f6a3a}
+#gate button.b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:3px solid #3a2a20;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin:8px 0;background:#fff;color:#3a2a20;font-family:inherit;box-shadow:0 4px 0 #0002}
+#gate button.b.pri{background:#ff6f59;color:#fff}
+#gate button.b.yel{background:#ffd34d}
+#gate button.b:disabled{opacity:.55;cursor:default}
+#gate .or{display:flex;align-items:center;gap:8px;color:#9a8a7a;font-size:12px;margin:10px 0}
+#gate .or:before,#gate .or:after{content:"";flex:1;height:1.5px;background:#e6d6b6}
+#gate input{width:100%;box-sizing:border-box;min-height:46px;border:2.5px solid #3a2a20;border-radius:12px;padding:8px 12px;font-size:16px;margin:5px 0;font-family:inherit;background:#fff}
+#gate .row{display:flex;gap:8px}#gate .row button{flex:1}
+#gate .link{background:none;border:0;color:#1f6f9f;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px;font-family:inherit}
+#gate .msg{min-height:18px;font-size:13px;color:#c0392b;margin:6px 0 0}
+#gate .msg.ok{color:#2f8a4a}
+#gate ol{text-align:left;font-size:15px;line-height:1.6;padding-left:22px;margin:6px 0 10px}
+#gate ol b{color:#c0392b}
+#gate .note{font-size:12px;color:#8a7a6a;margin-top:10px}
+#gate .spin{width:34px;height:34px;border:4px solid #e6d6b6;border-top-color:#ff6f59;border-radius:50%;margin:16px auto;animation:gs 1s linear infinite}
+@keyframes gs{to{transform:rotate(1turn)}}
+@media (max-height:520px) and (orientation:landscape){#gate .card{padding:12px 16px;width:min(560px,100%)}#gate img.logo{width:54px;height:54px;margin-bottom:4px}#gate h1{font-size:19px}#gate .sub{margin-bottom:8px}#gate button.b{min-height:42px;margin:5px 0}#gate input{min-height:40px}#gate .steps{margin-bottom:8px}}
+`;
+  const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  let gate;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function show(stepIdx, inner) {
+    if (!gate) { gate = document.createElement("div"); gate.id = "gate"; document.body.appendChild(gate) }
+    const S = ["安裝 App", "綁定帳號", "開始玩"];
+    gate.hidden = false;
+    gate.innerHTML = `<div class="card"><img class="logo" src="icons/icon-192.png" alt=""><h1>漁港海產店</h1><p class="sub">出海釣魚，經營自己的海產店</p>
+<div class="steps">${S.map((s, i) => `<span class="${i < stepIdx ? "ok" : i === stepIdx ? "on" : ""}">${i < stepIdx ? "✓ " : ""}${s}</span>`).join("")}</div>${inner}</div>`;
+  }
+  const hide = () => { if (gate) gate.hidden = true };
+
+  // ---------- step 1: install ----------
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if (stage === "install") renderInstall() });
+  window.addEventListener("appinstalled", () => { if (stage === "install") renderInstalled() });
+  let stage = "";
+  function renderInstall() {
+    stage = "install";
+    let body;
+    if (inApp) {
+      body = `<p>你現在是在 LINE、Facebook 等 App 裡面開啟的，沒辦法安裝。</p><ol><li>點右上角的 <b>⋯</b> 或分享按鈕</li><li>選 <b>用瀏覽器開啟</b>（iPhone 選 Safari，Android 選 Chrome）</li></ol><button class="b yel" id="gCopy">複製遊戲網址</button>`;
+    } else if (isIOS) {
+      body = isSafari
+        ? `<p>這個遊戲要先安裝到主畫面才能玩：</p><ol><li>點下方工具列的 <b>分享</b> 按鈕（方框加向上箭頭）</li><li>往下滑，選 <b>加入主畫面</b></li><li>按右上角 <b>新增</b>，再從主畫面的「漁港海產店」圖示打開</li></ol>`
+        : `<p>iPhone／iPad 請用 <b>Safari</b> 開啟這個網址，才能安裝到主畫面。</p><button class="b yel" id="gCopy">複製遊戲網址</button>`;
+    } else if (deferred) {
+      body = `<p>這個遊戲要先安裝成 App 才能玩，安裝後可以從桌面或主畫面直接打開。</p><button class="b pri" id="gInstall">📲 安裝遊戲 App</button>`;
+    } else {
+      body = `<p>這個遊戲要先安裝成 App 才能玩。</p><ol><li>Android：用 <b>Chrome</b> 開啟，點右上角 <b>⋮</b> → <b>安裝應用程式</b>（或「加到主畫面」）</li><li>電腦：用 <b>Chrome</b> 或 <b>Edge</b> 開啟，點網址列右邊的 <b>安裝</b> 圖示</li><li>Mac Safari：選單 <b>檔案</b> → <b>加入 Dock</b></li></ol><p class="note">安裝完成後，從桌面或主畫面的「漁港海產店」圖示打開。</p>`;
+    }
+    show(0, body);
+    const ins = document.getElementById("gInstall");
+    if (ins) ins.onclick = async () => { ins.disabled = true; deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; if (r && r.outcome === "accepted") renderInstalled(); else renderInstall() };
+    const cp = document.getElementById("gCopy");
+    if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname); cp.textContent = "已複製，貼到瀏覽器打開" } catch (e) { cp.textContent = location.origin + location.pathname } };
+  }
+  function renderInstalled() {
+    stage = "installed";
+    show(1, `<p>✅ 安裝好了！</p><p>請到桌面或主畫面，點 <b>漁港海產店</b> 圖示打開遊戲，接著綁定帳號就能開始玩。</p><p class="note">可以關掉這個瀏覽器分頁了。</p>`);
+  }
+
+  // ---------- Firebase ----------
+  let fb = null, user = null;
+  async function boot() {
+    if (fb) return fb;
+    const [app, auth, fs] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
+    const a = app.initializeApp(cfg);
+    const au = auth.getAuth(a); au.languageCode = "zh-TW";
+    fb = { auth, fs, au, db: fs.getFirestore(a) };
+    return fb;
+  }
+
+  // ---------- step 2: sign in ----------
+  const ERR = {
+    "auth/invalid-email": "Email 格式不正確", "auth/missing-password": "請輸入密碼", "auth/weak-password": "密碼至少要 6 個字元",
+    "auth/email-already-in-use": "這個 Email 已經註冊過了，請直接登入", "auth/invalid-credential": "Email 或密碼不正確",
+    "auth/wrong-password": "Email 或密碼不正確", "auth/user-not-found": "找不到這個帳號，請先註冊", "auth/too-many-requests": "嘗試太多次了，請稍後再試",
+    "auth/popup-closed-by-user": "登入視窗被關掉了，請再試一次", "auth/cancelled-popup-request": "請再按一次", "auth/network-request-failed": "網路連線有問題，請檢查網路",
+    "auth/popup-blocked": "登入視窗被擋住了，請改用 Email 登入", "auth/operation-not-supported-in-this-environment": "這裡不支援 Google 登入，請改用 Email"
+  };
+  const errMsg = e => ERR[e && e.code] || ("登入失敗：" + ((e && e.code) || "請再試一次"));
+  function renderLogin(msg) {
+    stage = "login";
+    show(1, `<p style="margin:0 0 6px">先綁定帳號，換手機也能接著玩，還能上排行榜。</p>
+<button class="b" id="gGoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>用 Google 帳號綁定</button>
+<div class="or">或用 Email</div>
+<input id="gEmail" type="email" autocomplete="email" placeholder="Email" inputmode="email">
+<input id="gPass" type="password" autocomplete="current-password" placeholder="密碼（至少 6 個字元）">
+<div class="row"><button class="b pri" id="gIn">登入</button><button class="b yel" id="gUp">註冊新帳號</button></div>
+<button class="link" id="gForgot">忘記密碼？</button>
+<p class="msg" id="gMsg">${esc(msg || "")}</p>`);
+    const M = (t, ok) => { const m = document.getElementById("gMsg"); m.textContent = t; m.className = "msg" + (ok ? " ok" : "") };
+    const busy = b => gate.querySelectorAll("button").forEach(x => x.disabled = b);
+    document.getElementById("gGoogle").onclick = async () => {
+      busy(true); M("");
+      try { const { auth, au } = await boot(); const p = new auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); await auth.signInWithPopup(au, p) }
+      catch (e) {
+        if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) {
+          try { const { auth, au } = await boot(); await auth.signInWithRedirect(au, new auth.GoogleAuthProvider()); return } catch (e2) { M(errMsg(e2)) }
+        } else M(errMsg(e));
+        busy(false);
+      }
+    };
+    const creds = () => [document.getElementById("gEmail").value.trim(), document.getElementById("gPass").value];
+    document.getElementById("gIn").onclick = async () => { const [em, pw] = creds(); busy(true); M(""); try { const { auth, au } = await boot(); await auth.signInWithEmailAndPassword(au, em, pw) } catch (e) { M(errMsg(e)); busy(false) } };
+    document.getElementById("gUp").onclick = async () => { const [em, pw] = creds(); busy(true); M(""); try { const { auth, au } = await boot(); await auth.createUserWithEmailAndPassword(au, em, pw) } catch (e) { M(errMsg(e)); busy(false) } };
+    document.getElementById("gForgot").onclick = async () => { const [em] = creds(); if (!em) { M("請先在上面輸入你的 Email"); return } try { const { auth, au } = await boot(); await auth.sendPasswordResetEmail(au, em); M("已寄出重設密碼的信，請到信箱查看", true) } catch (e) { M(errMsg(e)) } };
+  }
+
+  // ---------- step 3: load save & start ----------
+  let started = false, lastSave = 0, saveTimer = null, lastBoard = 0, boardTimer = null, nick = "";
+  const clean = s => String(s || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 12);
+  const defaultNick = u => clean((u.displayName || (u.email || "").split("@")[0] || "漁夫" + u.uid.slice(0, 4)));
+
+  async function startFor(u) {
+    stage = "loading";
+    show(2, `<div class="spin"></div><p>正在讀取你的雲端存檔…</p>`);
+    const { fs, db } = await boot();
+    let cloud = null, boardDoc = null;
+    try { const s = await fs.getDoc(fs.doc(db, "saves", u.uid)); if (s.exists()) cloud = s.data() } catch (e) { console.warn(e) }
+    try { const b = await fs.getDoc(fs.doc(db, "board", u.uid)); if (b.exists()) boardDoc = b.data() } catch (e) {}
+    nick = clean(boardDoc && boardDoc.name) || defaultNick(u);
+    const owner = ls.get(OWNER);
+    let local = null; try { local = JSON.parse(ls.get(KEY) || "null") } catch (e) {}
+    if (owner !== u.uid) local = null; // 別人的本機進度不沿用
+    let cs = null; try { cs = cloud && cloud.data ? JSON.parse(cloud.data) : null } catch (e) {}
+    const pick = (cs && (!local || (cs.savedAt || 0) >= (local.savedAt || 0))) ? cs : local;
+    if (pick) ls.set(KEY, JSON.stringify(pick)); else ls.del(KEY);
+    ls.set(OWNER, u.uid);
+    hide();
+    if (!started) { started = true; window.SEASIDE_START && window.SEASIDE_START() }
+    setTimeout(() => pushAll(true), 4000);
+  }
+
+  async function pushSave(force) {
+    if (!user) return;
+    const now = Date.now();
+    if (!force && now - lastSave < 15000) { if (!saveTimer) saveTimer = setTimeout(() => { saveTimer = null; pushSave(true) }, 15000 - (now - lastSave)); return }
+    lastSave = now;
+    try { const raw = ls.get(KEY); if (!raw) return; const { fs, db } = await boot(); await fs.setDoc(fs.doc(db, "saves", user.uid), { data: raw, at: fs.serverTimestamp() }) } catch (e) { console.warn("save push", e) }
+  }
+  async function pushBoard(force) {
+    if (!user) return;
+    const now = Date.now();
+    if (!force && now - lastBoard < 30000) { if (!boardTimer) boardTimer = setTimeout(() => { boardTimer = null; pushBoard(true) }, 30000 - (now - lastBoard)); return }
+    lastBoard = now;
+    try {
+      const st = window.__seaside?.stats?.(); if (!st) return;
+      const { fs, db } = await boot();
+      await fs.setDoc(fs.doc(db, "board", user.uid), { name: nick || "漁夫", fish: st.fish | 0, earned: st.earned | 0, lv: Math.min(200, st.lv | 0), day: st.day | 0, look: String(st.look || "straw").slice(0, 20), ts: fs.serverTimestamp() });
+    } catch (e) { console.warn("board push", e) }
+  }
+  const pushAll = force => { pushSave(force); pushBoard(force) };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { pushSave(true) } });
+
+  // ---------- leaderboard UI ----------
+  const lcss = `
+#lbModal{position:fixed;inset:0;z-index:8000;display:grid;place-items:center;background:#10303f99;padding:12px}
+#lbModal[hidden]{display:none}
+#lbModal .lb{background:#fffaf0;border:3px solid #3a2a20;border-radius:18px;width:min(460px,100%);max-height:min(640px,100%);display:flex;flex-direction:column;overflow:hidden;color:#3a2a20;box-shadow:0 10px 30px #0005}
+#lbModal header{display:flex;align-items:center;gap:8px;padding:12px 14px 6px}
+#lbModal h2{margin:0;font-size:18px;flex:1}
+#lbModal .x{border:2px solid #3a2a20;background:#fff;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}
+#lbModal .tabs{display:flex;gap:6px;padding:4px 14px 8px}
+#lbModal .tabs button{flex:1;border:2px solid #3a2a20;background:#fff;border-radius:999px;padding:6px 4px;font-weight:700;cursor:pointer;font-size:13px;color:#3a2a20}
+#lbModal .tabs button[aria-pressed=true]{background:#ffd34d}
+#lbModal ol{list-style:none;margin:0;padding:0 14px;overflow:auto;flex:1}
+#lbModal li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;margin-bottom:5px;background:#fff;border:1.5px solid #ead9b8;font-size:14px}
+#lbModal li.me{background:#dff3ff;border-color:#59a5ff}
+#lbModal li .rk{font-weight:800;text-align:center}
+#lbModal li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbModal li .vl{font-weight:800;font-variant-numeric:tabular-nums}
+#lbModal .msg{padding:18px 14px;text-align:center;color:#7a6a5a;font-size:14px}
+#lbModal footer{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 12px;border-top:1.5px dashed #ead9b8;align-items:center}
+#lbModal footer label{font-size:12px;color:#7a6a5a;white-space:nowrap}
+#lbModal footer input{flex:1;min-width:0;border:2px solid #3a2a20;border-radius:10px;padding:7px 9px;font-size:14px;font-family:inherit}
+#lbModal footer button{border:2px solid #3a2a20;background:#ffd34d;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;color:#3a2a20;font-family:inherit}
+#lbModal .acct{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#7a6a5a;gap:8px}
+#lbModal .acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbModal .acct button{background:#fff;font-size:12px;padding:4px 10px}
+@media (max-height:480px){#lbModal .lb{max-height:100%}#lbModal li{padding:4px 10px}}`;
+  const TABS = [["fish", "釣魚數", v => v + " 條"], ["earned", "總收入", v => "$" + v.toLocaleString()], ["lv", "等級", v => "Lv" + v]];
+  let root = null, tab = "fish";
+  function ui() {
+    if (root) return root;
+    const s2 = document.createElement("style"); s2.textContent = lcss; document.head.appendChild(s2);
+    root = document.createElement("div"); root.id = "lbModal"; root.hidden = true;
+    root.innerHTML = `<div class="lb" role="dialog" aria-modal="true" aria-label="排行榜"><header><h2>🏆 排行榜</h2><button class="x" aria-label="關閉">✕</button></header>
+<div class="tabs">${TABS.map(([k, n]) => `<button data-t="${k}" aria-pressed="${k === tab}">${n}</button>`).join("")}</div>
+<ol></ol><footer><label for="lbNick">我的暱稱</label><input id="lbNick" maxlength="12" placeholder="最多 12 字"><button class="sv">儲存</button>
+<div class="acct"><span id="lbWho"></span><button class="out">登出</button></div></footer></div>`;
+    document.body.appendChild(root);
+    root.addEventListener("click", async e => {
+      if (e.target === root || e.target.closest(".x")) { root.hidden = true; return }
+      const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; root.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === tab)); load() }
+      if (e.target.closest(".sv")) { const v = clean(root.querySelector("#lbNick").value); if (v) { nick = v; await pushBoard(true); load(); window.__seaside?.toast?.("暱稱已更新") } }
+      if (e.target.closest(".out")) { await pushSave(true); const { auth, au } = await boot(); await auth.signOut(au); ls.del(KEY); location.reload() }
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && root && !root.hidden) root.hidden = true });
+    return root;
+  }
+  async function load() {
+    const r = ui(), ol = r.querySelector("ol");
+    ol.innerHTML = `<div class="msg">讀取中…</div>`;
+    try {
+      const { fs, db } = await boot();
+      const snap = await fs.getDocs(fs.query(fs.collection(db, "board"), fs.orderBy(tab, "desc"), fs.limit(50)));
+      ol.textContent = "";
+      const fmt = TABS.find(t => t[0] === tab)[2];
+      if (snap.empty) { ol.innerHTML = `<div class="msg">還沒有人上榜，快去釣魚吧！</div>`; return }
+      let i = 0;
+      snap.forEach(d => {
+        i++; const v = d.data(), li = document.createElement("li");
+        if (user && d.id === user.uid) li.className = "me";
+        const rk = document.createElement("span"); rk.className = "rk"; rk.textContent = i <= 3 ? ["🥇", "🥈", "🥉"][i - 1] : i;
+        const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = clean(v.name) || "漁夫";
+        const vl = document.createElement("span"); vl.className = "vl"; vl.textContent = fmt(Number(v[tab]) || 0);
+        li.append(rk, nm, vl); ol.appendChild(li);
+      });
+    } catch (e) { console.warn(e); ol.innerHTML = `<div class="msg">排行榜暫時連不上，稍後再試</div>` }
+  }
+  window.SEASIDE_BOARD = {
+    async open() { const r = ui(); r.hidden = false; await pushBoard(true); r.querySelector("#lbNick").value = nick; r.querySelector("#lbWho").textContent = user ? "已綁定：" + (user.email || "Google 帳號") : ""; load() },
+    push: () => pushAll(false)
+  };
+
+  // ---------- flow ----------
+  async function run() {
+    if (!cfg || !cfg.apiKey) { window.SEASIDE_START && window.SEASIDE_START(); return }
+    const skipInstall = params.has("noinstall");
+    if (!isStandalone() && !skipInstall) { renderInstall(); return }
+    show(1, `<div class="spin"></div><p>連線中…</p>`);
+    try {
+      const { auth, au } = await boot();
+      try { await auth.getRedirectResult(au) } catch (e) { if (e && e.code) renderLogin(errMsg(e)) }
+      auth.onAuthStateChanged(au, u => {
+        user = u;
+        if (u) { if (!started) startFor(u) }
+        else if (!started) renderLogin();
+        else location.reload();
+      });
+    } catch (e) {
+      show(1, `<p>連不上伺服器，請檢查網路後再試一次。</p><button class="b pri" onclick="location.reload()">重新連線</button>`);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
