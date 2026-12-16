@@ -176,9 +176,74 @@
     } catch (e) { console.warn("board push", e) }
   }
   let synced = 0;
+  const PROV = { "google.com": "Google", "password": "Email", "facebook.com": "Facebook", "oidc.line": "LINE" };
+  const linked = () => user ? user.providerData.map(p => p.providerId) : [];
   window.SEASIDE_ACCOUNT = {
-    label: () => user ? `已綁定 ${user.email || "Google 帳號"}，進度會自動存到雲端` + (synced ? `（${new Date(synced).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })} 已同步）` : "") : "未登入"
+    label: () => user ? `已綁定 ${user.email || "帳號"}（${linked().map(k => PROV[k] || k).join("、") || "—"}），進度會自動存到雲端` + (synced ? `，${new Date(synced).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })} 已同步` : "") : "未登入",
+    manage: () => manage(),
+    update: m => checkUpdate(m)
   };
+
+  // ---------- account manager: link more sign-in methods ----------
+  let mg = null;
+  function manage() {
+    if (!mg) {
+      mg = document.createElement("div"); mg.id = "acModal";
+      const s3 = document.createElement("style");
+      s3.textContent = `#acModal{position:fixed;inset:0;z-index:8100;display:grid;place-items:center;background:#10303f99;padding:12px}#acModal[hidden]{display:none}#acModal .lb{background:#fffaf0;border:3px solid #3a2a20;border-radius:18px;width:min(440px,100%);max-height:100%;overflow:auto;padding:14px 16px;color:#3a2a20;box-shadow:0 10px 30px #0005}#acModal h2{margin:0 0 4px;font-size:18px;display:flex;justify-content:space-between;align-items:center}#acModal .x{border:2px solid #3a2a20;background:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer}#acModal .who{font-size:13px;color:#7a6a5a;margin:0 0 10px;word-break:break-all}#acModal .pv{display:flex;align-items:center;gap:8px;border:2px solid #ead9b8;background:#fff;border-radius:12px;padding:8px 10px;margin:6px 0}#acModal .pv b{flex:1}#acModal .pv .ok{color:#2f8a4a;font-weight:800;font-size:13px}#acModal .pv button,#acModal .row button{border:2px solid #3a2a20;background:#ffd34d;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer;color:#3a2a20;font-family:inherit}#acModal .pv button:disabled{background:#eee;color:#999;border-color:#ccc;cursor:default}#acModal input{width:100%;box-sizing:border-box;border:2px solid #3a2a20;border-radius:10px;padding:8px 10px;font-size:15px;margin:4px 0;font-family:inherit}#acModal .row{display:flex;gap:8px;margin-top:12px}#acModal .row button{flex:1;background:#fff}#acModal .msg{font-size:13px;min-height:18px;color:#c0392b;margin:6px 0 0}#acModal .msg.ok{color:#2f8a4a}#acModal .em{display:none}#acModal .em.on{display:block}`;
+      document.head.appendChild(s3); document.body.appendChild(mg);
+      mg.addEventListener("click", e => { if (e.target === mg || e.target.closest(".x")) mg.hidden = true });
+    }
+    const has = linked();
+    const row = (k, name, btn) => `<div class="pv"><b>${name}</b>${has.includes(k) ? '<span class="ok">✓ 已綁定</span>' : btn}</div>`;
+    mg.innerHTML = `<div class="lb" role="dialog" aria-modal="true" aria-label="帳號管理"><h2>帳號管理<button class="x" aria-label="關閉">✕</button></h2>
+<p class="who">${esc(user ? (user.email || "已登入") : "未登入")}</p>
+<p style="font-size:13px;margin:0 0 4px">同一個遊戲進度可以綁定多種登入方式，之後用哪一種登入都會是同一份存檔。</p>
+${row("google.com", "Google", '<button data-l="google">綁定</button>')}
+${row("password", "Email ＋ 密碼", '<button data-l="email">設定</button>')}
+<div class="em" id="acEm"><input id="acE" type="email" placeholder="Email" value="${esc(user && user.email || "")}"><input id="acP" type="password" placeholder="設定密碼（至少 6 個字元）"><div class="row" style="margin-top:4px"><button data-l="emailgo" style="background:#ffd34d">確認綁定</button></div></div>
+${row("facebook.com", "Facebook", '<button disabled>準備中</button>')}
+${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
+<p class="msg" id="acMsg"></p>
+<div class="row"><button data-l="upd">檢查更新</button><button data-l="out">登出</button></div></div>`;
+    mg.hidden = false;
+    const M = (t, ok) => { const m = mg.querySelector("#acMsg"); m.textContent = t; m.className = "msg" + (ok ? " ok" : "") };
+    mg.querySelectorAll("[data-l]").forEach(b => b.onclick = async () => {
+      const k = b.dataset.l; const { auth, au } = await boot();
+      try {
+        if (k === "google") { await auth.linkWithPopup(au.currentUser, new auth.GoogleAuthProvider()); await au.currentUser.reload(); user = au.currentUser; manage(); M("Google 綁定好了", true) }
+        else if (k === "email") mg.querySelector("#acEm").classList.add("on");
+        else if (k === "emailgo") { const em = mg.querySelector("#acE").value.trim(), pw = mg.querySelector("#acP").value; await auth.linkWithCredential(au.currentUser, auth.EmailAuthProvider.credential(em, pw)); await au.currentUser.reload(); user = au.currentUser; manage(); M("Email 登入設定好了", true) }
+        else if (k === "upd") checkUpdate(true);
+        else if (k === "out") { await pushSave(true); await auth.signOut(au); ls.del(KEY); location.reload() }
+        window.__seaside?.renderCloud?.();
+      } catch (e) {
+        const c = e && e.code;
+        M(c === "auth/credential-already-in-use" || c === "auth/email-already-in-use" ? "這個帳號已經綁在另一份進度上了，不能重複綁定" : c === "auth/provider-already-linked" ? "已經綁定過了" : c === "auth/requires-recent-login" ? "為了安全，請先登出再登入一次後再綁定" : errMsg(e));
+      }
+    });
+  }
+
+  // ---------- force update ----------
+  let lastChk = 0;
+  async function checkUpdate(manual) {
+    if (!manual && Date.now() - lastChk < 60000) return; lastChk = Date.now();
+    try {
+      const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); const j = await r.json();
+      let tried = null; try { tried = sessionStorage.getItem("seaside-upd") } catch (e) {}
+      if (String(j.v) !== String(window.SEASIDE_BUILD) && (manual || tried !== String(j.v))) {
+        try { sessionStorage.setItem("seaside-upd", String(j.v)) } catch (e) {}
+        try { if (user) await pushSave(true) } catch (e) {}
+        const tip = document.createElement("div"); tip.textContent = "有新版本，正在更新…";
+        tip.style.cssText = "position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:#1f3b4d;color:#fff;padding:8px 14px;border-radius:999px;font-weight:700";
+        document.body.appendChild(tip);
+        try { const reg = await navigator.serviceWorker?.getRegistration(); await reg?.update() } catch (e) {}
+        try { for (const k of await caches.keys()) if (!/media/.test(k)) await caches.delete(k) } catch (e) {}
+        setTimeout(() => location.replace(location.pathname + "?v=" + j.v), 600);
+      } else if (manual) window.__seaside?.toast?.("已經是最新版本");
+    } catch (e) { if (manual) window.__seaside?.toast?.("檢查更新失敗，請確認網路") }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(false) });
   const pushAll = force => { pushSave(force); pushBoard(force) };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { pushSave(true) } });
 
@@ -255,6 +320,7 @@
 
   // ---------- flow ----------
   async function run() {
+    checkUpdate(false);
     if (!cfg || !cfg.apiKey) { window.SEASIDE_START && window.SEASIDE_START(); return }
     if (!isStandalone()) { renderInstall(); return }
     show(1, `<div class="spin"></div><p>連線中…</p>`);

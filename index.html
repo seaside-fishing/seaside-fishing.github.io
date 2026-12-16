@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script src="firebase-config.js?v=1797434875"></script><script src="account.js?v=1797434875"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797435283"</script><script src="firebase-config.js?v=1797435283"></script><script src="account.js?v=1797435283"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -686,6 +686,9 @@ h1{display:none}
  #v-more .pg,#v-store .pg,#v-up .pg{height:auto!important;max-height:none!important;overflow:visible!important;flex:none!important}
  #v-more .pager,#v-store .pager,#v-up .pager{display:none!important}
 }
+.cloudBtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cloudBtns .sb{min-height:36px;font-size:13px;padding:4px 10px}.cloudBtns small{font-size:12px;line-height:1.5;color:#4a6a7a}.cloudBtns a{color:#1f6f9f;font-weight:700}
+@media(max-height:520px) and (orientation:landscape){#v-more .pg,#v-store .pg,#v-up .pg,#v-more [id^="p-"],#v-store [id^="p-"],#v-up [id^="p-"]{touch-action:pan-y!important}}
+#set-gen{overflow-y:auto;min-height:0;touch-action:pan-y;overscroll-behavior:contain}
 </style>
 
 <div class="app">
@@ -776,7 +779,7 @@ h1{display:none}
       <label class="tog">音效<input type="checkbox" id="tSfx"></label>
       <label class="tog">環境音<input type="checkbox" id="tAmb"></label>
       <label class="tog">依場景自動換曲<input type="checkbox" id="tAuto"></label>
-      <div class="cloud"><b>雲端存檔</b><p id="cloudTxt">正在連線雲端存檔……</p></div>
+      <div class="cloud"><b>雲端存檔</b><p id="cloudTxt">正在連線雲端存檔……</p><div class="cloudBtns" id="cloudBtns"></div></div>
       <div class="btns" style="gap:8px"><button class="big alt" id="tutAgain" style="flex:1;min-height:46px;font-size:17px">重看新手教學</button><button class="sb" id="creditsBtn" style="min-height:46px">音樂授權</button></div>
       <template id="creditsTpl"><h2>音樂授權</h2><div class="credits" style="font-size:13px"><ul><li>“Island Meet and Greet” Kevin MacLeod (incompetech.com)</li><li>“Bossa Antigua” Kevin MacLeod (incompetech.com)</li><li>“Tiki Bar Mixer” Kevin MacLeod (incompetech.com)</li><li>“Carefree” Kevin MacLeod (incompetech.com)</li><li>“Floating Cities” Kevin MacLeod (incompetech.com)</li><li>“Dreamer” Kevin MacLeod (incompetech.com)</li><li>“Wallpaper” Kevin MacLeod (incompetech.com)</li><li>“Frost Waltz” Kevin MacLeod (incompetech.com)</li><li>“Volatile Reaction” Kevin MacLeod (incompetech.com)</li><li>“The Descent” Kevin MacLeod (incompetech.com)</li><li>“Five Armies” Kevin MacLeod (incompetech.com)</li></ul><p>Licensed under Creative Commons: By Attribution 4.0 License<br>http://creativecommons.org/licenses/by/4.0/</p><p>音效樂器取樣：FluidR3 GM © Frank Wen（MIT）</p></div><button class="big alt" id="closeM" style="margin-top:12px">關閉</button></template>
       </div>
@@ -1075,7 +1078,9 @@ function applyRemote(r){
 }
 function cloudPending(){if(CLOUD.pending&&canApply()&&cmp(CLOUD.pending,S)>0)applyRemote(CLOUD.pending)}
 function renderCloud(){const el=document.getElementById("cloudTxt");if(!el)return;
- const ac=window.SEASIDE_ACCOUNT?.label?.();if(ac){el.textContent=ac;return}
+ const ac=window.SEASIDE_ACCOUNT?.label?.(),cb=document.getElementById("cloudBtns");
+ if(cb&&!cb.dataset.done){cb.dataset.done=1;if(window.SEASIDE_ACCOUNT){cb.innerHTML=`<button class="sb" type="button" id="acctMgr">帳號管理・綁定更多登入方式</button><button class="sb" type="button" id="acctUpd">檢查更新</button>`;$("acctMgr").onclick=()=>window.SEASIDE_ACCOUNT.manage();$("acctUpd").onclick=()=>window.SEASIDE_ACCOUNT.update(true)}else{cb.innerHTML=`<small>想用 Google 或 Email 綁定帳號、上排行榜，請到正式版：<a href="https://seaside-fishing.github.io" target="_blank" rel="noopener">seaside-fishing.github.io</a>（需安裝 App，進度從頭開始）</small>`}}
+ if(ac){el.textContent=ac;return}
  el.textContent={wait:"連線中……",ok:"已同步到 claude.ai 帳號",err:"暫時連不上，稍後自動同步",off:"未登入，進度只存在這台裝置"}[CLOUD.state]}
 async function cloudInit(){
  if(window.SEASIDE_GATE){renderCloud();return}
