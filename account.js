@@ -162,7 +162,7 @@
     const now = Date.now();
     if (!force && now - lastSave < 15000) { if (!saveTimer) saveTimer = setTimeout(() => { saveTimer = null; pushSave(true) }, 15000 - (now - lastSave)); return }
     lastSave = now;
-    try { const raw = ls.get(KEY); if (!raw) return; const { fs, db } = await boot(); await fs.setDoc(fs.doc(db, "saves", user.uid), { data: raw, at: fs.serverTimestamp() }) } catch (e) { console.warn("save push", e) }
+    try { const raw = ls.get(KEY); if (!raw) return; const { fs, db } = await boot(); await fs.setDoc(fs.doc(db, "saves", user.uid), { data: raw, at: fs.serverTimestamp() }); synced = Date.now(); window.__seaside?.renderCloud?.() } catch (e) { console.warn("save push", e) }
   }
   async function pushBoard(force) {
     if (!user) return;
@@ -175,6 +175,10 @@
       await fs.setDoc(fs.doc(db, "board", user.uid), { name: nick || "漁夫", fish: st.fish | 0, earned: st.earned | 0, lv: Math.min(200, st.lv | 0), day: st.day | 0, look: String(st.look || "straw").slice(0, 20), ts: fs.serverTimestamp() });
     } catch (e) { console.warn("board push", e) }
   }
+  let synced = 0;
+  window.SEASIDE_ACCOUNT = {
+    label: () => user ? `已綁定 ${user.email || "Google 帳號"}，進度會自動存到雲端` + (synced ? `（${new Date(synced).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })} 已同步）` : "") : "未登入"
+  };
   const pushAll = force => { pushSave(force); pushBoard(force) };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { pushSave(true) } });
 
