@@ -252,8 +252,7 @@
   // ---------- flow ----------
   async function run() {
     if (!cfg || !cfg.apiKey) { window.SEASIDE_START && window.SEASIDE_START(); return }
-    const skipInstall = params.has("noinstall");
-    if (!isStandalone() && !skipInstall) { renderInstall(); return }
+    if (!isStandalone()) { renderInstall(); return }
     show(1, `<div class="spin"></div><p>連線中…</p>`);
     try {
       const { auth, au } = await boot();
