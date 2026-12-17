@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797498674"</script><script src="firebase-config.js?v=1797498674"></script><script src="account.js?v=1797498674"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797499941"</script><script src="firebase-config.js?v=1797499941"></script><script src="account.js?v=1797499941"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -770,6 +770,12 @@ body.tutting .hl{box-shadow:none!important;animation:none!important}
 .loginx{text-align:center}.lstat{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;margin:6px 0 10px}.lstat b{font:800 30px/1 Fredoka,sans-serif;color:#2f6fb8}.lstat small{color:var(--mute);font-size:12px}
 .days.big7 span{padding:8px 0;font-size:12px}.days span.now{outline:3px solid #2f9e6e;outline-offset:-1px}
 .hud.tile .lidot{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:#4f86c6;color:#fff;font:700 11px/18px Fredoka,sans-serif;font-style:normal;text-align:center;padding:0 4px;border:2px solid #fff}
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:4px 0 8px}.mcal span{position:relative;border-radius:8px;background:#fff;border:1.5px solid #ead9b8;padding:3px 1px;min-height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.mcal .wk{background:none;border:0;min-height:0;font-size:11px;color:var(--mute)}.mcal .pad{background:none;border:0}
+.mcal b{font:700 12px Fredoka,sans-serif}.mcal em{font-style:normal;font-size:10px;color:#6a5a4a;white-space:nowrap}
+.mcal span.on{background:var(--gold);border-color:#c48a12}.mcal span.on em{color:#3a2700}.mcal span.miss{opacity:.4}.mcal span.now{outline:3px solid #2f9e6e;outline-offset:-1px}
+.mcal i,.strk i{position:absolute;right:2px;top:0;font-style:normal;font-size:10px;color:#2f6a2a;font-weight:800}
+.sth{margin:4px 0;font-size:15px;justify-content:center}.strk{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:4px}.strk span{position:relative;background:#fff;border:1.5px solid #ead9b8;border-radius:8px;padding:4px 2px;display:flex;flex-direction:column;font-size:11px}.strk em{font-style:normal;font-size:10.5px;color:#6a5a4a}.strk span.on{background:#cdeccf;border-color:#2f9e6e}
 /* ---- safety net: auto-compact when content would not fit (any device) ---- */
 @media (max-width:1023px) and (min-height:521px),(max-width:1023px) and (orientation:portrait){.app{padding-bottom:calc(var(--navH,80px) + 4px)}}
 html.fit1 .top{margin-bottom:6px}html.fit1 .top h1{font-size:clamp(20px,6vw,28px);margin-bottom:4px}
@@ -2221,7 +2227,7 @@ function renderStore(){
  EVI={evIcon,seasonIcon};
  $("stash").innerHTML=tile(E?"ev":"se","evinfo",E?evIcon(E.k):seasonIcon,`${E?E.n:SEASONS[ss].n+"限定"}・活動與加成`,E?`<i class="evdot">!</i>`:(sf?`<i>${sf}</i>`:""))
   +tile(`sh${(S.shell||0)>=5?" ready":""}`,"gacha",machine,`扭蛋 🐚${S.shell||0}`,(S.shell||0)>=5?`<i class="evdot">${Math.min(99,Math.floor((S.shell||0)/5))}</i>`:"")
-  +tile("li","login",`<rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#10303f" stroke-width="2"/><path d="M6 15 Q6 9 12 9 H36 Q42 9 42 15 V19 H6Z" fill="#4f86c6" stroke="#10303f" stroke-width="2"/><path d="M15 5 v8 M33 5 v8" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path d="M15 30 l6 6 l12 -12" stroke="#2f9e6e" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,`簽到紀錄・連續 ${S.login.streak} 天`,`<i class="lidot">${S.login.streak}</i>`)
+  +tile("li","login",`<rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#10303f" stroke-width="2"/><path d="M6 15 Q6 9 12 9 H36 Q42 9 42 15 V19 H6Z" fill="#4f86c6" stroke="#10303f" stroke-width="2"/><path d="M15 5 v8 M33 5 v8" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path d="M15 30 l6 6 l12 -12" stroke="#2f9e6e" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,`簽到紀錄・連續 ${S.login.m===mkey(new Date())?S.login.streak:0} 天`,`<i class="lidot">${S.login.m===mkey(new Date())?S.login.streak:0}</i>`)
   +(od?tile("od","shop:ord",box,"訂單可交貨",`<i>${od}</i>`):"")
   +(window.SEASIDE_BOARD?tile("lb","board",`<path d="M14 8 H34 V18 Q34 30 24 30 Q14 30 14 18Z" fill="#ffd34d" stroke="#10303f" stroke-width="2"/><path d="M14 12 H7 Q7 22 15 22 M34 12 H41 Q41 22 33 22" fill="none" stroke="#10303f" stroke-width="2"/><rect x="20" y="30" width="8" height="6" fill="#e8b830" stroke="#10303f" stroke-width="2"/><rect x="14" y="36" width="20" height="6" rx="2" fill="#8a5a2a" stroke="#10303f" stroke-width="2"/><path d="M19 13 V20" stroke="#fff6c0" stroke-width="3" stroke-linecap="round"/>`,"排行榜"):"");}
 }
@@ -2322,8 +2328,6 @@ function renderMore(){
  if(S.seg.more==="dex")renderDex();
  const E=ev(),sf=seasonFish();
  if(0)$("evcard").innerHTML=`<b>${SEASONS[curSeason()].n}</b>・季節魚：${sf.map(f=>S.st.caught[f.k]?f.n:"？？？").join("、")}・季節料理售價 +30%${E?`<br>🎉 <b>${E.n}</b>・${E.d}`:""}${(()=>{const N=nextEv();return N?`<br>下一個活動：${N.n}（${N.on} 起）・${N.d}`:""})()}<br>明日天氣：${wxNext().n}`;
- const t=dstr(new Date()),k=(S.login.streak-1)%7;
- if($("login"))$("login").innerHTML=`<b>連續登入 ${S.login.streak} 天</b><div class="days">${LOGIN.map((r,i)=>`<span class="${i<=k?"on":""}">第${i+1}天<br>$${r.c}${r.b?"+餌":""}</span>`).join("")}</div>`;
 }
 function renderDex(){
  const got=kinds(),lv=level().n;
@@ -2388,23 +2392,35 @@ function cosmLocked(ty,k){const o=cosmFind(ty,k);if(!o)return;$("modal").classLi
  const b3=$("cEvBuy");if(b3)b3.onclick=()=>{const price=EVPRICE[ty]||20000;if(S.coins<price)return;S.coins-=price;close();cosmGive(ty,o,"購買成功")};
  const b4=$("cGacha");if(b4)b4.onclick=()=>{close();GT="lim";gOpen()};
 }
-function loginInfo(){const k=(S.login.streak-1)%7,today=S.login.d===dstr(new Date()),nx=LOGIN[S.login.streak%7];
- $("modal").classList.remove("tut");
- $("sheet").innerHTML=`<div class="loginx"><h2 style="justify-content:center">簽到紀錄</h2>
- <p class="lstat"><b>${S.login.streak}</b><small>連續登入天數</small><b>${S.login.best||S.login.streak}</b><small>最長紀錄</small></p>
- <div class="days big7">${LOGIN.map((r,i)=>`<span class="${i<=k?"on":""}${i===k&&today?" now":""}">第${i+1}天<br>$${r.c}${r.b?`<br>${BAIT.find(x=>x.k===r.b[0]).n}×${r.b[1]}`:""}</span>`).join("")}</div>
- <p class="mute">${today?"今天已簽到 ✓・":""}每天打開遊戲自動簽到，另送 🐚3。<br>明天可領：$${nx.c}${nx.b?`＋${BAIT.find(x=>x.k===nx.b[0]).n}×${nx.b[1]}`:""}・中斷一天會從第 1 天重新算。</p>
+function loginInfo(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),dim=new Date(y,m+1,0).getDate(),td=now.getDate(),L=S.login,days=L.m===mkey(now)?(L.days||[]):[],got=L.m===mkey(now)?(L.got||[]):[];
+ $("modal").classList.remove("tut");const first=new Date(y,m,1).getDay();
+ const cells=Array.from({length:first},()=>`<span class="pad"></span>`).concat(Array.from({length:dim},(_,i)=>{const d=i+1,r=MLOGIN[i],sg=days.includes(d),miss=d<td&&!sg,isT=d===td;return `<span class="${sg?"on":""}${miss?" miss":""}${isT?" now":""}"><b>${d}</b><em>${rwShort(r)}</em>${sg?"<i>✓</i>":""}</span>`})).join("");
+ const nm=STREAKR.find(x=>!got.includes(x.n));
+ $("sheet").innerHTML=`<div class="loginx"><h2 style="justify-content:center">${m+1} 月簽到</h2>
+ <p class="lstat"><b>${days.length}</b><small>本月已簽到</small><b>${L.m===mkey(now)?L.streak:0}</b><small>連續簽到</small></p>
+ <div class="mcal">${["日","一","二","三","四","五","六"].map(w=>`<span class="wk">${w}</span>`).join("")}${cells}</div>
+ <h3 class="sth">連續簽到獎勵</h3><div class="strk">${STREAKR.map(x=>`<span class="${got.includes(x.n)?"on":""}"><b>${x.n} 天</b><em>${rwName(x)}</em>${got.includes(x.n)?"<i>✓</i>":""}</span>`).join("")}</div>
+ <p class="mute">每天打開遊戲自動簽到，領當天日期那一格；沒上線的日子獎勵就沒了。<br>連續簽到中斷一天從 0 算，每月 1 號和每日簽到一起重置。${nm?`<br>下一個連續獎勵：${nm.n} 天`:""}</p>
  <button class="big alt" id="closeM">關閉</button></div>`;
  $("modal").hidden=false;$("closeM").onclick=()=>$("modal").hidden=true}
 /* ---------- daily login ---------- */
 const dstr=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-const LOGIN=[{c:20},{c:25},{c:30,b:["shrimp",5]},{c:35},{c:40,b:["squidb",3]},{c:50},{c:80,b:["gold",1]}];
+// 每月簽到：照日期領當天那一格；連續簽到每月 1 號歸零（表格：漁港海產店 每月簽到獎勵表）
+const MLOGIN=[["coin",250],["shrimp",20],["squidb",20],["xp",40],["gold",10],["coin",500],["shell",30],["coin",250],["shrimp",20],["squidb",20],["xp",40],["gold",10],["shrimp",40],["shell",30],["coin",250],["shrimp",20],["squidb",20],["xp",40],["gold",10],["squidb",40],["shell",30],["coin",250],["shrimp",20],["squidb",20],["xp",40],["gold",10],["xp",80],["shell",30],["xp",200],["gold",50],["shell",25]].map(([k,q])=>({k,q}));
+const STREAKR=[[3,"shell",5],[7,"coin",350],[10,"xp",50],[15,"shrimp",50],[20,"squidb",100],[25,"gold",300],[30,"shell",90]].map(([n,k,q])=>({n,k,q}));
+const mkey=d=>`${d.getFullYear()}-${d.getMonth()+1}`;
+const RWN={coin:"金幣",shell:"貝殼",xp:"經驗值",shrimp:"活蝦",squidb:"魷魚條",gold:"黃金魚餌"};
+const rwName=r=>r.k==="coin"?`$${r.q}`:r.k==="shell"?`🐚${r.q}`:r.k==="xp"?`經驗 ${r.q}`:`${RWN[r.k]}×${r.q}`;
+const RWS={shrimp:"活蝦",squidb:"魷魚",gold:"金餌"},rwShort=r=>r.k==="coin"?`$${r.q}`:r.k==="shell"?`🐚${r.q}`:r.k==="xp"?`經驗${r.q}`:`${RWS[r.k]}${r.q}`;
+function rwGive(r){if(r.k==="coin")S.coins+=r.q;else if(r.k==="shell")S.shell=(S.shell||0)+r.q;else if(r.k==="xp")gainXP(r.q,1);else S.bait[r.k]=(S.bait[r.k]||0)+r.q}
 function daily(){
- const t=dstr(new Date()),y=dstr(new Date(Date.now()-864e5));
- if(S.login.d===t)return;
- S.login.streak=S.login.d===y?S.login.streak+1:1;S.login.d=t;S.login.best=Math.max(S.login.best,S.login.streak);
- const r=LOGIN[(S.login.streak-1)%7];S.coins+=r.c;S.shell=(S.shell||0)+3;let msg=`每日登入第 ${S.login.streak} 天：獲得 $${r.c}、🐚3`;
- if(r.b){S.bait[r.b[0]]=(S.bait[r.b[0]]||0)+r.b[1];msg+=`和 ${BAIT.find(x=>x.k===r.b[0]).n} ×${r.b[1]}`}
+ const now=new Date(),t=dstr(now),y=dstr(new Date(Date.now()-864e5)),mk=mkey(now),L=S.login;
+ if(L.d===t)return;
+ if(L.m!==mk){L.m=mk;L.days=[];L.got=[];L.streak=0}
+ L.streak=(L.d===y&&L.streak>0)?L.streak+1:1;L.d=t;L.best=Math.max(L.best||0,L.streak);
+ const d=now.getDate();if(!L.days.includes(d))L.days.push(d);
+ const r=MLOGIN[d-1];rwGive(r);let msg=`${now.getMonth()+1}/${d} 簽到：獲得 ${rwName(r)}`;
+ STREAKR.forEach(x=>{if(L.streak>=x.n&&!L.got.includes(x.n)){L.got.push(x.n);rwGive(x);msg+=`・連續 ${x.n} 天獎勵 ${rwName(x)}`}});
  save();setTimeout(()=>toast(msg),500);
 }
 
@@ -2628,7 +2644,7 @@ function tutHook(ev){if(TI<0)return;const s=TUT[TI];if(s&&s.wait===ev)setTimeout
 function endTut(){TI=-1;cancelAnimationFrame(HLRAF);$("tring").hidden=true;$("tring2").hidden=true;document.body.classList.remove("tutting");if(TSAVE)stopSandbox();S.tut=1;save();$("coach").hidden=true;hl(null);go("sea")}
 $("tutAgain").onclick=()=>tut(0);
 
-function normalize(){S.tank=(S.tank||[]).filter(k=>FM[k]);S.inv=S.inv||{};S.lv=S.lv||{};S.bait=S.bait||{};S.mast=S.mast||{};S.ach=S.ach||[];S.claimed=S.claimed||[];S.shell=S.shell||0;S.gacha=S.gacha||{own:[],pity:0,pulls:0};S.gacha.own=[...new Set(S.gacha.own||[])];S.owned=[...new Set(S.owned||[])];S.spotRew=S.spotRew||[];if(!S.wxNext)S.wxNext=rollOne();S.orders=(S.orders||[]).map(o=>ONAME.includes(o.who)?o:{...o,who:ONAME[Math.floor(Math.random()*ONAME.length)]});fillOrders()}
+function normalize(){S.tank=(S.tank||[]).filter(k=>FM[k]);S.inv=S.inv||{};S.lv=S.lv||{};S.bait=S.bait||{};S.mast=S.mast||{};S.ach=S.ach||[];S.claimed=S.claimed||[];S.shell=S.shell||0;S.gacha=S.gacha||{own:[],pity:0,pulls:0};S.gacha.own=[...new Set(S.gacha.own||[])];if(S.login&&!S.login.m&&S.login.d){const now=new Date(),mk=mkey(now),[yy,mm,dd]=S.login.d.split("-").map(Number);if(`${yy}-${mm}`===mk){S.login.m=mk;const st=Math.min(S.login.streak||1,dd);S.login.streak=st;S.login.days=Array.from({length:st},(_,i)=>dd-i);S.login.got=[]}}S.owned=[...new Set(S.owned||[])];S.spotRew=S.spotRew||[];if(!S.wxNext)S.wxNext=rollOne();S.orders=(S.orders||[]).map(o=>ONAME.includes(o.who)?o:{...o,who:ONAME[Math.floor(Math.random()*ONAME.length)]});fillOrders()}
 function init(d){
  if(d&&d.S)S=d.S;else try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v===3)S=Object.assign(S,s)}catch(e){}
  normalize();
