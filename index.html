@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797472816"</script><script src="firebase-config.js?v=1797472816"></script><script src="account.js?v=1797472816"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797473314"</script><script src="firebase-config.js?v=1797473314"></script><script src="account.js?v=1797473314"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -706,6 +706,11 @@ h1{display:none}
 .stash .hud.tile .ti>i{right:-6px;top:-4px}
 .stash{gap:10px!important}
 @media(max-width:700px),(max-height:520px) and (orientation:landscape){.stash .hud.tile .ti,.stash .hud.tile .ti svg{width:38px!important;height:38px!important}.stash{gap:8px!important}}
+.evinfo{display:grid;gap:10px}.evx{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:2.5px solid #bfe0ee;border-radius:16px;padding:10px 12px;background:#eef8fc;text-align:left}
+.evx.hot{background:linear-gradient(135deg,#fff3c8,#ffe0a8);border-color:#f0b84a}.evx.next{background:#f6f1e6;border-color:#e2d4b6}
+.evx small{font-size:12px;font-weight:700;color:#6a5a4a}.evx h3{margin:2px 0;font-size:18px}.evx p{margin:2px 0;font-size:14px}.evx .mute{color:#8a7a6a;font-size:12px}.evx .sb{margin-top:6px}
+.evi{display:grid;place-items:center}.stash .hud.tile .ti>i.evdot{background:#e2483d}
+@media(max-height:520px){.sheet:has(.evinfo){width:min(760px,96vw)!important;max-width:none!important}.evinfo{gap:6px;display:flex!important;flex-wrap:wrap}.evinfo>.evx{flex:1 1 0;min-width:0}.evinfo>.big{flex:1 0 100%}.evi{height:40px}.evinfo>.big{min-height:40px}.evx{padding:6px 8px;grid-template-columns:1fr;text-align:center;justify-items:center;align-content:start}.evx svg{width:36px;height:36px}.evx h3{font-size:15px}.evx p{font-size:12px}.evx small{font-size:11px}.evx .sb{min-height:32px;font-size:12px}}
 </style>
 
 <div class="app">
@@ -785,7 +790,7 @@ h1{display:none}
 
   <section id="v-more" class="card pad" hidden>
     <div class="seg" id="segMore"><button data-v="goals">目標<i id="gBadge" hidden></i></button><button data-v="ach">成就<i id="aBadge" hidden></i></button><button data-v="dex">圖鑑<i id="dBadge" hidden></i></button><button data-v="look">外觀</button><button data-v="set" aria-label="設定"><span class="gear">⚙</span><span class="lbl">設定</span></button></div>
-    <div id="p-goals"><div class="evcard" id="evcard"></div><div class="login" id="login"></div><h2>目標</h2><div class="list pg" id="goals"></div></div>
+    <div id="p-goals"><div class="evcard" id="evcard" hidden></div><div class="login" id="login"></div><h2>目標</h2><div class="list pg" id="goals"></div></div>
     <div id="p-ach" hidden><h2>成就<small id="achN"></small></h2><div class="list pg" id="achs"></div></div>
     <div id="p-dex" hidden><h2>魚類圖鑑<small id="dexProg"></small></h2><div class="bar"><i id="dexBar" style="background:var(--gold)"></i></div><div class="chips" id="dexLoc"></div><div class="dex pg" id="dex"></div></div>
     <div id="p-look" hidden><div class="chips subseg" id="lookSeg"><button class="chip" data-v="looks">漁夫造型</button><button class="chip" data-v="boats">漁船外觀</button><button class="chip" data-v="decors">店面裝潢</button><button class="chip" data-v="rods">釣竿</button><button class="chip" data-v="titles">稱號</button></div><div class="looks pg" id="looks"></div><div class="looks pg" id="boats"></div><div class="looks pg" id="decors"></div><div class="looks pg" id="rods"></div><div class="looks pg" id="titles"></div></div>
@@ -987,6 +992,21 @@ function ev(dt){
 }
 function nextEv(){const cur=ev();for(let i=1;i<40;i++){const d=new Date(Date.now()+i*864e5),e=ev(d);if(e&&(!cur||e.k!==cur.k))return {...e,on:`${d.getMonth()+1}/${d.getDate()}`}}return null}
 const EV=()=>ev()||{};
+let EVI=null;
+function evEnd(E){let last=new Date();for(let i=1;i<20;i++){const d=new Date(Date.now()+i*864e5),e=ev(d);if(!e||e.k!==E.k)break;last=d}return `${last.getMonth()+1}/${last.getDate()}`}
+function evInfo(){
+ const E=ev(),N=nextEv(),ss=curSeason(),sf=seasonFish(),L=level().n;
+ const days=N?Math.max(1,Math.round((new Date(new Date().getFullYear()+(+N.on.split("/")[0]<new Date().getMonth()+1?1:0),+N.on.split("/")[0]-1,+N.on.split("/")[1])-new Date(new Date().toDateString()))/864e5)):0;
+ const ic=k=>`<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">${k}</svg>`;
+ $("modal").classList.remove("tut");
+ $("sheet").innerHTML=`<div class="evinfo ${E?"on":""}">
+ ${E?`<section class="evx hot"><div class="evi">${ic(EVI?EVI.evIcon(E.k):"")}</div><div><small>進行中・到 ${evEnd(E)}</small><h3>${E.n}</h3><p>${E.d}</p></div></section>`:""}
+ <section class="evx sea"><div class="evi">${ic(EVI?EVI.seasonIcon:"")}</div><div><small>${SEASONS[ss].n}限定</small><h3>季節料理售價 +30%</h3><p>季節魚：${sf.map(f=>S.st.caught[f.k]?f.n:"？？？").join("、")}</p>${L>=10?`<button class="sb" id="goSeason">前往季節漁場</button>`:`<p class="mute">Lv10 解鎖季節漁場就能釣季節魚</p>`}</div></section>
+ ${N?`<section class="evx next"><div class="evi">${ic(EVI?EVI.evIcon(N.k):"")}</div><div><small>預告・${N.on} 開始（還有 ${days} 天）</small><h3>${N.n}</h3><p>${N.d}</p></div></section>`:""}
+ <button class="big alt" id="closeM">關閉</button></div>`;
+ $("modal").hidden=false;$("closeM").onclick=()=>$("modal").hidden=true;
+ const g=$("goSeason");if(g)g.onclick=()=>{$("modal").hidden=true;S.loc="season";save();go("sea");renderAll();toast(`前往${SEASONS[ss].n}漁場`)};
+}
 // market: stable per day, no storage needed
 const hsh=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return ((h>>>0)%10000)/10000};
 const hotFish=()=>FISH.filter(f=>f.loc!=="season"||f.season===curSeason()).map(f=>[f.k,hsh("hot"+S.day+f.k)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
@@ -2052,16 +2072,16 @@ function renderStore(){
  const fishIcon=`<svg x="-2" y="12" width="52" height="30" viewBox="0 -3 122 70">${art(sfl[0].k,1).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg><g transform="translate(0 -1) scale(.75)"><circle cx="10" cy="10" r="10" fill="#fff" stroke="#10303f" stroke-width="1.8"/><g transform="translate(1 1) scale(.9)">${ic}</g></g>`;
  const machine=`<g transform="translate(4 1)"><rect x="8" y="30" width="24" height="14" rx="3" fill="#e2483d" stroke="#10303f" stroke-width="2"/><rect x="17" y="35" width="6" height="6" rx="1.5" fill="#2a1a12"/><circle cx="20" cy="18" r="14" fill="#dff4fb" stroke="#10303f" stroke-width="2"/><circle cx="14" cy="20" r="4" fill="#ff6f9a"/><circle cx="23" cy="23" r="4" fill="#4f86c6"/><circle cx="25" cy="14" r="4" fill="#ffd23f"/><circle cx="16" cy="12" r="3.4" fill="#5ad88a"/><ellipse cx="14" cy="10" rx="3" ry="1.6" fill="#fff" opacity=".8"/></g>`;
  const box=`<path d="M6 18 L24 10 L42 18 V36 L24 44 L6 36Z" fill="#d8a060" stroke="#10303f" stroke-width="2" stroke-linejoin="round"/><path d="M6 18 L24 26 L42 18 M24 26 V44" stroke="#10303f" stroke-width="2" fill="none"/><path d="M15 14 L33 22" stroke="#f6e0b0" stroke-width="3"/>`;
- $("stash").innerHTML=(E?tile("ev","more:goals",evIcon(E.k),`${E.n}（進行中）`):"")
-  +tile("se","sea:season",seasonIcon,`${SEASONS[ss].n}限定 +30%`,sf?`<i>${sf}</i>`:"")
+ EVI={evIcon,seasonIcon};
+ $("stash").innerHTML=tile(E?"ev":"se","evinfo",E?evIcon(E.k):seasonIcon,`${E?E.n:SEASONS[ss].n+"限定"}・活動與加成`,E?`<i class="evdot">!</i>`:(sf?`<i>${sf}</i>`:""))
   +tile(`sh${(S.shell||0)>=5?" ready":""}`,"gacha",machine,`扭蛋 🐚${S.shell||0}`)
   +(od?tile("od","shop:ord",box,"訂單可交貨",`<i>${od}</i>`):"")
-  +(!E&&N?tile("nx","more:goals",cal(N.on),`${N.n}（預告 ${N.on}）`):"")
   +(window.SEASIDE_BOARD?tile("lb","board",`<path d="M14 8 H34 V18 Q34 30 24 30 Q14 30 14 18Z" fill="#ffd34d" stroke="#10303f" stroke-width="2"/><path d="M14 12 H7 Q7 22 15 22 M34 12 H41 Q41 22 33 22" fill="none" stroke="#10303f" stroke-width="2"/><rect x="20" y="30" width="8" height="6" fill="#e8b830" stroke="#10303f" stroke-width="2"/><rect x="14" y="36" width="20" height="6" rx="2" fill="#8a5a2a" stroke="#10303f" stroke-width="2"/><path d="M19 13 V20" stroke="#fff6c0" stroke-width="3" stroke-linecap="round"/>`,"排行榜"):"");}
 }
 $("stash").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;const [v,s]=b.dataset.go.split(":");
  if(v==="gacha"){gOpen();return}
  if(v==="board"){window.SEASIDE_BOARD?.open();return}
+ if(v==="evinfo"){evInfo();return}
  if(v==="sea"){if(level().n>=10){S.loc="season";save();renderAll();toast(`前往${SEASONS[curSeason()].n}漁場`)}else toast("Lv10 解鎖季節漁場就能釣季節魚");return}
  if(v==="more"){S.seg.more=s;seg("segMore","more","p-")}if(v==="shop"){S.seg.shop=s;seg("segShop","shop","sp-")}go(v);renderAll()};
 $("g1").onclick=()=>gDraw(1);$("g10").onclick=()=>gDraw(10);
@@ -2145,7 +2165,7 @@ function renderMore(){
  renderCloud();$("tMusic").checked=S.music;$("tAmb").checked=S.amb!==false;$("tAuto").checked=S.autoTrack!==false;$("tSfx").checked=S.sfx;
  if(S.seg.more==="dex")renderDex();
  const E=ev(),sf=seasonFish();
- $("evcard").innerHTML=`<b>${SEASONS[curSeason()].n}</b>・季節魚：${sf.map(f=>S.st.caught[f.k]?f.n:"？？？").join("、")}・季節料理售價 +30%${E?`<br>🎉 <b>${E.n}</b>・${E.d}`:""}${(()=>{const N=nextEv();return N?`<br>下一個活動：${N.n}（${N.on} 起）・${N.d}`:""})()}<br>明日天氣：${wxNext().n}`;
+ if(0)$("evcard").innerHTML=`<b>${SEASONS[curSeason()].n}</b>・季節魚：${sf.map(f=>S.st.caught[f.k]?f.n:"？？？").join("、")}・季節料理售價 +30%${E?`<br>🎉 <b>${E.n}</b>・${E.d}`:""}${(()=>{const N=nextEv();return N?`<br>下一個活動：${N.n}（${N.on} 起）・${N.d}`:""})()}<br>明日天氣：${wxNext().n}`;
  const t=dstr(new Date()),k=(S.login.streak-1)%7;
  $("login").innerHTML=`<b>連續登入 ${S.login.streak} 天</b><div class="days">${LOGIN.map((r,i)=>`<span class="${i<=k?"on":""}">第${i+1}天<br>$${r.c}${r.b?"+餌":""}</span>`).join("")}</div>`;
 }
