@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797498635"</script><script src="firebase-config.js?v=1797498635"></script><script src="account.js?v=1797498635"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797498674"</script><script src="firebase-config.js?v=1797498674"></script><script src="account.js?v=1797498674"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -634,7 +634,7 @@ h1{display:none}
 .stash .hud.sh{flex-direction:row;align-items:center;gap:6px;padding:2px 10px 2px 4px}
 .stash .hud.sh span{display:flex;flex-direction:column}
 .gmini{width:30px;height:34px;flex:none}
-.stash .hud.sh.ready .gmini{animation:gwig 1.6s ease-in-out infinite}
+
 @keyframes gwig{0%,70%,100%{transform:none}78%{transform:rotate(-8deg)}86%{transform:rotate(8deg)}94%{transform:rotate(-4deg)}}
 @media(max-width:420px){.gmini{width:24px;height:28px}}
 .dwall svg,.dfloor svg{width:100%;height:100%}
@@ -652,7 +652,7 @@ h1{display:none}
 .stash .hud.tile small{display:block!important;font-size:10.5px;font-weight:700;color:var(--ink);white-space:nowrap;max-width:84px;overflow:hidden;text-overflow:ellipsis}
 .stash .hud.tile .ti>i{position:absolute;right:-8px;top:-6px}
 .stash .hud.tile .ti>i.tag{right:auto;left:50%;transform:translateX(-50%);top:-9px;background:#10303f;font-size:9.5px;white-space:nowrap}
-.stash .hud.sh.ready .ti svg{animation:gwig 1.6s ease-in-out infinite}
+
 @media(max-width:420px){.stash .hud.tile{min-width:56px;padding:3px 4px}.stash .hud.tile .ti,.stash .hud.tile .ti svg{width:36px;height:36px}.stash .hud.tile small{font-size:9.5px;max-width:70px}}
 
 @media(max-width:699px){#v-shop .seats[data-n="5"] .seat:not(.empty),#v-shop .seats[data-n="6"] .seat:not(.empty){grid-template-columns:26px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:4px 5px;padding:6px}
@@ -2220,7 +2220,7 @@ function renderStore(){
  const box=`<path d="M6 18 L24 10 L42 18 V36 L24 44 L6 36Z" fill="#d8a060" stroke="#10303f" stroke-width="2" stroke-linejoin="round"/><path d="M6 18 L24 26 L42 18 M24 26 V44" stroke="#10303f" stroke-width="2" fill="none"/><path d="M15 14 L33 22" stroke="#f6e0b0" stroke-width="3"/>`;
  EVI={evIcon,seasonIcon};
  $("stash").innerHTML=tile(E?"ev":"se","evinfo",E?evIcon(E.k):seasonIcon,`${E?E.n:SEASONS[ss].n+"限定"}・活動與加成`,E?`<i class="evdot">!</i>`:(sf?`<i>${sf}</i>`:""))
-  +tile(`sh${(S.shell||0)>=5?" ready":""}`,"gacha",machine,`扭蛋 🐚${S.shell||0}`)
+  +tile(`sh${(S.shell||0)>=5?" ready":""}`,"gacha",machine,`扭蛋 🐚${S.shell||0}`,(S.shell||0)>=5?`<i class="evdot">${Math.min(99,Math.floor((S.shell||0)/5))}</i>`:"")
   +tile("li","login",`<rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#10303f" stroke-width="2"/><path d="M6 15 Q6 9 12 9 H36 Q42 9 42 15 V19 H6Z" fill="#4f86c6" stroke="#10303f" stroke-width="2"/><path d="M15 5 v8 M33 5 v8" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path d="M15 30 l6 6 l12 -12" stroke="#2f9e6e" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,`簽到紀錄・連續 ${S.login.streak} 天`,`<i class="lidot">${S.login.streak}</i>`)
   +(od?tile("od","shop:ord",box,"訂單可交貨",`<i>${od}</i>`):"")
   +(window.SEASIDE_BOARD?tile("lb","board",`<path d="M14 8 H34 V18 Q34 30 24 30 Q14 30 14 18Z" fill="#ffd34d" stroke="#10303f" stroke-width="2"/><path d="M14 12 H7 Q7 22 15 22 M34 12 H41 Q41 22 33 22" fill="none" stroke="#10303f" stroke-width="2"/><rect x="20" y="30" width="8" height="6" fill="#e8b830" stroke="#10303f" stroke-width="2"/><rect x="14" y="36" width="20" height="6" rx="2" fill="#8a5a2a" stroke="#10303f" stroke-width="2"/><path d="M19 13 V20" stroke="#fff6c0" stroke-width="3" stroke-linecap="round"/>`,"排行榜"):"");}
