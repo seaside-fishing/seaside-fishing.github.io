@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797500721"</script><script src="firebase-config.js?v=1797500721"></script><script src="account.js?v=1797500721"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797501683"</script><script src="firebase-config.js?v=1797501683"></script><script src="account.js?v=1797501683"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -779,6 +779,9 @@ body.tutting .hl{box-shadow:none!important;animation:none!important}
 .sbar{position:relative;height:70px;margin:6px 18px 4px}.strack{position:absolute;left:0;right:0;top:10px;height:12px;border-radius:6px;background:#efe3cc;border:2px solid #d8c49a;overflow:hidden}.strack i{display:block;height:100%;background:linear-gradient(90deg,#7fd08a,#2f9e6e)}
 .sbar .sm{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:46px}.sbar .sm b{width:30px;height:30px;border-radius:50%;background:#fff;border:2.5px solid #d8c49a;display:grid;place-items:center;font:700 12px Fredoka,sans-serif;color:#6a5a4a}
 .sbar .sm.on b{background:#2f9e6e;border-color:#1f7a50;color:#fff}.sbar .sm em{font-style:normal;font-size:10px;line-height:1.2;color:#6a5a4a;white-space:nowrap;margin-top:2px}
+i.ndot{display:inline-block;width:10px;height:10px;min-width:0;padding:0;border-radius:50%;background:#e2483d;border:2px solid #fff;margin-left:4px;vertical-align:top;box-sizing:content-box}i.ndot[hidden]{display:none!important}
+.nav i.ndot{position:absolute;right:calc(50% - 18px);top:4px;width:10px;height:10px;min-width:0;padding:0;border:2px solid #23435a}
+.look>i.ndot.it{position:absolute;right:5px;top:5px;margin:0;z-index:2}
 /* ---- safety net: auto-compact when content would not fit (any device) ---- */
 @media (max-width:1023px) and (min-height:521px),(max-width:1023px) and (orientation:portrait){.app{padding-bottom:calc(var(--navH,80px) + 4px)}}
 html.fit1 .top{margin-bottom:6px}html.fit1 .top h1{font-size:clamp(20px,6vw,28px);margin-bottom:4px}
@@ -872,11 +875,11 @@ html.fit3 .app>section{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-ac
   </section>
 
   <section id="v-more" class="card pad" hidden>
-    <div class="seg" id="segMore"><button data-v="goals">目標<i id="gBadge" hidden></i></button><button data-v="ach">成就<i id="aBadge" hidden></i></button><button data-v="dex">圖鑑<i id="dBadge" hidden></i></button><button data-v="look">外觀</button><button data-v="set" aria-label="設定"><span class="gear">⚙</span><span class="lbl">設定</span></button></div>
+    <div class="seg" id="segMore"><button data-v="goals">目標<i id="gBadge" hidden></i></button><button data-v="ach">成就<i id="aBadge" hidden></i></button><button data-v="dex">圖鑑<i id="dBadge" hidden></i></button><button data-v="look">外觀<i class="ndot" id="lDot" hidden></i></button><button data-v="set" aria-label="設定"><span class="gear">⚙</span><span class="lbl">設定</span></button></div>
     <div id="p-goals"><div class="evcard" id="evcard" hidden></div><h2>目標</h2><div class="list pg" id="goals"></div></div>
     <div id="p-ach" hidden><h2>成就<small id="achN"></small></h2><div class="list pg" id="achs"></div></div>
     <div id="p-dex" hidden><h2>魚類圖鑑<small id="dexProg"></small></h2><div class="bar"><i id="dexBar" style="background:var(--gold)"></i></div><div class="chips" id="dexLoc"></div><div class="dex pg" id="dex"></div></div>
-    <div id="p-look" hidden><div class="chips subseg" id="lookSeg"><button class="chip" data-v="looks">漁夫造型</button><button class="chip" data-v="boats">漁船外觀</button><button class="chip" data-v="decors">店面裝潢</button><button class="chip" data-v="rods">釣竿</button><button class="chip" data-v="titles">稱號</button></div><div class="looks pg" id="looks"></div><div class="looks pg" id="boats"></div><div class="looks pg" id="decors"></div><div class="looks pg" id="rods"></div><div class="looks pg" id="titles"></div></div>
+    <div id="p-look" hidden><div class="chips subseg" id="lookSeg"><button class="chip" data-v="looks">漁夫造型<i class="ndot" data-nd="looks" hidden></i></button><button class="chip" data-v="boats">漁船外觀<i class="ndot" data-nd="boats" hidden></i></button><button class="chip" data-v="decors">店面裝潢<i class="ndot" data-nd="decors" hidden></i></button><button class="chip" data-v="rods">釣竿<i class="ndot" data-nd="rods" hidden></i></button><button class="chip" data-v="titles">稱號<i class="ndot" data-nd="titles" hidden></i></button></div><div class="looks pg" id="looks"></div><div class="looks pg" id="boats"></div><div class="looks pg" id="decors"></div><div class="looks pg" id="rods"></div><div class="looks pg" id="titles"></div></div>
     <div id="p-set" hidden>
       <div class="chips subseg" id="setSeg"><button class="chip" data-v="gen">一般設定</button><button class="chip" data-v="mus">背景音樂<small id="musicN"></small></button></div>
       <div id="set-gen">
@@ -899,7 +902,7 @@ html.fit3 .app>section{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-ac
       <div class="gtabs" id="gTabs" hidden><button data-g="std" aria-pressed="true">常駐扭蛋</button><button data-g="lim" aria-pressed="false" id="gTabLim">限定扭蛋</button></div><div class="gtop"><button class="sb gx" id="gClose" aria-label="關閉">✕</button><span class="shellpill">🐚 <b id="shellN">0</b></span><small>釣魚會撈到貝殼代幣，稀有魚掉得更多</small></div>
       <div class="gmachine" id="gmachine"><svg viewBox="0 0 200 220" aria-hidden="true"><rect x="40" y="150" width="120" height="62" rx="10" fill="#e2483d" stroke="#10303f" stroke-width="4"/><rect x="88" y="172" width="26" height="26" rx="5" fill="#2a1a12"/><circle cx="64" cy="181" r="12" fill="#ffd23f" stroke="#10303f" stroke-width="3"/><path d="M64 172 v18" stroke="#10303f" stroke-width="3"/><circle cx="100" cy="88" r="70" fill="#dff4fb" stroke="#10303f" stroke-width="4"/><g class="gballs" id="gballs"></g><ellipse cx="74" cy="52" rx="16" ry="8" fill="#fff" opacity=".7" transform="rotate(-30 74 52)"/><rect x="70" y="10" width="60" height="16" rx="6" fill="#ffd23f" stroke="#10303f" stroke-width="3"/><text x="100" y="23" font-size="12" text-anchor="middle" fill="#10303f" font-family="Huninn,sans-serif">幸運扭蛋</text></svg></div>
       <div class="glim" id="gLim" hidden></div><div id="gRes" hidden></div>
-      <div class="btns gbtns"><button class="big" id="g1">抽 1 次<small>🐚5</small></button><button class="big alt" id="g10">抽 10 次<small>🐚45・必出稀有</small></button></div>
+      <div class="btns gbtns"><button class="big" id="g1">抽 1 次<small>🐚5</small></button><button class="big alt" id="g10">抽 10 次<small>🐚45・只要 9 次的價格・必出稀有</small></button></div>
             <p class="gnote"><span id="gRate">機率：普通 65%・稀有 27%・史詩 7%・傳說 1%・外觀不會重複，收齊後改送金幣</span><br><span id="gPity"></span></p>
     </div>
 </div></div>
@@ -908,7 +911,7 @@ html.fit3 .app>section{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-ac
   <button data-v="shop"><i id="hBadge" hidden></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12 h18 a9 7 0 0 1 -18 0Z"/><path d="M8 9 q1 -3 0 -5 M12 9 q1 -3 0 -5 M16 9 q1 -3 0 -5"/></svg>海產店</button>
   <button data-v="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8 l9 -5 l9 5 v11 h-18Z"/><path d="M3 8 h18 M9 13 h6"/></svg>倉庫</button>
   <button data-v="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 V5 M6 11 l6 -6 l6 6"/></svg>升級<i id="uBadge" hidden></i></button>
-  <button data-v="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>更多<i id="mBadge" hidden></i></button>
+  <button data-v="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>更多<i id="mBadge" hidden></i><i class="ndot" id="mDot" hidden></i></button>
 </div></nav>
 <div class="toast" id="toast" hidden></div>
 <div class="tring none" id="tring" hidden></div><div class="tring2" id="tring2" hidden><span>浮標</span></div>
@@ -2347,7 +2350,7 @@ function renderMore(){
  if(S.seg.more==="dex")renderDex();
  const E=ev(),sf=seasonFish();
  if(0)$("evcard").innerHTML=`<b>${SEASONS[curSeason()].n}</b>・季節魚：${sf.map(f=>S.st.caught[f.k]?f.n:"？？？").join("、")}・季節料理售價 +30%${E?`<br>🎉 <b>${E.n}</b>・${E.d}`:""}${(()=>{const N=nextEv();return N?`<br>下一個活動：${N.n}（${N.on} 起）・${N.d}`:""})()}<br>明日天氣：${wxNext().n}`;
-}
+;try{newDots()}catch(e){}}
 function renderDex(){
  const got=kinds(),lv=level().n;
  $("dexProg").textContent=`${kindsB()} / ${BASEF.length} 種${got>kindsB()?`・季節魚 ${got-kindsB()}`:""}`;$("dexBar").style.width=kindsB()/BASEF.length*100+"%";
@@ -2571,11 +2574,32 @@ function seg(id,key,pfx){
 }
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
 [["segShop","shop","sp-"],["segStore","store","p-"],["segUp","up",""],["segMore","more","p-"]].forEach(([id,key,pfx])=>$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;S.seg[key]=b.dataset.v;save();seg(id,key,pfx);renderAll()});
+/* ---------- red dots for newly unlocked cosmetics: 更多 → 外觀 → 分類 → 項目, each cleared when tapped ---------- */
+const NCAT={looks:["look",()=>LOOKS,o=>lookOK(o)],boats:["boat",()=>BOATS,o=>boatOK(o)],decors:["decor",()=>DECOR,o=>decorOK(o)],rods:["rod",()=>RTIER,o=>rodOK(o)],titles:["title",()=>[...Object.entries(SPOTREW).map(([k,[c,n]])=>({k:"s_"+k,n,_ok:()=>(S.spotRew||[]).includes(k)})),...GTITLE.map(([k,n])=>({k,n,_ok:()=>gOwn(k)})),...EVT_TITLES.map(o=>({...o,_ok:()=>titleOK(o)}))],o=>o._ok?o._ok():false]};
+function newScan(){const all=[];Object.entries(NCAT).forEach(([cat,[ty,list,ok]])=>list().forEach(o=>{if(ok(o))all.push(cat+":"+o.k)}));
+ const N=S.nb;if(!N||!N.known){S.nb={known:all,items:[],more:false,tab:false,sub:{}};return}
+ const fresh=all.filter(x=>!N.known.includes(x));if(!fresh.length)return;
+ N.known.push(...fresh);fresh.forEach(x=>{if(!N.items.includes(x))N.items.push(x);N.sub[x.split(":")[0]]=true});N.more=true;N.tab=true;save()}
+function newDots(){const N=S.nb||{items:[],sub:{}};const show=(el,on)=>{if(el)el.hidden=!on};
+ show($("mDot"),N.more&&$("mBadge").hidden);show($("lDot"),N.tab);
+ document.querySelectorAll("[data-nd]").forEach(el=>show(el,!!N.sub[el.dataset.nd]));
+ Object.keys(NCAT).forEach(cat=>{const box=$(cat);if(!box)return;box.querySelectorAll(".look").forEach(b=>{const k=cat==="titles"?(b.dataset.k||titleKey(b.dataset.t)):b.dataset.k,on=N.items.includes(cat+":"+k);let d=b.querySelector(":scope>.ndot.it");if(on&&!d){d=document.createElement("i");d.className="ndot it";b.appendChild(d)}else if(!on&&d)d.remove()})})}
+const titleKey=t=>{const sp=Object.entries(SPOTREW).find(([k,[c,n]])=>n===t);if(sp)return "s_"+sp[0];const g=GTITLE.find(([k,n])=>n===t);if(g)return g[0];const e=EVT_TITLES.find(o=>o.n===t);return e?e.k:""};
+function newAck(level,key){const N=S.nb;if(!N)return;let ch=false;
+ if(level==="more"&&N.more){N.more=false;ch=true}
+ if(level==="tab"&&N.tab){N.tab=false;ch=true}
+ if(level==="sub"&&N.sub[key]){N.sub[key]=false;ch=true}
+ if(level==="item"){const i=N.items.indexOf(key);if(i>=0){N.items.splice(i,1);ch=true;const c=key.split(":")[0];if(!N.items.some(x=>x.startsWith(c+":")))N.sub[c]=false;if(!N.items.length){N.tab=false;N.more=false}}}
+ if(ch){save();newDots()}}
+document.addEventListener("click",e=>{const nb=e.target.closest("#nav [data-v=more]");if(nb)newAck("more");
+ const tb=e.target.closest("#segMore [data-v=look]");if(tb)newAck("tab");
+ const sb=e.target.closest("#lookSeg [data-v]");if(sb)newAck("sub",sb.dataset.v);
+ const it=e.target.closest(".looks .look");if(it){const box=it.parentElement&&it.parentElement.id;if(NCAT[box])newAck("item",box+":"+(box==="titles"?(it.dataset.k||titleKey(it.dataset.t)):it.dataset.k))}},true);
 function badges(){
  const g=openGoals().filter(q=>(q.f()||0)>=q.g).length,a=ACH.filter((x,i)=>!S.ach.includes(i)&&(x.f()||0)>=x.g).length,u=UP.filter(x=>L(x.k)<umax(x)&&S.coins>=cost(x)).length;
  const set=(id,n)=>{$(id).hidden=!n;$(id).textContent=n};
  const od=(S.orders||[]).filter(canDeliver).length,sr=DEXLOC().filter(l=>locDone(l.k)&&!(S.spotRew||[]).includes(l.k)).length;
- set("gBadge",g);set("aBadge",a);set("mBadge",g+a+sr);set("uBadge",u);set("oBadge",od);set("hBadge",od);set("dBadge",sr);
+ set("gBadge",g);set("aBadge",a);set("mBadge",g+a+sr);set("uBadge",u);set("oBadge",od);set("hBadge",od);set("dBadge",sr);try{newScan();newDots()}catch(e){console.warn(e)}
 }
 function renderAll(){
  renderHeader();renderStore();badges();
