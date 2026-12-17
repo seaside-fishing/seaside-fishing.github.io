@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797504403"</script><script src="firebase-config.js?v=1797504403"></script><script src="account.js?v=1797504403"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797521809"</script><script src="firebase-config.js?v=1797521809"></script><script src="account.js?v=1797521809"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -784,6 +784,7 @@ i.ndot{display:inline-block;width:10px;height:10px;min-width:0;padding:0;border-
 .look>i.ndot.it{position:absolute;right:5px;top:5px;margin:0;z-index:2}
 .sb s.was{opacity:.55;font-size:.85em;text-decoration-thickness:2px}.sb b.up{color:#d6302a}.sb b.dn{color:#1f9a4a}
 #stBar.over{background:linear-gradient(90deg,#ff6f59,#ffb347)}
+html{background:#23435a}html.iosgap,html.iosgap body{height:var(--appH)}html.iosgap .nav{bottom:calc(-1 * var(--iosGap))}
 /* ---- safety net: auto-compact when content would not fit (any device) ---- */
 @media (max-width:1023px) and (min-height:521px),(max-width:1023px) and (orientation:portrait){.app{padding-bottom:calc(var(--navH,80px) + 4px)}}
 html.fit1 .top{margin-bottom:6px}html.fit1 .top h1{font-size:clamp(20px,6vw,28px);margin-bottom:4px}
@@ -1405,7 +1406,7 @@ const stamMax=()=>20+3*L("lunch");
 /* ---------- sound (Web Audio) ---------- */
 const AU={ctx:null,m:null,dry:null,wet:null,rev:null,noise:null,next:0,step:0,iv:0,tk:null,amb:null,ambK:null};
 function makeIR(c,sec,decay){const n=Math.floor(c.sampleRate*sec),b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,decay)}return b}
-function ac(){try{if(!AU.ctx){const c=AU.ctx=new(window.AudioContext||window.webkitAudioContext)();
+function ac(){if(document.hidden)return null;try{if(!AU.ctx){const c=AU.ctx=new(window.AudioContext||window.webkitAudioContext)();
   const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.connect(c.destination);
   AU.m=c.createGain();AU.m.gain.value=.8;AU.m.connect(comp);
   AU.dry=c.createGain();AU.dry.connect(AU.m);
@@ -1582,13 +1583,18 @@ function playStep(T,i,t){
 function sched(){const c=AU.ctx,T=curTrack();if(AU.tk!==T.k){AU.tk=T.k;AU.step=0;loadTrack(T);if(ALT[T.k])loadInst(ALT[T.k]);loadInst("piano");AU.next=Math.max(AU.next,c.currentTime+.05);const A=ARR[T.k]||ARR.breeze;AU.wet.gain.setTargetAtTime(A.rev*1.4,c.currentTime,.5)}
  const SG=buildSong(T);while(AU.next<c.currentTime+.3){playStep(T,AU.step,AU.next);AU.next+=T.st;AU.step=(AU.step+1)%SG.steps}}
 const MUS={els:[],k:null,list:[],idx:0,cur:-1};
+/* ---------- no sound at all while the page is in the background or the screen is off ---------- */
+(()=>{let off=false;const quiet=()=>{if(off)return;off=true;try{Object.values(MUS.els).forEach(o=>{o.wasPlaying=!o.a.paused;o.a.pause()})}catch(e){}try{AU.ctx&&AU.ctx.state==="running"&&AU.ctx.suspend()}catch(e){}};
+ const wake=()=>{if(document.hidden||!off)return;off=false;try{if(AU.ctx&&(S.sfx||S.music))AU.ctx.resume().catch(()=>{})}catch(e){}if(S.music){try{const o=MUS.els[MUS.cur];if(o&&o.wasPlaying)o.a.play().catch(()=>{})}catch(e){}}};
+ document.addEventListener("visibilitychange",()=>document.hidden?quiet():wake());addEventListener("pagehide",quiet);addEventListener("freeze",quiet);addEventListener("blur",()=>{if(document.hidden)quiet()});addEventListener("pageshow",wake);addEventListener("focus",wake);
+ if(navigator.mediaSession){try{["play","pause","nexttrack","previoustrack"].forEach(a=>navigator.mediaSession.setActionHandler(a,null))}catch(e){}}})();
 function musEl(n){if(MUS.els[n])return MUS.els[n];const a=new Audio();a.preload="auto";const o={a,g:null};
  try{const s=AU.ctx.createMediaElementSource(a);o.g=AU.ctx.createGain();o.g.gain.value=0;s.connect(o.g);o.g.connect(AU.m)}catch(e){}
  a.addEventListener("ended",()=>{if(MUS.els[MUS.cur]===o)nextSong()});return MUS.els[n]=o}
 function fadeTo(o,v,sec){if(o.g){const c=AU.ctx.currentTime;o.g.gain.cancelScheduledValues(c);o.g.gain.setValueAtTime(o.g.gain.value,c);o.g.gain.linearRampToValueAtTime(v,c+sec)}else o.a.volume=v}
 function startSong(k){
  const n=MUS.cur===0?1:0,o=musEl(n),old=MUS.els[MUS.cur];
- MUS.k=k;MUS.cur=n;o.a.src="music/"+k+".mp3";o.a.currentTime=0;o.a.play().catch(()=>{});fadeTo(o,.75,1.2);
+ MUS.k=k;MUS.cur=n;o.a.src="music/"+k+".mp3";o.a.currentTime=0;if(!document.hidden)o.a.play().catch(()=>{});else o.wasPlaying=true;fadeTo(o,.75,1.2);
  if(old){fadeTo(old,0,1.2);setTimeout(()=>{if(MUS.els[MUS.cur]!==old)old.a.pause()},1400)}
  if($("tracks")&&S.nav==="more")renderMore();
 }
@@ -2254,7 +2260,7 @@ function renderStore(){
  EVI={evIcon,seasonIcon};
  $("stash").innerHTML=tile(E?"ev":"se","evinfo",E?evIcon(E.k):seasonIcon,`${E?E.n:SEASONS[ss].n+"限定"}・活動與加成`,E?`<i class="evdot">!</i>`:(sf?`<i>${sf}</i>`:""))
   +tile(`sh${(S.shell||0)>=5?" ready":""}`,"gacha",machine,`扭蛋 🐚${S.shell||0}`,(S.shell||0)>=5?`<i class="evdot">${Math.min(99,Math.floor((S.shell||0)/5))}</i>`:"")
-  +tile("li","login",`<rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#10303f" stroke-width="2"/><path d="M6 15 Q6 9 12 9 H36 Q42 9 42 15 V19 H6Z" fill="#4f86c6" stroke="#10303f" stroke-width="2"/><path d="M15 5 v8 M33 5 v8" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path d="M15 30 l6 6 l12 -12" stroke="#2f9e6e" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,`簽到紀錄・連續 ${S.login.m===mkey(new Date())?S.login.streak:0} 天`,`<i class="lidot">${S.login.m===mkey(new Date())?S.login.streak:0}</i>`)
+  +tile("li","login",`<rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#10303f" stroke-width="2"/><path d="M6 15 Q6 9 12 9 H36 Q42 9 42 15 V19 H6Z" fill="#4f86c6" stroke="#10303f" stroke-width="2"/><path d="M15 5 v8 M33 5 v8" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path d="M15 30 l6 6 l12 -12" stroke="#2f9e6e" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,`簽到紀錄・連續 ${S.login.m===mkey(new Date())?S.login.streak:0} 天`)
   +(od?tile("od","shop:ord",box,"訂單可交貨",`<i>${od}</i>`):"")
   +(window.SEASIDE_BOARD?tile("lb","board",`<path d="M14 8 H34 V18 Q34 30 24 30 Q14 30 14 18Z" fill="#ffd34d" stroke="#10303f" stroke-width="2"/><path d="M14 12 H7 Q7 22 15 22 M34 12 H41 Q41 22 33 22" fill="none" stroke="#10303f" stroke-width="2"/><rect x="20" y="30" width="8" height="6" fill="#e8b830" stroke="#10303f" stroke-width="2"/><rect x="14" y="36" width="20" height="6" rx="2" fill="#8a5a2a" stroke="#10303f" stroke-width="2"/><path d="M19 13 V20" stroke="#fff6c0" stroke-width="3" stroke-linecap="round"/>`,"排行榜"):"");}
 }
@@ -2504,7 +2510,10 @@ function renderGacha(){if(!$("gballs").childElementCount)$("gballs").innerHTML=[
  $("g1").disabled=(S.shell||0)<5;$("g10").disabled=(S.shell||0)<45}
 $("gTabs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;GT=b.dataset.g;$("gRes").hidden=true;$("gmachine").hidden=false;renderGacha();sfx("coin")};
 /* ---------- real visible height (Android PWA: 100dvh can be taller than the window) ---------- */
-(()=>{const set=()=>{const h=Math.round(Math.min(innerHeight,document.documentElement.clientHeight||innerHeight));if(h>0)document.documentElement.style.setProperty("--appH",h+"px")};set();addEventListener("resize",set);addEventListener("orientationchange",()=>setTimeout(set,250));window.visualViewport&&visualViewport.addEventListener("resize",set);addEventListener("pageshow",set);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(set,100)})})();
+(()=>{const IOSSA=navigator.standalone===true;const set=()=>{const D=document.documentElement;let h=Math.round(Math.min(innerHeight,D.clientHeight||innerHeight));
+ // iPhone home-screen app (status bar black-translucent): innerHeight leaves out the status-bar height, so the page ends short and a blank strip shows at the bottom
+ if(IOSSA){const full=Math.round(innerWidth<innerHeight?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)),gap=full-h;if(gap>0&&gap<90){D.style.setProperty("--iosGap",gap+"px");D.classList.add("iosgap");h=full}else{D.classList.remove("iosgap");D.style.removeProperty("--iosGap")}}
+ if(h>0)D.style.setProperty("--appH",h+"px")};set();addEventListener("resize",set);addEventListener("orientationchange",()=>setTimeout(set,250));window.visualViewport&&visualViewport.addEventListener("resize",set);addEventListener("pageshow",set);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(set,100)})})();
 /* ---------- safety net: measure nav, then compact step by step until the open page fits ---------- */
 (()=>{const H=document.documentElement,LV=["fit1","fit2","fit3"];let busy=0,raf=0;
  const nav=()=>document.querySelector(".nav");
@@ -2513,7 +2522,7 @@ $("gTabs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;GT=b.da
   const n=nav(),nr=n&&n.getBoundingClientRect(),limit=(nr&&nr.width>nr.height&&nr.top>innerHeight/2)?nr.top:innerHeight;
   let worst=sec.scrollHeight-sec.clientHeight;const sr=sec.getBoundingClientRect();
   sec.querySelectorAll(".ctrl,.btns").forEach(c=>{if(c.offsetParent){const b=c.getBoundingClientRect().bottom;worst=Math.max(worst,b-Math.min(limit,sr.bottom))}});return worst};
- const appFix=()=>{const a=document.querySelector(".app");if(!a)return;const r=a.getBoundingClientRect(),extra=r.bottom-Math.max(innerHeight,H.clientHeight||0);if(extra>1&&r.height-extra>200)H.style.setProperty("--appH",Math.floor(r.height-extra)+"px")};
+ const appFix=()=>{const a=document.querySelector(".app");if(!a||H.classList.contains("iosgap"))return;const r=a.getBoundingClientRect(),extra=r.bottom-Math.max(innerHeight,H.clientHeight||0);if(extra>1&&r.height-extra>200)H.style.setProperty("--appH",Math.floor(r.height-extra)+"px")};
  function fit(){if(busy)return;busy=1;try{navH();appFix();LV.forEach(c=>H.classList.remove(c));
   for(let i=0;i<LV.length&&over()>2;i++)H.classList.add(LV[i])}finally{busy=0}}
  const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
