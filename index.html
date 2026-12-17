@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797484978"</script><script src="firebase-config.js?v=1797484978"></script><script src="account.js?v=1797484978"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797485340"</script><script src="firebase-config.js?v=1797485340"></script><script src="account.js?v=1797485340"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -755,6 +755,18 @@ body.tutting .hl{box-shadow:none!important;animation:none!important}
 .tring2 span{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:#ffd34d;color:#3a2a20;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;white-space:nowrap;border:2px solid #3a2a20}
 @keyframes tspin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.tring2::before{animation:none}}
+/* ---- safety net: auto-compact when content would not fit (any device) ---- */
+@media (max-width:1023px) and (min-height:521px),(max-width:1023px) and (orientation:portrait){.app{padding-bottom:calc(var(--navH,80px) + 4px)}}
+html.fit1 .top{margin-bottom:6px}html.fit1 .top h1{font-size:clamp(20px,6vw,28px);margin-bottom:4px}
+html.fit1 .pill{min-height:0;padding-top:4px;padding-bottom:4px}
+html.fit1 .ctrl{gap:6px;padding-top:8px;padding-bottom:8px}
+html.fit1 .chip{min-height:36px;padding-top:4px;padding-bottom:4px}
+html.fit1 .big{min-height:46px}
+html.fit2 .top h1{display:none}
+html.fit2 .ctrl{gap:4px;padding-top:6px;padding-bottom:6px}
+html.fit2 .chip{min-height:32px;font-size:14px}
+html.fit2 .big{min-height:40px;font-size:17px}
+html.fit3 .app>section{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
 </style>
 
 <div class="app">
@@ -2293,6 +2305,23 @@ function renderGacha(){if(!$("gballs").childElementCount)$("gballs").innerHTML=[
  $("g1").disabled=(S.shell||0)<5;$("g10").disabled=(S.shell||0)<45}
 /* ---------- real visible height (Android PWA: 100dvh can be taller than the window) ---------- */
 (()=>{const set=()=>{const h=Math.round(Math.min(innerHeight,document.documentElement.clientHeight||innerHeight));if(h>0)document.documentElement.style.setProperty("--appH",h+"px")};set();addEventListener("resize",set);addEventListener("orientationchange",()=>setTimeout(set,250));window.visualViewport&&visualViewport.addEventListener("resize",set);addEventListener("pageshow",set);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(set,100)})})();
+/* ---------- safety net: measure nav, then compact step by step until the open page fits ---------- */
+(()=>{const H=document.documentElement,LV=["fit1","fit2","fit3"];let busy=0,raf=0;
+ const nav=()=>document.querySelector(".nav");
+ const navH=()=>{const n=nav();if(!n)return;const r=n.getBoundingClientRect();if(r.width>r.height&&r.bottom>=innerHeight-2)H.style.setProperty("--navH",Math.ceil(r.height)+"px");else H.style.removeProperty("--navH")};
+ const over=()=>{const sec=[...document.querySelectorAll(".app>section")].find(x=>!x.hidden&&x.offsetParent);if(!sec)return 0;
+  const n=nav(),nr=n&&n.getBoundingClientRect(),limit=(nr&&nr.width>nr.height&&nr.top>innerHeight/2)?nr.top:innerHeight;
+  let worst=sec.scrollHeight-sec.clientHeight;const sr=sec.getBoundingClientRect();
+  sec.querySelectorAll(".ctrl,.btns").forEach(c=>{if(c.offsetParent){const b=c.getBoundingClientRect().bottom;worst=Math.max(worst,b-Math.min(limit,sr.bottom))}});return worst};
+ const appFix=()=>{const a=document.querySelector(".app");if(!a)return;const r=a.getBoundingClientRect(),extra=r.bottom-Math.max(innerHeight,H.clientHeight||0);if(extra>1&&r.height-extra>200)H.style.setProperty("--appH",Math.floor(r.height-extra)+"px")};
+ function fit(){if(busy)return;busy=1;try{navH();appFix();LV.forEach(c=>H.classList.remove(c));
+  for(let i=0;i<LV.length&&over()>2;i++)H.classList.add(LV[i])}finally{busy=0}}
+ const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
+ window.fitGuard=later;addEventListener("resize",later);addEventListener("orientationchange",()=>setTimeout(later,300));addEventListener("pageshow",later);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)later()});
+ document.addEventListener("click",e=>{if(e.target.closest("#nav,.seg,.subseg,[data-go]"))later()},true);
+ document.fonts&&document.fonts.ready.then(later);setTimeout(later,600);setTimeout(later,2500);
+ const ro=new ResizeObserver(later);document.querySelectorAll(".nav,.top").forEach(e=>ro.observe(e));})();
 /* ---------- keep fisher and bobber in view at any panel shape ---------- */
 function placeSun(x,vw,y){const sx=Math.min(540,x+vw-62),sy=Math.max(70,(y||0)+70);["sun","sunGlow"].forEach(id=>{$(id).setAttribute("cx",sx.toFixed(1));$(id).setAttribute("cy",sy.toFixed(1))})}
 function fitScene(){const sv=$("sceneSvg"),r=sv.getBoundingClientRect();if(!r.width||!r.height)return;const a=r.width/r.height;
