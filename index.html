@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797436047"</script><script src="firebase-config.js?v=1797436047"></script><script src="account.js?v=1797436047"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797472816"</script><script src="firebase-config.js?v=1797472816"></script><script src="account.js?v=1797472816"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -695,6 +695,17 @@ h1{display:none}
  #v-sea .ctrl .chips{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;row-gap:0;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:18px;touch-action:pan-x}
  .stash .hud.tile{min-width:52px;padding:2px 4px;border-radius:11px}.stash .hud.tile .ti,.stash .hud.tile .ti svg{width:30px;height:30px}.stash .hud.tile small{font-size:9.5px;max-width:66px}
 }
+
+/* v58: HUD = bare icons, no frame, no text */
+.stash .hud.tile{background:none!important;border:0!important;box-shadow:none!important;padding:2px!important;min-width:0!important;border-radius:12px!important}
+.stash .hud.tile small{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+.stash .hud.tile .ti,.stash .hud.tile .ti svg{width:46px!important;height:46px!important}
+.stash .hud.tile .ti svg{filter:drop-shadow(0 2px 0 rgba(16,48,63,.35)) drop-shadow(0 0 6px rgba(255,255,255,.55))}
+.stash .hud.tile:active .ti{transform:scale(.92)}
+.stash .hud.tile:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.stash .hud.tile .ti>i{right:-6px;top:-4px}
+.stash{gap:10px!important}
+@media(max-width:700px),(max-height:520px) and (orientation:landscape){.stash .hud.tile .ti,.stash .hud.tile .ti svg{width:38px!important;height:38px!important}.stash{gap:8px!important}}
 </style>
 
 <div class="app">
@@ -2035,15 +2046,17 @@ function renderStore(){
   duanwu:`<path d="M8 26 L24 6 L40 26 L24 42Z" fill="#3f9e5a" stroke="#10303f" stroke-width="2" stroke-linejoin="round"/><path d="M8 26 H40" stroke="#c9391e" stroke-width="2.4"/>`,
   halloween:`<ellipse cx="24" cy="26" rx="18" ry="15" fill="#ff8a1a" stroke="#10303f" stroke-width="2"/><path d="M16 22 l4 4 h-8Z M32 22 l4 4 h-8Z M14 32 q10 6 20 0" fill="#3a1a0a" stroke="#3a1a0a"/><path d="M24 11 v-6" stroke="#2f6a2a" stroke-width="3"/>`}[k]||`<path d="M8 40 L20 8 L40 28Z" fill="#ffd23f" stroke="#10303f" stroke-width="2" stroke-linejoin="round"/>${[[30,8,"#e2483d"],[38,16,"#4f86c6"],[34,4,"#37b26c"],[42,8,"#ff6f9a"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${c}"/>`).join("")}`);
  const cal=on=>{const [m,d]=on.split("/");return `<rect x="6" y="8" width="36" height="34" rx="6" fill="#fff" stroke="#10303f" stroke-width="2"/><path d="M6 14 Q6 8 12 8 H36 Q42 8 42 14 V18 H6Z" fill="#e2483d" stroke="#10303f" stroke-width="2"/><path d="M15 4 v8 M33 4 v8" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><text x="24" y="37" font-size="17" text-anchor="middle" fill="#10303f" font-family="Fredoka,sans-serif" font-weight="700">${d}</text><text x="24" y="16.5" font-size="7" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif">${m}月</text>`};
- const tile=(cls,go,icon,label,extra="")=>`<button class="hud tile ${cls}" data-go="${go}"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true">${icon}</svg>${extra}</span><small>${label}</small></button>`;
+ const tile=(cls,go,icon,label,extra="")=>`<button class="hud tile ${cls}" data-go="${go}" aria-label="${label}" title="${label}"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true">${icon}</svg>${extra}</span><small>${label}</small></button>`;
+ const frost=`<defs><radialGradient id="frg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#d6f3ff"/><stop offset="1" stop-color="#8fd3f4"/></radialGradient></defs><g stroke="#10303f" stroke-width="5.5" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<path transform="rotate(${a} 24 24)" d="M24 3 V45 M24 10 l-6 -5 M24 10 l6 -5 M24 38 l-6 5 M24 38 l6 5 M24 17 l-5 -3 M24 17 l5 -3 M24 31 l-5 3 M24 31 l5 3"/>`).join("")}</g><g stroke="url(#frg)" stroke-width="3" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<path transform="rotate(${a} 24 24)" d="M24 3 V45 M24 10 l-6 -5 M24 10 l6 -5 M24 38 l-6 5 M24 38 l6 5 M24 17 l-5 -3 M24 17 l5 -3 M24 31 l-5 3 M24 31 l5 3"/>`).join("")}</g><circle cx="24" cy="24" r="5" fill="#fff" stroke="#10303f" stroke-width="2"/><circle cx="22.5" cy="22.5" r="1.4" fill="#bfe9fb"/>`;
+ const seasonIcon=ss==="winter"?frost:`<g transform="translate(2 2) scale(2.2)">${ic}</g>`;
  const fishIcon=`<svg x="-2" y="12" width="52" height="30" viewBox="0 -3 122 70">${art(sfl[0].k,1).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg><g transform="translate(0 -1) scale(.75)"><circle cx="10" cy="10" r="10" fill="#fff" stroke="#10303f" stroke-width="1.8"/><g transform="translate(1 1) scale(.9)">${ic}</g></g>`;
  const machine=`<g transform="translate(4 1)"><rect x="8" y="30" width="24" height="14" rx="3" fill="#e2483d" stroke="#10303f" stroke-width="2"/><rect x="17" y="35" width="6" height="6" rx="1.5" fill="#2a1a12"/><circle cx="20" cy="18" r="14" fill="#dff4fb" stroke="#10303f" stroke-width="2"/><circle cx="14" cy="20" r="4" fill="#ff6f9a"/><circle cx="23" cy="23" r="4" fill="#4f86c6"/><circle cx="25" cy="14" r="4" fill="#ffd23f"/><circle cx="16" cy="12" r="3.4" fill="#5ad88a"/><ellipse cx="14" cy="10" rx="3" ry="1.6" fill="#fff" opacity=".8"/></g>`;
  const box=`<path d="M6 18 L24 10 L42 18 V36 L24 44 L6 36Z" fill="#d8a060" stroke="#10303f" stroke-width="2" stroke-linejoin="round"/><path d="M6 18 L24 26 L42 18 M24 26 V44" stroke="#10303f" stroke-width="2" fill="none"/><path d="M15 14 L33 22" stroke="#f6e0b0" stroke-width="3"/>`;
- $("stash").innerHTML=(E?tile("ev","more:goals",evIcon(E.k),`${E.n}`,`<i class="tag">進行中</i>`):"")
-  +tile("se","sea:season",fishIcon,`${SEASONS[ss].n}限定 +30%`,sf?`<i>${sf}</i>`:"")
+ $("stash").innerHTML=(E?tile("ev","more:goals",evIcon(E.k),`${E.n}（進行中）`):"")
+  +tile("se","sea:season",seasonIcon,`${SEASONS[ss].n}限定 +30%`,sf?`<i>${sf}</i>`:"")
   +tile(`sh${(S.shell||0)>=5?" ready":""}`,"gacha",machine,`扭蛋 🐚${S.shell||0}`)
   +(od?tile("od","shop:ord",box,"訂單可交貨",`<i>${od}</i>`):"")
-  +(!E&&N?tile("nx","more:goals",cal(N.on),`${N.n}`,`<i class="tag">預告</i>`):"")
+  +(!E&&N?tile("nx","more:goals",cal(N.on),`${N.n}（預告 ${N.on}）`):"")
   +(window.SEASIDE_BOARD?tile("lb","board",`<path d="M14 8 H34 V18 Q34 30 24 30 Q14 30 14 18Z" fill="#ffd34d" stroke="#10303f" stroke-width="2"/><path d="M14 12 H7 Q7 22 15 22 M34 12 H41 Q41 22 33 22" fill="none" stroke="#10303f" stroke-width="2"/><rect x="20" y="30" width="8" height="6" fill="#e8b830" stroke="#10303f" stroke-width="2"/><rect x="14" y="36" width="20" height="6" rx="2" fill="#8a5a2a" stroke="#10303f" stroke-width="2"/><path d="M19 13 V20" stroke="#fff6c0" stroke-width="3" stroke-linecap="round"/>`,"排行榜"):"");}
 }
 $("stash").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;const [v,s]=b.dataset.go.split(":");
