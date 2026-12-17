@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797480964"</script><script src="firebase-config.js?v=1797480964"></script><script src="account.js?v=1797480964"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797483211"</script><script src="firebase-config.js?v=1797483211"></script><script src="account.js?v=1797483211"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1771,7 +1771,8 @@ let FS={ph:"idle",fish:null,p:0,dir:1,z0:0,zw:0,raf:0,to:0,card:0};
 const ROD={H:[174,172],a0:Math.atan2(98-172,280-174),L:128,mode:"idle",t0:0,land:[400,216],from:[0,0],fish:null,nib:0,nextNib:0,spl:[],lastTip:[280,98]};
 const ease=t=>t<0?0:t>1?1:t<.5?2*t*t:1-(-2*t+2)**2/2,lerp=(a,b,t)=>a+(b-a)*t;
 function rodSet(mode,extra){Object.assign(ROD,{mode,t0:performance.now()},extra||{})}
-function rodCast(){rodSet("cast",{land:[370+Math.random()*110,214+Math.random()*10],rel:null})}
+const VIS={x:0,w:640};
+function rodCast(){const hi=Math.min(480,VIS.x+VIS.w-30),lo=Math.max(320,Math.min(370,hi-60));rodSet("cast",{land:[lo+Math.random()*Math.max(0,hi-lo),214+Math.random()*10],rel:null})}
 const STAR=(x,y,r,c,o=1)=>`<path d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="${c}" opacity="${o}"/>`;
 function jumpFX(f){const c=TCOL[f.t],tt=f.t,a=art(f.k,80).replace("<svg ",`<svg x="-40" y="-23" `);
  const rays=tt>=2?`<g id="jrays">${Array.from({length:tt===3?14:9},(_,i)=>{const a0=i/(tt===3?14:9)*Math.PI*2,r=tt===3?72:58,w=.13;return `<path d="M0 0 L${(r*Math.cos(a0-w)).toFixed(1)} ${(r*Math.sin(a0-w)).toFixed(1)} L${(r*Math.cos(a0+w)).toFixed(1)} ${(r*Math.sin(a0+w)).toFixed(1)}Z" fill="${tt===3?"#ffe066":"#bfe6ff"}" opacity="${tt===3?.55:.4}"/>`}).join("")}</g>`:"";
@@ -2293,9 +2294,9 @@ function renderGacha(){if(!$("gballs").childElementCount)$("gballs").innerHTML=[
 /* ---------- keep fisher and bobber in view at any panel shape ---------- */
 function placeSun(x,vw,y){const sx=Math.min(540,x+vw-62),sy=Math.max(70,(y||0)+70);["sun","sunGlow"].forEach(id=>{$(id).setAttribute("cx",sx.toFixed(1));$(id).setAttribute("cy",sy.toFixed(1))})}
 function fitScene(){const sv=$("sceneSvg"),r=sv.getBoundingClientRect();if(!r.width||!r.height)return;const a=r.width/r.height;
- if(a>=1.5){sv.setAttribute("viewBox","0 0 640 360");sv.setAttribute("preserveAspectRatio","xMidYMax slice");const vw=Math.min(640,360*a);placeSun((640-vw)/2,vw,0);return}
+ if(a>=1.5){sv.setAttribute("viewBox","0 0 640 360");sv.setAttribute("preserveAspectRatio","xMidYMax slice");const vw=Math.min(640,360*a);VIS.x=(640-vw)/2;VIS.w=vw;placeSun((640-vw)/2,vw,0);return}
  const vw=a>=1?Math.min(640,360*a):Math.max(470,Math.min(640,360*a)),vh=vw/a,x=Math.max(0,Math.min(640-vw,285-vw/2+ (vw<640?-10:0))),y=Math.min(0,200-vh*.56);
- sv.setAttribute("viewBox",`${x.toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);sv.setAttribute("preserveAspectRatio","xMidYMid meet");placeSun(x,vw,y)}
+ sv.setAttribute("viewBox",`${x.toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);sv.setAttribute("preserveAspectRatio","xMidYMid meet");VIS.x=x;VIS.w=vw;placeSun(x,vw,y)}
 new ResizeObserver(()=>fitScene()).observe(document.querySelector("#v-sea .scene"));
 /* ---------- one-screen pager: lists flip by page instead of scrolling ---------- */
 const PG={};
