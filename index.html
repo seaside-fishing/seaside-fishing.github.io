@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797479121"</script><script src="firebase-config.js?v=1797479121"></script><script src="account.js?v=1797479121"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797479384"</script><script src="firebase-config.js?v=1797479384"></script><script src="account.js?v=1797479384"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -744,6 +744,16 @@ body.tutting .hl{box-shadow:none!important;animation:none!important}
 .coach.mini .mrow p{margin:0;flex:1;font-size:14px;line-height:1.5}.coach.mini .mrow b{color:#c9442e}
 .coach.mini .tstep{flex:none;font-size:12px;font-weight:800;color:#9a8a7a}
 .coach.mini .skip{flex:none;font-size:12px}
+
+/* v62: seat bubbles never squish below two lines */
+#seats .seat:not(.empty){grid-template-rows:minmax(46px,1fr) auto auto}
+@media(min-width:700px){#seats[data-n="5"] .seat:not(.empty),#seats[data-n="6"] .seat:not(.empty){grid-template-rows:auto minmax(46px,1fr) auto auto}}
+#seats .bubble{min-height:46px}
+.tring2{position:fixed;z-index:29;pointer-events:none;border-radius:50%;background:rgba(255,255,255,.14)}
+.tring2::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px dashed #ffd34d;box-shadow:0 0 0 3px rgba(16,48,63,.45);animation:tspin 5s linear infinite}
+.tring2 span{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:#ffd34d;color:#3a2a20;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;white-space:nowrap;border:2px solid #3a2a20}
+@keyframes tspin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.tring2::before{animation:none}}
 </style>
 
 <div class="app">
@@ -860,7 +870,7 @@ body.tutting .hl{box-shadow:none!important;animation:none!important}
   <button data-v="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>更多<i id="mBadge" hidden></i></button>
 </div></nav>
 <div class="toast" id="toast" hidden></div>
-<div class="tring none" id="tring" hidden></div>
+<div class="tring none" id="tring" hidden></div><div class="tring2" id="tring2" hidden><span>浮標</span></div>
 <div class="coach" id="coach" hidden></div>
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
 
@@ -1984,7 +1994,7 @@ function fitWall(){[["dwall",130,170,.2],["dfloor",64,72,.08]].forEach(([id,vh,m
   if(id==="dwall"){const dn=el.parentElement,over=dn.scrollHeight-dn.clientHeight;if(over>0){h=H-over;if(h<56){el.style.visibility="hidden";h=0}el.style.setProperty("--wh",h+"px")}}
   if(!h)return;const v2=w*vh/h;sv.setAttribute("viewBox",`${(400-v2/2).toFixed(1)} 0 ${v2.toFixed(1)} ${vh}`);sv.setAttribute("preserveAspectRatio","xMidYMid meet")})}
 addEventListener("resize",()=>fitWall());
-function seatMin(){const s=$("seats");if(!s.offsetParent)return;const cols=getComputedStyle(s).gridTemplateColumns.split(" ").filter(Boolean).length||1,rows=Math.ceil(O.seats.length/cols),rh=innerHeight<780?100:124;s.style.minHeight=rows*rh+(rows-1)*10+"px"}
+function seatMin(){const s=$("seats");if(!s.offsetParent)return;const cols=getComputedStyle(s).gridTemplateColumns.split(" ").filter(Boolean).length||1,rows=Math.ceil(O.seats.length/cols),rh=innerHeight<780?118:128;s.style.minHeight=rows*rh+(rows-1)*10+"px"}
 addEventListener("resize",()=>seatMin());
 function renderSeats(){
  while(O.seats.length<seatN())O.seats.push(null);
@@ -2361,7 +2371,7 @@ addEventListener("pointerdown",unlock,{once:true});addEventListener("keydown",un
 const TUT=[
  {v:"sea",t:"歡迎來到漁港海產店！",d:`你接手了一間海邊的小海產店。每天都照這個節奏走：<div class="tflow"><span>🎣<b>出海釣魚</b></span><i>→</i><span>🍲<b>開店上菜</b></span><i>→</i><span>💰<b>打烊結算</b></span></div>跟著我實際操作一輪，大約 2 分鐘。`,next:1},
  {v:"sea",t:"拋竿",d:"點<b>拋竿</b>把浮標丟出去。每拋一次會用掉 1 點體力，示範時不會扣。",hl:"#act",wait:"cast"},
- {v:"sea",t:"抓準時機拉竿",d:"看浮標！晃動後按鈕會變成<b>拉竿！</b>，等<b>紅色指針</b>跑進<b>綠色區域</b>再按。",hl:"#act",wait:"result",mini:1},
+ {v:"sea",t:"抓準時機拉竿",d:"看浮標！晃動後按鈕會變成<b>拉竿！</b>，等<b>紅色指針</b>跑進<b>綠色區域</b>再按。",hl:"#act",hl2:"#bob",wait:"result",mini:1},
  {v:"sea",t:"活動與加成",d:"左上角的圖示會跟著季節和節慶自動換。點它可以看到<b>季節加成</b>、<b>進行中的活動</b>和<b>下一個活動預告</b>。",hl:".stash .hud.tile",next:1},
  {v:"sea",t:"釣點和魚餌",d:"釣點和魚餌這兩排都可以<b>左右滑</b>。升級後會解鎖新海域；好魚餌更容易釣到稀有魚。點任一種魚餌旁的<b>買5</b>試試，示範用的是體驗金幣。",hl:"#baits",wait:"buy",skip:"先跳過"},
  {t:"去海產店",d:"點底部的<b>海產店</b>。",hl:'#nav [data-v="shop"]',wait:"nav:shop"},
@@ -2384,6 +2394,8 @@ function hl(sel){document.querySelectorAll(".hl").forEach(e=>e.classList.remove(
  const loop=()=>{const e=HLSEL&&document.querySelector(HLSEL);if(TI>=0)r.hidden=false;else{r.hidden=true;return}
   if(e&&e.offsetParent!==null){const b=e.getBoundingClientRect(),p=6;r.className="tring";Object.assign(r.style,{left:b.left-p+"px",top:b.top-p+"px",width:b.width+p*2+"px",height:b.height+p*2+"px"});placeCoach(b)}
   else{r.className="tring none";placeCoach(null)}
+  const r2=$("tring2"),s2=TUT[TI]&&TUT[TI].hl2,e2=s2&&document.querySelector(s2);
+  if(e2&&e2.getBoundingClientRect().width>0&&getComputedStyle(e2).opacity!=="0"){const b2=e2.getBoundingClientRect(),R=Math.max(b2.width,b2.height)/2+16,cx=b2.left+b2.width/2,cy=b2.top+b2.height/2;r2.hidden=false;Object.assign(r2.style,{left:cx-R+"px",top:cy-R+"px",width:R*2+"px",height:R*2+"px"})}else r2.hidden=true;
   HLRAF=requestAnimationFrame(loop)};
  loop()}
 function placeCoach(b){const c=$("coach");if(c.hidden)return;
@@ -2422,7 +2434,7 @@ function tut(i){
  if($("tPass"))$("tPass").onclick=()=>tut(i+1);
 }
 function tutHook(ev){if(TI<0)return;const s=TUT[TI];if(s&&s.wait===ev)setTimeout(()=>{if(TUT[TI]===s)tut(TI+1)},ev==="result"?1200:350)}
-function endTut(){TI=-1;cancelAnimationFrame(HLRAF);$("tring").hidden=true;document.body.classList.remove("tutting");if(TSAVE)stopSandbox();S.tut=1;save();$("coach").hidden=true;hl(null);go("sea")}
+function endTut(){TI=-1;cancelAnimationFrame(HLRAF);$("tring").hidden=true;$("tring2").hidden=true;document.body.classList.remove("tutting");if(TSAVE)stopSandbox();S.tut=1;save();$("coach").hidden=true;hl(null);go("sea")}
 $("tutAgain").onclick=()=>tut(0);
 
 function normalize(){S.tank=(S.tank||[]).filter(k=>FM[k]);S.inv=S.inv||{};S.lv=S.lv||{};S.bait=S.bait||{};S.mast=S.mast||{};S.ach=S.ach||[];S.claimed=S.claimed||[];S.shell=S.shell||0;S.gacha=S.gacha||{own:[],pity:0,pulls:0};S.spotRew=S.spotRew||[];if(!S.wxNext)S.wxNext=rollOne();S.orders=(S.orders||[]).map(o=>ONAME.includes(o.who)?o:{...o,who:ONAME[Math.floor(Math.random()*ONAME.length)]});fillOrders()}
