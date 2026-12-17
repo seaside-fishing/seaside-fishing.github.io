@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797486433"</script><script src="firebase-config.js?v=1797486433"></script><script src="account.js?v=1797486433"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797486748"</script><script src="firebase-config.js?v=1797486748"></script><script src="account.js?v=1797486748"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1133,8 +1133,8 @@ const LOOKS=[
  {k:"astro",n:"太空漁夫",lv:50,skin:"#f3c7a1",shirt:"#e8eef4",stripe:"#ff6f59",boat:"#8a9aaa",hat:"astro"},
  {k:"god",n:"黃金漁神",lv:58,skin:"#ffe0a8",shirt:"#f2b632",boat:"#c48a12",hat:"god",beard:1,hairc:"#f5f0e0"},
  {k:"collector",n:"收藏家",lv:1,req:3,skin:"#f3c7a1",shirt:"#2f9e6e",stripe:"#ffe066",boat:"#2f9e6e",hat:"explorer"},
- {k:"tiger",n:"虎爺頭套",lv:1,gacha:"epic",skin:"#f6d5b8",shirt:"#f29a2e",stripe:"#2a1608",boat:"#c9391e",hat:"tiger",hairc:"#2a1608"},
- {k:"neon",n:"霓虹夜市",lv:1,gacha:"epic",skin:"#f3c7a1",shirt:"#ff4fa8",stripe:"#4fe0ff",boat:"#2a1a5a",hat:"surf"},
+ {k:"tiger",n:"虎爺頭套",lv:1,price:20000,skin:"#f6d5b8",shirt:"#f29a2e",stripe:"#2a1608",boat:"#c9391e",hat:"tiger",hairc:"#2a1608"},
+ {k:"neon",n:"霓虹夜市",lv:1,price:12000,skin:"#f3c7a1",shirt:"#ff4fa8",stripe:"#4fe0ff",boat:"#2a1a5a",hat:"surf"},
  {k:"dragonlord",n:"龍王",lv:1,gacha:"legend",skin:"#f6d5b8",shirt:"#2f9e6e",stripe:"#ffd23f",boat:"#0f3a2a",hat:"god",beard:1,hairc:"#e8f0e8"},
  {k:"master",n:"圖鑑大師",lv:1,req:7,skin:"#f6d5b8",shirt:"#1f7fb8",stripe:"#ffd23f",boat:"#1f3b6b",hat:"crown",hairc:"#c48a12"}];
 const BOATS=[
@@ -1203,7 +1203,7 @@ const EVT_TITLES=[];
 E_ITEMS.forEach(([ev,ty,o])=>{const it={...o,ev,lv:1};if(ty==="look")LOOKS.push(it);else if(ty==="boat")BOATS.push(it);else if(ty==="title")EVT_TITLES.push(it);else if(ty==="rod")it._rod=1;E_ITEMS.find(x=>x[2]===o)[2]=it});
 LOOKS.push(...C_LOOKS);BOATS.push(...C_BOATS);DECOR.push(...C_DECOR);
 const OWNL=()=>S.owned||(S.owned=[]),owns=(ty,k)=>OWNL().includes(ty+":"+k);
-const srcOK=(ty,o,base)=>(o.ev||o.price)?owns(ty,o.k):o.gacha?gOwn(o.k):base();
+const srcOK=(ty,o,base)=>(o.ev||o.price)?(owns(ty,o.k)||gOwn(o.k)):o.gacha?gOwn(o.k):base();
 const boatOK=b=>srcOK("boat",b,()=>level().n>=b.lv),decorOK=d=>srcOK("decor",d,()=>level().n>=d.lv),titleOK=t=>owns("title",t.k);
 const SRANK=o=>o.ev?(ev()&&ev().k===o.ev?2.5:3):o.gacha?2:o.price?1:0,bySrc=a=>a.map((o,i)=>[o,i]).sort((x,y)=>SRANK(x[0])-SRANK(y[0])||(x[0].price||0)-(y[0].price||0)||x[1]-y[1]).map(x=>x[0]);
 const evItem=k=>E_ITEMS.find(x=>x[0]===k),evItemOf=(ty,k)=>E_ITEMS.find(x=>x[1]===ty&&x[2].k===k);
@@ -1278,8 +1278,8 @@ const RTIER=[
  {k:"lava",n:"熔岩重型竿",m:36,type:"game",len:.95,c:"#3a1a14",hl:"#ff7a2a",grip:"#1a0a06",reel:"#c9391e",glow:"#ff8a3a",tip:"flame",d:"能承受岩漿高溫的重型竿"},
  {k:"trident",n:"海神三叉竿",m:42,type:"spin",len:1.05,c:"#6a4ad0",hl:"#c8b8ff",grip:"#2a1a5a",reel:"#ffd23f",glow:"#bfa8ff",tip:"trident",gem:"#4fe0c0",d:"傳說中海神使用的神器"},
  {k:"luckycat",n:"招財貓釣竿",gacha:"epic",type:"spin",len:1,c:"#fff3e0",hl:"#ffffff",grip:"#e2483d",reel:"#ffd23f",gem:"#e2483d",tip:"bell",d:"抽獎限定・竿尖掛著招財鈴鐺"},
- {k:"rainbow",n:"彩虹釣竿",gacha:"epic",type:"bait",len:.95,c:"#ff6f9a",hl:"#ffffff",grip:"#4f86c6",reel:"#37b26c",glow:"#ffe066",rainbow:1,d:"抽獎限定・七彩漸層竿身"},
- {k:"dragonking",n:"龍王釣竿",gacha:"legend",type:"game",len:.95,c:"#2f9e6e",hl:"#bfffe0",grip:"#0f3a2a",reel:"#ffd23f",glow:"#7fffd0",tip:"trident",gem:"#e2483d",spark:1,d:"抽獎傳說・龍王的神竿"},
+ {k:"rainbow",n:"彩虹釣竿",price:14000,type:"bait",len:.95,c:"#ff6f9a",hl:"#ffffff",grip:"#4f86c6",reel:"#37b26c",glow:"#ffe066",rainbow:1,d:"七彩漸層竿身"},
+ {k:"dragonking",n:"龍王釣竿",price:40000,type:"game",len:.95,c:"#2f9e6e",hl:"#bfffe0",grip:"#0f3a2a",reel:"#ffd23f",glow:"#7fffd0",tip:"trident",gem:"#e2483d",spark:1,d:"龍王的神竿"},
  {k:"star",n:"星辰傳說竿",m:45,type:"fly",len:1.15,c:"#1a2a5a",hl:"#8fd3ff",grip:"#0a1030",reel:"#e6d6ff",glow:"#8fd3ff",tip:"star",gem:"#fff",spark:1,d:"竿身流轉著星光"}];
 RTIER.push(...C_RODS,...E_ITEMS.filter(x=>x[1]==="rod").map(x=>x[2]));
 const RBASE=()=>RTIER.filter(r=>!r.gacha&&!r.price&&!r.ev),gOwn=k=>(S.gacha&&S.gacha.own||[]).includes(k),rodOK=r=>srcOK("rod",r,()=>RBASE().indexOf(r)<=rodTier());
@@ -2288,7 +2288,7 @@ function renderMore(){
  $("looks").innerHTML=bySrc(LOOKS).map(l=>{const ok=lookOK(l),t=srcTag("look",l,ok,l.req?`集滿 ${l.req} 個釣點`:"Lv"+l.lv);return `<button class="look${t.cls}" data-k="${l.k}" data-ty="look" aria-pressed="${l.k===S.look}" ${ok?"":t.click?'data-lock="1"':"disabled"}>${t.tag}<svg viewBox="${fview(l,"56 -50 56 68","44 -66 74 90")}" width="54" height="66" aria-hidden="true">${fisher(l)}</svg>${l.n}<small>${t.sub}</small></button>`}).join("");
  const curL=LOOKS.find(l=>l.k===S.look&&lookOK(l))||LOOKS[0];
  const rc=rodCur();$("rods").innerHTML=bySrc(RTIER).map(r=>{const ok=rodOK(r),t=srcTag("rod",r,ok,"釣竿等級 "+r.m+" 解鎖");return `<button class="look rodl${r.gacha?" gl":""}${t.cls}" data-k="${r.k}" data-ty="rod" aria-pressed="${r.k===rc.k}" ${ok?"":t.click?'data-lock="1"':"disabled"}>${t.tag}${rodThumb(r,!ok)}${r.n}<small>${ok?r.d:t.sub}</small></button>`}).join("");
- const TT=Object.entries(SPOTREW);$("titles").innerHTML=`<button class="look ttl" data-t="" aria-pressed="${!S.title}">不顯示<small>稱號</small></button>`+TT.map(([k,[c,n]])=>{const ok=(S.spotRew||[]).includes(k);return `<button class="look ttl" data-t="${n}" aria-pressed="${S.title===n}" ${ok?"":"disabled"}><span class="tbadge">${n}</span><small>${ok?"已獲得":"集滿「"+DEXLOC().find(l=>l.k===k).n+"」"}</small></button>`}).join("")+GTITLE.map(([k,n])=>`<button class="look ttl" data-t="${n}" aria-pressed="${S.title===n}" ${gOwn(k)?"":"disabled"}><i class="stag ga">抽獎</i><span class="tbadge">${n}</span><small>${gOwn(k)?"已獲得":"抽獎限定"}</small></button>`).join("")+EVT_TITLES.map(o=>{const ok=titleOK(o),t=srcTag("title",o,ok,"");return `<button class="look ttl${t.cls}" data-t="${o.n}" data-k="${o.k}" data-ty="title" aria-pressed="${S.title===o.n}" ${ok?"":'data-lock="1"'}>${t.tag}<span class="tbadge">${o.n}</span><small>${ok?"已獲得":t.sub}</small></button>`}).join("");
+ const TT=Object.entries(SPOTREW);$("titles").innerHTML=`<button class="look ttl" data-t="" aria-pressed="${!S.title}">不顯示<small>稱號</small></button>`+TT.map(([k,[c,n]])=>{const ok=(S.spotRew||[]).includes(k);return `<button class="look ttl" data-t="${n}" aria-pressed="${S.title===n}" ${ok?"":"disabled"}><span class="tbadge">${n}</span><small>${ok?"已獲得":"集滿「"+DEXLOC().find(l=>l.k===k).n+"」"}</small></button>`}).join("")+GTITLE.map(([k,n])=>`<button class="look ttl" data-t="${n}" aria-pressed="${S.title===n}" ${gOwn(k)?"":"disabled"}><i class="stag ga">抽獎</i><span class="tbadge">${n}</span><small>${gOwn(k)?"已獲得":(GMILE.find(x=>x[1]===k)?`累計抽獎 ${GMILE.find(x=>x[1]===k)[0]} 次`:"抽獎限定")}</small></button>`).join("")+EVT_TITLES.map(o=>{const ok=titleOK(o),t=srcTag("title",o,ok,"");return `<button class="look ttl${t.cls}" data-t="${o.n}" data-k="${o.k}" data-ty="title" aria-pressed="${S.title===o.n}" ${ok?"":'data-lock="1"'}>${t.tag}<span class="tbadge">${o.n}</span><small>${ok?"已獲得":t.sub}</small></button>`}).join("");
  $("boats").innerHTML=bySrc(BOATS).map(b=>{const ok=boatOK(b),t=srcTag("boat",b,ok,"Lv"+b.lv),sv=S.boat,so=S.owned;S.boat=b.k;S.owned=[...OWNL(),"boat:"+b.k];const svg=fisher(curL);S.boat=sv;S.owned=so;return `<button class="look${t.cls}" data-k="${b.k}" data-ty="boat" aria-pressed="${b.k===(S.boat||"wood")}" ${ok?"":t.click?'data-lock="1"':"disabled"}>${t.tag}<svg viewBox="-14 -52 190 128" width="96" height="64" aria-hidden="true">${svg}</svg>${b.n}<small>${t.sub}</small></button>`}).join("");
  $("decors").innerHTML=bySrc(DECOR).map(d=>{const ok=decorOK(d),t=srcTag("decor",d,ok,"Lv"+d.lv);return `<button class="look${t.cls}" data-k="${d.k}" data-ty="decor" aria-pressed="${d.k===(S.decor||"wood")}" ${ok?"":t.click?'data-lock="1"':"disabled"}>${t.tag}<span class="dthumb" style="background:${d.bg}">${decorSVG(d.art||d.k,"wall","250 0 300 130")}</span>${d.n}<small>${t.sub}</small></button>`}).join("");
  const cur=curTrack();
@@ -2380,9 +2380,10 @@ function daily(){
 /* ---------- shell tokens & capsule draw ---------- */
 const GTITLE=[["t_lucky","幸運兒"],["t_gacha","抽獎達人"],["t_king","歐皇"]];
 const GRAR={c:{n:"普通",col:"#8aa0ae",w:65},r:{n:"稀有",col:"#3a8fe0",w:27},e:{n:"史詩",col:"#a05ad8",w:7},l:{n:"傳說",col:"#e0a019",w:1}};
-const GCOS={e:[["rod","luckycat"],["rod","rainbow"],["look","tiger"],["look","neon"],["title","t_lucky"],["title","t_gacha"]],l:[["rod","dragonking"],["look","dragonlord"],["title","t_king"]]};
+const GCOS={e:[["rod","luckycat"],["title","t_lucky"]],l:[["look","dragonlord"]]};// 抽獎池每類只放一個：造型「龍王」、釣竿「招財貓」、稱號「幸運兒」
+const GMILE=[[50,"t_gacha"],[100,"t_king"]];
 function shellDrop(f){let n=Math.random()<[.12,.25,.45,1][f.t]?(f.t===3?2+Math.floor(Math.random()*3):1):0,box=0;if(Math.random()<.03){box=3+Math.floor(Math.random()*4);n+=box}if(n){S.shell=(S.shell||0)+n;S.st.shells=(S.st.shells||0)+n}return {n,box}}
-function gRoll(force){const g=S.gacha;let r;if(force)r=force;else{let x=Math.random()*100;r=x<1?"l":x<8?"e":x<35?"r":"c"}if(g.pity>=39&&(r==="c"||r==="r"))r="e";g.pulls++;g.pity=r==="e"||r==="l"?0:g.pity+1;return gPrize(r)}
+function gRoll(force){const g=S.gacha;let r;if(force)r=force;else{let x=Math.random()*100;r=x<1?"l":x<8?"e":x<35?"r":"c"}if(g.pity>=39&&(r==="c"||r==="r"))r="e";g.pulls++;GMILE.forEach(([n,k])=>{if(g.pulls>=n&&!g.own.includes(k)){g.own.push(k);const t=GTITLE.find(x=>x[0]===k)[1];setTimeout(()=>toast(`累計抽獎 ${n} 次：獲得稱號「${t}」`),1600)}});g.pity=r==="e"||r==="l"?0:g.pity+1;return gPrize(r)}
 function gPrize(r){const lv=level().n,R=a=>a[Math.floor(Math.random()*a.length)];
  if(r==="e"||r==="l"){const E=ev(),it=E&&evItem(E.k);if(it&&!owns(it[1],it[2].k)&&Math.random()<.5){OWNL().push(it[1]+":"+it[2].k);return {r,ty:it[1],k:it[2].k,n:it[2].n,d:`${E.n}限定${TYN[it[1]]}`}}
   const left=GCOS[r].filter(([,k])=>!gOwn(k));if(left.length){const [ty,k]=R(left);S.gacha.own.push(k);
@@ -2406,7 +2407,7 @@ function gDraw(n){if(!$("gRes").hidden){$("gRes").hidden=true;$("gmachine").hidd
   $("gBack").onclick=()=>{$("gRes").hidden=true;$("gmachine").hidden=false};
   sfx(best==="l"||best==="e"?"level":best==="r"?"done":"coin")},700)}
 function renderGacha(){if(!$("gballs").childElementCount)$("gballs").innerHTML=[[70,100,"#ff6f9a"],[100,112,"#4f86c6"],[130,98,"#ffd23f"],[82,128,"#5ad88a"],[118,128,"#a05ad8"],[100,84,"#ff8a3a"],[64,70,"#4fd8e0"],[136,70,"#e2483d"],[100,56,"#ffe066"]].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><circle r="13" fill="${c}" stroke="#10303f" stroke-width="2"/><path d="M-13 0 a13 13 0 0 0 26 0Z" fill="#fff" opacity=".85"/></g>`).join("");const g=S.gacha||{pity:0,pulls:0,own:[]};
- $("shellN").textContent=S.shell||0;$("gPity").textContent=`保底：再 ${40-g.pity} 抽內必出史詩以上・已抽 ${g.pulls} 次・限定收藏 ${g.own.length}/${GCOS.e.length+GCOS.l.length}`;
+ $("shellN").textContent=S.shell||0;$("gPity").textContent=`保底：再 ${40-g.pity} 抽內必出史詩以上・已抽 ${g.pulls} 次・限定收藏 ${[...GCOS.e,...GCOS.l].filter(([,k])=>g.own.includes(k)).length}/${GCOS.e.length+GCOS.l.length}`;
  $("g1").disabled=(S.shell||0)<5;$("g10").disabled=(S.shell||0)<45}
 /* ---------- real visible height (Android PWA: 100dvh can be taller than the window) ---------- */
 (()=>{const set=()=>{const h=Math.round(Math.min(innerHeight,document.documentElement.clientHeight||innerHeight));if(h>0)document.documentElement.style.setProperty("--appH",h+"px")};set();addEventListener("resize",set);addEventListener("orientationchange",()=>setTimeout(set,250));window.visualViewport&&visualViewport.addEventListener("resize",set);addEventListener("pageshow",set);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(set,100)})})();
