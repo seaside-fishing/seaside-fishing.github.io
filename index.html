@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797502955"</script><script src="firebase-config.js?v=1797502955"></script><script src="account.js?v=1797502955"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797504403"</script><script src="firebase-config.js?v=1797504403"></script><script src="account.js?v=1797504403"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -783,6 +783,7 @@ i.ndot{display:inline-block;width:10px;height:10px;min-width:0;padding:0;border-
 .nav i.ndot{position:absolute;right:calc(50% - 18px);top:4px;width:10px;height:10px;min-width:0;padding:0;border:2px solid #23435a}
 .look>i.ndot.it{position:absolute;right:5px;top:5px;margin:0;z-index:2}
 .sb s.was{opacity:.55;font-size:.85em;text-decoration-thickness:2px}.sb b.up{color:#d6302a}.sb b.dn{color:#1f9a4a}
+#stBar.over{background:linear-gradient(90deg,#ff6f59,#ffb347)}
 /* ---- safety net: auto-compact when content would not fit (any device) ---- */
 @media (max-width:1023px) and (min-height:521px),(max-width:1023px) and (orientation:portrait){.app{padding-bottom:calc(var(--navH,80px) + 4px)}}
 html.fit1 .top{margin-bottom:6px}html.fit1 .top h1{font-size:clamp(20px,6vw,28px);margin-bottom:4px}
@@ -1839,7 +1840,7 @@ function renderHeader(){
  const lv=level();$("lvN").textContent="Lv "+lv.n;$("xpT").textContent=`${lv.x}/${lv.need}`;$("xpBar").style.width=lv.x/lv.need*100+"%";
  $("coins").textContent=money(S.coins).replace("$","");$("coins").style.color=S.coins<0?"var(--coral)":"";
  $("dayPill").innerHTML=`第 <b>${S.day}</b> 天<span class="wxn">・${SEASONS[curSeason()].n[0]}・${wx().n}</span>`;$("titleT").hidden=!S.title;$("titleT").textContent=S.title||"";
- $("stT").textContent=`${S.stam}/${stamMax()}`;$("stBar").style.width=S.stam/stamMax()*100+"%";
+ $("stT").textContent=`${S.stam}/${stamMax()}`+(S.stamNext?`（明天 +${S.stamNext}）`:"");$("stBar").style.width=Math.min(100,S.stam/stamMax()*100)+"%";$("stBar").classList.toggle("over",S.stam>stamMax());
 }
 function renderScene(){
  let L0=LOC.find(l=>l.k===S.loc)||LOC[0];if(L0.k==="season")L0={...L0,...SEASON_SCENE[curSeason()]};
@@ -1992,6 +1993,9 @@ function act(){
  }
 }
 const closed=()=>S.shiftDone&&!TSAVE;
+// any stamina reward goes in full (may exceed the cap); if today's fishing is over it carries to tomorrow. Returns true when deferred.
+function addStam(n){if(S.shiftDone){S.stamNext=(S.stamNext||0)+n;save();return true}
+ S.stam+=n;save();if(!TSAVE&&(FS.ph==="done"||FS.ph==="idle")&&!closed()){setPh("idle",`補充了 ${n} 點體力，繼續拋竿吧！`,"拋竿");$("act").classList.remove("alt")}return false}
 function done(msg){setPh("done",msg,closed()?"去海產店結算":S.stam>0?"再拋一次":"體力用完了，去海產店開店");$("act").classList.toggle("alt",closed()||S.stam<=0);tutHook("result")}
 function seaLock(){if(closed()&&FS.ph!=="wait"&&FS.ph!=="bite"){$("catch").hidden=true;setPh("done","今天已經打烊了。回海產店按「結束今天」，明天再出海。","去海產店結算");$("act").classList.add("alt")}}
 function caught(f){
@@ -2209,7 +2213,7 @@ function endDay(){
   <button class="big alt" id="nextDay">迎接第 ${S.day+1} 天</button>`;
  $("modal").hidden=false;
  $("nextDay").onclick=()=>{
-  S.coins-=r;S.debtDays=debtNext;if(hit)S.rep=Math.max(1,S.rep-.2);S.day++;S.st.days=(S.st.days||0)+1;S.stam=stamMax();S.shiftDone=false;
+  S.coins-=r;S.debtDays=debtNext;if(hit)S.rep=Math.max(1,S.rep-.2);S.day++;S.st.days=(S.st.days||0)+1;S.stam=stamMax()+(S.stamNext||0);S.stamNext=0;S.shiftDone=false;
   S.today={fish:0,served:0,rev:0,angry:0,xp:0};rollWx();
   S.orders=(S.orders||[]).map(o=>({...o,days:o.days-1})).filter(o=>o.days>0);fillOrders();
   save();$("modal").hidden=true;
@@ -2460,7 +2464,7 @@ function gPrize(r){const lv=level().n,R=a=>a[Math.floor(Math.random()*a.length)]
   const nm=ty==="rod"?RTIER.find(x=>x.k===k).n:ty==="look"?LOOKS.find(x=>x.k===k).n:"稱號「"+GTITLE.find(x=>x[0]===k)[1]+"」";return {r,ty,k,n:nm,d:ty==="rod"?"限定釣竿":ty==="look"?"限定造型":"限定稱號"}}
   const c=r==="l"?3000:1500;S.coins+=c;S.shell=(S.shell||0)+(r==="l"?10:5);return {r,ty:"coin",n:`$${c}＋🐚${r==="l"?10:5}`,d:"已收齊，改送獎勵"}}
  const opts=r==="r"?[()=>{const c=400+lv*10;S.coins+=c;return {ty:"coin",n:`$${c}`,d:"金幣"}},()=>{S.bait.gold=(S.bait.gold||0)+2;return {ty:"bait",n:"黃金魚餌 ×2",d:"魚餌"}},()=>{gainXP(300+lv*8,1);return {ty:"xp",n:`經驗 ${300+lv*8}`,d:"經驗值"}},()=>{S.shell=(S.shell||0)+8;return {ty:"shell",n:"🐚 ×8",d:"貝殼代幣"}}]
-  :[()=>{const c=60+Math.floor(Math.random()*140)+lv*3;S.coins+=c;return {ty:"coin",n:`$${c}`,d:"金幣"}},()=>{S.bait.shrimp=(S.bait.shrimp||0)+5;return {ty:"bait",n:"活蝦 ×5",d:"魚餌"}},()=>{S.bait.squidb=(S.bait.squidb||0)+3;return {ty:"bait",n:"魷魚條 ×3",d:"魚餌"}},()=>{S.stam=Math.min(stamMax()+10,S.stam+6);return {ty:"stam",n:"體力 +6",d:"今天立即補充"}},()=>{gainXP(60+lv*3,1);return {ty:"xp",n:`經驗 ${60+lv*3}`,d:"經驗值"}}];
+  :[()=>{const c=60+Math.floor(Math.random()*140)+lv*3;S.coins+=c;return {ty:"coin",n:`$${c}`,d:"金幣"}},()=>{S.bait.shrimp=(S.bait.shrimp||0)+5;return {ty:"bait",n:"活蝦 ×5",d:"魚餌"}},()=>{S.bait.squidb=(S.bait.squidb||0)+3;return {ty:"bait",n:"魷魚條 ×3",d:"魚餌"}},()=>{const t=addStam(6);return {ty:"stam",n:"體力 +6",d:t?"今天已收工，明天出海時加上":"立即補充，可超過上限"}},()=>{gainXP(60+lv*3,1);return {ty:"xp",n:`經驗 ${60+lv*3}`,d:"經驗值"}}];
  return {r,...R(opts)()}}
 const GICON={coin:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#ffd23f" stroke="#b07a10" stroke-width="3"/><path d="M20 11 v18" stroke="#b07a10" stroke-width="3"/></svg>`,bait:`<svg viewBox="0 0 40 40"><path d="M10 28 Q20 8 30 20 Q24 30 10 28Z" fill="#ff9ab0" stroke="#c9573f" stroke-width="2"/><path d="M30 20 l6 -4 M30 20 l6 4" stroke="#c9573f" stroke-width="2"/></svg>`,xp:`<svg viewBox="0 0 40 40"><path d="M20 4 l5 11 l12 1 l-9 8 l3 12 l-11 -6 l-11 6 l3 -12 l-9 -8 l12 -1Z" fill="#7fd0ff" stroke="#2f6fd6" stroke-width="2"/></svg>`,stam:`<svg viewBox="0 0 40 40"><path d="M20 34 C4 22 6 8 16 8 C19 8 20 11 20 11 C20 11 21 8 24 8 C34 8 36 22 20 34Z" fill="#ff6f59" stroke="#c9391e" stroke-width="2"/></svg>`,shell:`<svg viewBox="0 0 40 40"><path d="M20 6 L6 30 Q20 36 34 30Z" fill="#ffd0c0" stroke="#e8743a" stroke-width="2"/><path d="M20 6 L14 31 M20 6 L20 33 M20 6 L26 31" stroke="#e8743a" stroke-width="1.6"/></svg>`,title:`<svg viewBox="0 0 40 40"><rect x="4" y="13" width="32" height="14" rx="7" fill="#ffd23f" stroke="#6a4020" stroke-width="2"/></svg>`};
 function gIcon(x){if(x.ty==="boat"){const b=BOATS.find(y=>y.k===x.k)||{};return `<svg viewBox="0 0 100 56"><path d="M10 26 H90 L76 46 H22Z" fill="${b.hull||"#c9573f"}" stroke="#2b1a12" stroke-width="3"/><path d="M18 30 H84" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M50 26 V6 L70 22Z" fill="#fff" stroke="#2b1a12" stroke-width="2"/></svg>`}if(x.ty==="title")return `<svg viewBox="0 0 100 56"><rect x="6" y="14" width="88" height="28" rx="14" fill="#ffd34d" stroke="#b07a10" stroke-width="3"/><text x="50" y="33" font-size="${x.n.length>5?10:13}" text-anchor="middle" fill="#5a3a00" font-family="Huninn,sans-serif">${x.n}</text></svg>`;if(x.ty==="rod"){const r=RTIER.find(y=>y.k===x.k),g=rodGeom(r,[18,34],-.55,.04,64);return `<svg viewBox="0 -2 100 56">${drawRodPix(r,g.B,g.G,g.C,g.T,g.u,0,[0,0],1.8)}</svg>`}
