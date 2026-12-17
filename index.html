@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797473314"</script><script src="firebase-config.js?v=1797473314"></script><script src="account.js?v=1797473314"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797478682"</script><script src="firebase-config.js?v=1797478682"></script><script src="account.js?v=1797478682"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -711,6 +711,31 @@ h1{display:none}
 .evx small{font-size:12px;font-weight:700;color:#6a5a4a}.evx h3{margin:2px 0;font-size:18px}.evx p{margin:2px 0;font-size:14px}.evx .mute{color:#8a7a6a;font-size:12px}.evx .sb{margin-top:6px}
 .evi{display:grid;place-items:center}.stash .hud.tile .ti>i.evdot{background:#e2483d}
 @media(max-height:520px){.sheet:has(.evinfo){width:min(760px,96vw)!important;max-width:none!important}.evinfo{gap:6px;display:flex!important;flex-wrap:wrap}.evinfo>.evx{flex:1 1 0;min-width:0}.evinfo>.big{flex:1 0 100%}.evi{height:40px}.evinfo>.big{min-height:40px}.evx{padding:6px 8px;grid-template-columns:1fr;text-align:center;justify-items:center;align-content:start}.evx svg{width:36px;height:36px}.evx h3{font-size:15px}.evx p{font-size:12px}.evx small{font-size:11px}.evx .sb{min-height:32px;font-size:12px}}
+
+/* v60: new tutorial — spotlight + coach card */
+.tring{position:fixed;z-index:24;pointer-events:none;border-radius:16px;box-shadow:0 0 0 4px #fff,0 0 0 8px #ff6f59,0 0 0 200vmax rgba(16,48,63,.58);transition:left .25s,top .25s,width .25s,height .25s;animation:tpulse 1.4s ease-in-out infinite}
+.tring.none{left:50%!important;top:50%!important;width:0!important;height:0!important;box-shadow:0 0 0 200vmax rgba(16,48,63,.58);animation:none}
+@keyframes tpulse{50%{box-shadow:0 0 0 4px #fff,0 0 0 12px #ff6f59,0 0 0 200vmax rgba(16,48,63,.58)}}
+body.tutting .hl{box-shadow:none!important;animation:none!important}
+.coach{padding:0!important;min-height:0!important;overflow:hidden;width:min(460px,calc(100% - 24px));border-radius:20px}
+.coach .tbar{height:6px;background:#efe4cc}.coach .tbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb35c,#ff6f59);transition:width .3s}
+.coach .thead{display:flex;align-items:center;gap:10px;padding:12px 14px 4px}
+.coach .mascot{position:static!important;flex:none;width:52px;height:52px;border-radius:14px;background:#bfe8f6;image-rendering:pixelated}
+.coach .mascot svg{width:52px;height:58px;margin-top:6px}
+.coach .tstep{font-size:12px;font-weight:700;color:#9a8a7a}
+.coach h2{margin:0;font-size:19px;line-height:1.25}
+.coach .tbody{padding:4px 16px 0;font-size:15px;line-height:1.6}
+.coach .tbody b{color:#c9442e}
+.coach .tflow{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0;flex-wrap:wrap}
+.coach .tflow span{display:grid;justify-items:center;gap:2px;background:#fff3d6;border:2px solid #f0d39a;border-radius:12px;padding:6px 10px;font-size:20px}
+.coach .tflow b{font-size:12px;color:#3a2a20}.coach .tflow i{font-style:normal;color:#c9a46a;font-weight:800}
+.coach .tbtns{display:flex;align-items:center;gap:8px;padding:12px 14px 14px}
+.coach .tbtns .big{flex:1;min-height:46px;margin:0}
+.coach .twait{flex:1;text-align:right}
+.coach.down{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@media(max-height:520px) and (orientation:landscape){.coach{width:min(420px,46vw);left:auto!important;right:12px;transform:none!important;top:8px!important;bottom:auto!important;max-height:calc(100vh - 16px);overflow:auto}.coach .tflow span{padding:3px 8px;font-size:16px}.coach .tbody{font-size:14px}.coach .tbtns{padding:8px 12px 10px}.coach .tbtns .big{min-height:38px}}
+@media(max-height:520px) and (orientation:landscape){.coach.shake{animation:none}.coach.lft{right:auto!important;left:calc(88px + env(safe-area-inset-left,0px))!important}}
+@media(prefers-reduced-motion:reduce){.tring{animation:none;transition:none}}
 </style>
 
 <div class="app">
@@ -827,7 +852,7 @@ h1{display:none}
   <button data-v="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>更多<i id="mBadge" hidden></i></button>
 </div></nav>
 <div class="toast" id="toast" hidden></div>
-<div class="tutdim"></div>
+<div class="tring none" id="tring" hidden></div>
 <div class="coach" id="coach" hidden></div>
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
 
@@ -2326,25 +2351,37 @@ addEventListener("pointerdown",unlock,{once:true});addEventListener("keydown",un
 
 /* ---------- interactive tutorial ---------- */
 const TUT=[
- {v:"sea",t:"歡迎來到漁港海產店",d:"你接手了一間海邊小餐館。每天的流程是：白天<b>出海釣魚</b> → 傍晚<b>開店營業</b> → 打烊<b>結算</b>。我們一起實際操作一次吧！",next:1},
- {v:"sea",t:"第一步：拋竿",d:"點一下發光的<b>「拋竿」</b>按鈕。每拋一竿會用掉 1 點體力。",hl:"#act",wait:"cast"},
- {v:"sea",t:"看準時機拉竿",d:"等浮標開始晃、按鈕變成<b>「拉竿！」</b>，在<b>紅色指針經過綠色區域</b>時按下去。沒中也沒關係，多試幾次就會抓到感覺。",hl:"#act",wait:"result"},
- {v:"sea",t:"買魚餌試試看",d:"好魚餌更容易釣到稀有魚。點<b>「活蝦」旁邊的「買5」</b>買一包。示範用的是體驗金幣，不會扣到你真正的錢。",hl:"#baits",wait:"buy"},
- {v:"sea",t:"換釣點",d:"上面一排是釣點，升級後會解鎖新的海域和新的魚。",hl:"#spots",next:1},
- {t:"去海產店看看",d:"點底部發光的<b>「海產店」</b>分頁。",hl:'#nav [data-v="shop"]',wait:"nav:shop"},
- {v:"shop",t:"開店營業",d:"點<b>「開店營業」</b>，客人會陸續坐滿座位。每天只能營業一輪。",hl:"#open",wait:"open"},
- {v:"shop",t:"幫客人上菜",d:"客人頭上寫著要點什麼。魚箱裡有食材的話，點那桌的<b>「上菜」</b>。上得越快，小費越多、評價越高。",hl:"#seats",wait:"serve",skip:"跳過這步"},
- {v:"shop",t:"打烊和店租",d:"真正玩的時候，營業結束後按<b>「結束今天」</b>看結算。前 3 天免店租，之後每天要付；錢不夠會變成負的欠款，連續欠 3 天評價會下降。",next:1},
- {t:"倉庫",d:"點<b>「倉庫」</b>。這裡可以賣魚，觀賞魚也可以放進海產店的水族箱。",hl:'#nav [data-v="store"]',wait:"nav:store"},
- {t:"升級設備",d:"點<b>「升級」</b>。用金幣升級釣竿、便當、招牌和座位，紅色數字代表買得起幾個。",hl:'#nav [data-v="up"]',wait:"nav:up"},
- {t:"更多",d:"最後點<b>「更多」</b>，裡面有目標、成就、圖鑑、外觀和設定。完成目標記得回來領獎勵！",hl:'#nav [data-v="more"]',wait:"nav:more"},
- {v:"more",t:"教學完成！",d:"剛剛的示範不會留下紀錄：體力、金幣、魚和營業次數都會恢復成教學前的樣子。之後想重看，可以到「更多 → 設定」。祝你生意興隆！",next:1,end:1}];
+ {v:"sea",t:"歡迎來到漁港海產店！",d:`你接手了一間海邊的小海產店。每天都照這個節奏走：<div class="tflow"><span>🎣<b>出海釣魚</b></span><i>→</i><span>🍲<b>開店上菜</b></span><i>→</i><span>💰<b>打烊結算</b></span></div>跟著我實際操作一輪，大約 2 分鐘。`,next:1},
+ {v:"sea",t:"拋竿",d:"點<b>拋竿</b>把浮標丟出去。每拋一次會用掉 1 點體力，示範時不會扣。",hl:"#act",wait:"cast"},
+ {v:"sea",t:"抓準時機拉竿",d:"浮標晃動、按鈕變成<b>拉竿！</b>時，等<b>紅色指針</b>跑進<b>綠色區域</b>再按。沒中就再拋一次，多試幾次就會抓到手感。",hl:"#act",wait:"result"},
+ {v:"sea",t:"活動與加成",d:"左上角的圖示會跟著季節和節慶自動換。點它可以看到<b>季節加成</b>、<b>進行中的活動</b>和<b>下一個活動預告</b>。",hl:".stash .hud.tile",next:1},
+ {v:"sea",t:"釣點和魚餌",d:"釣點和魚餌這兩排都可以<b>左右滑</b>。升級後會解鎖新海域；好魚餌更容易釣到稀有魚。點<b>活蝦</b>旁的<b>買5</b>試試，示範用的是體驗金幣。",hl:"#baits",wait:"buy",skip:"先跳過"},
+ {t:"去海產店",d:"點底部的<b>海產店</b>。",hl:'#nav [data-v="shop"]',wait:"nav:shop"},
+ {v:"shop",t:"開店營業",d:"點<b>開店營業</b>，客人會陸續入座。每天營業一輪。",hl:"#open",wait:"open"},
+ {v:"shop",t:"幫客人上菜",d:"每桌寫著要點的菜。食材夠就按<b>上菜</b>；一道菜要好幾種魚時，可以先點<b>藍色的食材</b>上其中一樣。上得越快，小費越多、評價越高。",hl:"#seats",wait:"serve",skip:"先跳過"},
+ {v:"shop",t:"打烊與店租",d:"營業時間到就按<b>結束今天</b>看結算，還能看到<b>明天的天氣</b>。前 3 天免店租，之後每天要付；欠款連續 3 天，評價會下降。",next:1},
+ {t:"倉庫",d:"點<b>倉庫</b>。可以把魚賣給魚市，觀賞魚也能放進店裡的水族箱。",hl:'#nav [data-v="store"]',wait:"nav:store"},
+ {t:"升級",d:"點<b>升級</b>。用金幣升級釣竿、魚餌、招牌和座位；紅色數字是現在買得起的數量。全部升滿後還有<b>大師升級</b>。",hl:'#nav [data-v="up"]',wait:"nav:up"},
+ {t:"更多",d:"點<b>更多</b>。這裡有目標、成就、圖鑑、外觀，還有設定和帳號管理。完成目標記得回來領獎勵！",hl:'#nav [data-v="more"]',wait:"nav:more"},
+ {v:"more",t:"準備好了！",d:"剛剛的示範不會留下紀錄，體力、金幣和魚都已經恢復原狀。想再看一次教學，到<b>更多 → 設定</b>就能重看。祝你生意興隆！",next:1,end:1}];
 let TI=-1;
 function tutAllowed(el){const s=TUT[TI];if(!s)return true;if(el.closest("#coach"))return true;if(s.hl){const h=document.querySelector(s.hl);if(h&&h.contains(el))return true}return false}
 function nudge(){const c=$("coach");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
 ["pointerdown","click"].forEach(type=>document.addEventListener(type,e=>{if(TI<0)return;if(!tutAllowed(e.target)){e.preventDefault();e.stopPropagation();if(type==="click")nudge()}},true));
 document.addEventListener("keydown",e=>{if(TI<0)return;const s=TUT[TI];if(e.key===" "&&s.hl==="#act")return;if(e.key==="Enter"&&$("tNext"))return;if(["Tab","Shift"].includes(e.key))return;e.preventDefault();e.stopPropagation()},true);
-function hl(sel){document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));if(sel){const e=document.querySelector(sel);if(e){e.classList.add("hl");if(!e.closest(".nav"))setTimeout(()=>e.scrollIntoView({block:"center",behavior:"smooth"}),60)}}}
+let HLSEL=null,HLRAF=0;
+function hl(sel){document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));HLSEL=sel;const r=$("tring");
+ if(sel){const e=document.querySelector(sel);if(e){e.classList.add("hl");if(!e.closest(".nav"))setTimeout(()=>e.scrollIntoView({block:"nearest",behavior:"smooth"}),60)}}
+ cancelAnimationFrame(HLRAF);
+ const loop=()=>{const e=HLSEL&&document.querySelector(HLSEL);if(TI>=0)r.hidden=false;else{r.hidden=true;return}
+  if(e&&e.offsetParent!==null){const b=e.getBoundingClientRect(),p=6;r.className="tring";Object.assign(r.style,{left:b.left-p+"px",top:b.top-p+"px",width:b.width+p*2+"px",height:b.height+p*2+"px"});placeCoach(b)}
+  else{r.className="tring none";placeCoach(null)}
+  HLRAF=requestAnimationFrame(loop)};
+ loop()}
+function placeCoach(b){const c=$("coach");if(c.hidden)return;const up=b&&(b.top+b.height/2>innerHeight*.5)&&!(HLSEL||"").startsWith("#nav");const want=b?(up?"up":(HLSEL||"").startsWith("#nav")?"":"down"):"";
+ c.classList.toggle("up",up);c.classList.toggle("down",want==="down");
+ c.classList.toggle("lft",!!b&&LANDMQ.matches&&(b.left+b.width/2>innerWidth*.5))}
+const LANDMQ=matchMedia("(max-height:520px) and (orientation:landscape)");
 function startSandbox(){
  TSAVE=JSON.stringify(S);
  S.coins=500;S.stam=stamMax();S.shiftDone=false;S.cur="worm";
@@ -2365,13 +2402,14 @@ function tut(i){
  if(s.v&&S.nav!==s.v)go(s.v);
  hl(s.hl);
  document.body.classList.add("tutting");const c=$("coach");c.hidden=false;c.classList.toggle("up",!!s.hl&&!s.hl.startsWith("#nav"));
- c.innerHTML=`<div class="mascot"><svg viewBox="${fview(LOOKS[0],"60 -36 32 38","52 -52 52 58")}" aria-hidden="true">${fisher(LOOKS[0])}</svg></div><div class="tstep">新手教學 ${i+1} / ${TUT.length}</div><h2>${s.t}</h2><p style="margin:6px 0 0">${s.d}</p><div class="tdots">${TUT.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><div class="tbtns">${s.end?"":`<button class="skip" id="tSkip">結束教學</button>`}${s.skip?`<button class="skip" id="tPass">${s.skip}</button>`:""}${s.next?`<button class="big alt" id="tNext">${s.end?"開始玩！":"下一步"}</button>`:`<span class="twait">請照著做</span>`}</div>`;
+ const pct=Math.round((i+1)/TUT.length*100);
+ c.innerHTML=`<div class="tbar"><i style="width:${pct}%"></i></div><div class="thead"><div class="mascot"><svg viewBox="${fview(LOOKS[0],"60 -36 32 38","52 -52 52 58")}" aria-hidden="true">${fisher(LOOKS[0],1)}</svg></div><div><div class="tstep">${i+1} / ${TUT.length}</div><h2>${s.t}</h2></div></div><div class="tbody">${s.d}</div><div class="tbtns">${s.end?"":`<button class="skip" id="tSkip">結束教學</button>`}${s.wait?`${s.skip?`<button class="skip" id="tPass">${s.skip}</button>`:""}<span class="twait">👆 換你操作</span>`:`<button class="big" id="tNext">${s.end?"開始玩":"下一步"}</button>`}</div>`;
  if($("tNext"))$("tNext").onclick=()=>s.end?endTut():tut(i+1);
  if($("tSkip"))$("tSkip").onclick=endTut;
  if($("tPass"))$("tPass").onclick=()=>tut(i+1);
 }
 function tutHook(ev){if(TI<0)return;const s=TUT[TI];if(s&&s.wait===ev)setTimeout(()=>{if(TUT[TI]===s)tut(TI+1)},ev==="result"?1200:350)}
-function endTut(){TI=-1;document.body.classList.remove("tutting");if(TSAVE)stopSandbox();S.tut=1;save();$("coach").hidden=true;hl(null);go("sea")}
+function endTut(){TI=-1;cancelAnimationFrame(HLRAF);$("tring").hidden=true;document.body.classList.remove("tutting");if(TSAVE)stopSandbox();S.tut=1;save();$("coach").hidden=true;hl(null);go("sea")}
 $("tutAgain").onclick=()=>tut(0);
 
 function normalize(){S.tank=(S.tank||[]).filter(k=>FM[k]);S.inv=S.inv||{};S.lv=S.lv||{};S.bait=S.bait||{};S.mast=S.mast||{};S.ach=S.ach||[];S.claimed=S.claimed||[];S.shell=S.shell||0;S.gacha=S.gacha||{own:[],pity:0,pulls:0};S.spotRew=S.spotRew||[];if(!S.wxNext)S.wxNext=rollOne();S.orders=(S.orders||[]).map(o=>ONAME.includes(o.who)?o:{...o,who:ONAME[Math.floor(Math.random()*ONAME.length)]});fillOrders()}

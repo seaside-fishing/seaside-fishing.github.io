@@ -198,6 +198,8 @@
     const row = (k, name, btn) => `<div class="pv"><b>${name}</b>${has.includes(k) ? '<span class="ok">✓ 已綁定</span>' : btn}</div>`;
     mg.innerHTML = `<div class="lb" role="dialog" aria-modal="true" aria-label="帳號管理"><h2>帳號管理<button class="x" aria-label="關閉">✕</button></h2>
 <p class="who">${esc(user ? (user.email || "已登入") : "未登入")}</p>
+<div class="pv nk"><b>暱稱</b><input id="acNick" maxlength="12" value="${esc(nick || "")}" placeholder="最多 12 字" style="flex:1;margin:0"><button data-l="nick">儲存</button></div>
+<p style="font-size:12px;color:#8a7a6a;margin:0 0 10px">暱稱會顯示在排行榜上。</p>
 <p style="font-size:13px;margin:0 0 4px">同一個遊戲進度可以綁定多種登入方式，之後用哪一種登入都會是同一份存檔。</p>
 ${row("google.com", "Google", '<button data-l="google">綁定</button>')}
 ${row("password", "Email ＋ 密碼", '<button data-l="email">設定</button>')}
@@ -214,6 +216,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
         if (k === "google") { await auth.linkWithPopup(au.currentUser, new auth.GoogleAuthProvider()); await au.currentUser.reload(); user = au.currentUser; manage(); M("Google 綁定好了", true) }
         else if (k === "email") mg.querySelector("#acEm").classList.add("on");
         else if (k === "emailgo") { const em = mg.querySelector("#acE").value.trim(), pw = mg.querySelector("#acP").value; await auth.linkWithCredential(au.currentUser, auth.EmailAuthProvider.credential(em, pw)); await au.currentUser.reload(); user = au.currentUser; manage(); M("Email 登入設定好了", true) }
+        else if (k === "nick") { const v = clean(mg.querySelector("#acNick").value); if (!v) { M("暱稱不能是空的"); return } nick = v; await pushBoard(true); M("暱稱已更新", true) }
         else if (k === "upd") checkUpdate(true);
         else if (k === "out") { await pushSave(true); await auth.signOut(au); ls.del(KEY); location.reload() }
         window.__seaside?.renderCloud?.();
@@ -265,7 +268,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
 #lbModal li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lbModal li .vl{font-weight:800;font-variant-numeric:tabular-nums}
 #lbModal .msg{padding:18px 14px;text-align:center;color:#7a6a5a;font-size:14px}
-#lbModal footer{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 12px;border-top:1.5px dashed #ead9b8;align-items:center}
+#lbModal footer{display:flex;gap:8px;padding:10px 14px 12px;border-top:1.5px dashed #ead9b8;align-items:center;justify-content:space-between;font-size:13px;color:#7a6a5a}#lbModal footer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lbModal footer label{font-size:12px;color:#7a6a5a;white-space:nowrap}
 #lbModal footer input{flex:1;min-width:0;border:2px solid #3a2a20;border-radius:10px;padding:7px 9px;font-size:14px;font-family:inherit}
 #lbModal footer button{border:2px solid #3a2a20;background:#ffd34d;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;color:#3a2a20;font-family:inherit}
@@ -281,14 +284,12 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     root = document.createElement("div"); root.id = "lbModal"; root.hidden = true;
     root.innerHTML = `<div class="lb" role="dialog" aria-modal="true" aria-label="排行榜"><header><h2>🏆 排行榜</h2><button class="x" aria-label="關閉">✕</button></header>
 <div class="tabs">${TABS.map(([k, n]) => `<button data-t="${k}" aria-pressed="${k === tab}">${n}</button>`).join("")}</div>
-<ol></ol><footer><label for="lbNick">我的暱稱</label><input id="lbNick" maxlength="12" placeholder="最多 12 字"><button class="sv">儲存</button>
-<div class="acct"><span id="lbWho"></span><button class="out">登出</button></div></footer></div>`;
+<ol></ol><footer><span id="lbMe"></span><button class="nk">改暱稱</button></footer></div>`;
     document.body.appendChild(root);
     root.addEventListener("click", async e => {
       if (e.target === root || e.target.closest(".x")) { root.hidden = true; return }
       const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; root.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === tab)); load() }
-      if (e.target.closest(".sv")) { const v = clean(root.querySelector("#lbNick").value); if (v) { nick = v; await pushBoard(true); load(); window.__seaside?.toast?.("暱稱已更新") } }
-      if (e.target.closest(".out")) { await pushSave(true); const { auth, au } = await boot(); await auth.signOut(au); ls.del(KEY); location.reload() }
+      if (e.target.closest(".nk")) { root.hidden = true; manage() }
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && root && !root.hidden) root.hidden = true });
     return root;
@@ -314,7 +315,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     } catch (e) { console.warn(e); ol.innerHTML = `<div class="msg">排行榜暫時連不上，稍後再試</div>` }
   }
   window.SEASIDE_BOARD = {
-    async open() { const r = ui(); r.hidden = false; await pushBoard(true); r.querySelector("#lbNick").value = nick; r.querySelector("#lbWho").textContent = user ? "已綁定：" + (user.email || "Google 帳號") : ""; load() },
+    async open() { const r = ui(); r.hidden = false; await pushBoard(true); r.querySelector("#lbMe").textContent = "我的暱稱：" + (nick || "漁夫"); load() },
     push: () => pushAll(false)
   };
 
