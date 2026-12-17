@@ -142,8 +142,11 @@
     show(2, `<div class="spin"></div><p>正在讀取你的雲端存檔…</p>`);
     const { fs, db } = await boot();
     let cloud = null, boardDoc = null;
-    try { const s = await fs.getDoc(fs.doc(db, "saves", u.uid)); if (s.exists()) cloud = s.data() } catch (e) { console.warn(e) }
-    try { const b = await fs.getDoc(fs.doc(db, "board", u.uid)); if (b.exists()) boardDoc = b.data() } catch (e) {}
+    const [s, b] = await Promise.all([
+      fs.getDoc(fs.doc(db, "saves", u.uid)).catch(e => { console.warn(e); return null }),
+      fs.getDoc(fs.doc(db, "board", u.uid)).catch(() => null)]);
+    if (s && s.exists()) cloud = s.data();
+    if (b && b.exists()) boardDoc = b.data();
     nick = clean(boardDoc && boardDoc.name) || defaultNick(u);
     const owner = ls.get(OWNER);
     let local = null; try { local = JSON.parse(ls.get(KEY) || "null") } catch (e) {}
@@ -155,6 +158,7 @@
     hide();
     if (!started) { started = true; window.SEASIDE_START && window.SEASIDE_START() }
     setTimeout(() => pushAll(true), 4000);
+    setTimeout(() => prefetch(), 2500);
   }
 
   async function pushSave(force) {
@@ -290,32 +294,53 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
       if (e.target === root || e.target.closest(".x")) { root.hidden = true; return }
       const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; root.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === tab)); load() }
       if (e.target.closest(".nk")) { root.hidden = true; manage() }
+      if (e.target.closest(".rt")) load(true);
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && root && !root.hidden) root.hidden = true });
     return root;
   }
-  async function load() {
-    const r = ui(), ol = r.querySelector("ol");
-    ol.innerHTML = `<div class="msg">讀取中…</div>`;
-    try {
-      const { fs, db } = await boot();
-      const snap = await fs.getDocs(fs.query(fs.collection(db, "board"), fs.orderBy(tab, "desc"), fs.limit(50)));
-      ol.textContent = "";
-      const fmt = TABS.find(t => t[0] === tab)[2];
-      if (snap.empty) { ol.innerHTML = `<div class="msg">還沒有人上榜，快去釣魚吧！</div>`; return }
-      let i = 0;
-      snap.forEach(d => {
-        i++; const v = d.data(), li = document.createElement("li");
-        if (user && d.id === user.uid) li.className = "me";
-        const rk = document.createElement("span"); rk.className = "rk"; rk.textContent = i <= 3 ? ["🥇", "🥈", "🥉"][i - 1] : i;
-        const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = clean(v.name) || "漁夫";
-        const vl = document.createElement("span"); vl.className = "vl"; vl.textContent = fmt(Number(v[tab]) || 0);
-        li.append(rk, nm, vl); ol.appendChild(li);
-      });
-    } catch (e) { console.warn(e); ol.innerHTML = `<div class="msg">排行榜暫時連不上，稍後再試</div>` }
+  const CACHE = {}, INFLIGHT = {};
+  function fetchTab(k) {
+    if (INFLIGHT[k]) return INFLIGHT[k];
+    return INFLIGHT[k] = (async () => {
+      try {
+        const { fs, db } = await boot();
+        const snap = await fs.getDocs(fs.query(fs.collection(db, "board"), fs.orderBy(k, "desc"), fs.limit(50)));
+        const rows = []; snap.forEach(d => rows.push([d.id, d.data()]));
+        CACHE[k] = { rows, at: Date.now() }; return CACHE[k];
+      } finally { INFLIGHT[k] = null }
+    })();
   }
+  function render(k) {
+    const r = ui(), ol = r.querySelector("ol"), c = CACHE[k];
+    if (!c) { ol.innerHTML = `<div class="msg">讀取中…</div>`; return }
+    ol.textContent = "";
+    if (!c.rows.length) { ol.innerHTML = `<div class="msg">還沒有人上榜，快去釣魚吧！</div>`; return }
+    const fmt = TABS.find(t => t[0] === k)[2], frag = document.createDocumentFragment();
+    c.rows.forEach(([id, v], j) => {
+      const i = j + 1, li = document.createElement("li");
+      if (user && id === user.uid) li.className = "me";
+      const rk = document.createElement("span"); rk.className = "rk"; rk.textContent = i <= 3 ? ["🥇", "🥈", "🥉"][i - 1] : i;
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = clean(v.name) || "漁夫";
+      const vl = document.createElement("span"); vl.className = "vl"; vl.textContent = fmt(Number(v[k]) || 0);
+      li.append(rk, nm, vl); frag.appendChild(li);
+    });
+    ol.appendChild(frag);
+  }
+  async function load(fresh) {
+    const k = tab; render(k);
+    if (CACHE[k] && !fresh && Date.now() - CACHE[k].at < 20000) return;
+    try { await fetchTab(k); if (tab === k) render(k) }
+    catch (e) { console.warn(e); if (tab === k && !CACHE[k]) ui().querySelector("ol").innerHTML = `<div class="msg">排行榜暫時連不上，<button class="rt" style="border:0;background:none;color:#2a7fd4;font:inherit;cursor:pointer;text-decoration:underline">點這裡重試</button></div>` }
+  }
+  function prefetch() { TABS.forEach(([k]) => { if (!CACHE[k] || Date.now() - CACHE[k].at > 20000) fetchTab(k).catch(() => {}) }) }
   window.SEASIDE_BOARD = {
-    async open() { const r = ui(); r.hidden = false; await pushBoard(true); r.querySelector("#lbMe").textContent = "我的暱稱：" + (nick || "漁夫"); load() },
+    open() {
+      const r = ui(); r.hidden = false; r.querySelector("#lbMe").textContent = "我的暱稱：" + (nick || "漁夫");
+      load(); prefetch();
+      pushBoard(true).then(() => { TABS.forEach(([k]) => { if (CACHE[k]) CACHE[k].at = 0 }); if (!r.hidden) load(true) });
+    },
+    prefetch,
     push: () => pushAll(false)
   };
 
