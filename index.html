@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797486748"</script><script src="firebase-config.js?v=1797486748"></script><script src="account.js?v=1797486748"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797487222"</script><script src="firebase-config.js?v=1797487222"></script><script src="account.js?v=1797487222"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -761,6 +761,12 @@ body.tutting .hl{box-shadow:none!important;animation:none!important}
 .look[data-lock] svg,.look[data-lock] .dthumb{filter:grayscale(.65) brightness(.95);opacity:.8}
 .cbuy{text-align:center}.cbuy .cprev{display:grid;place-items:center;margin:6px 0 4px}.cbuy p{margin:6px 0}.cprice{font-size:26px;font-weight:800;color:#9a6a08}.cprice small{display:block;font-size:13px;color:#7a6a5a;font-weight:400}
 .evway{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;text-align:left;background:#fff8ec;border:2px solid #ead9b8;border-radius:12px;padding:8px 10px;margin:6px 0}.evway b{grid-column:1}.evway span{grid-column:1;font-size:13px;color:#6a5a4a}.evway .bar{grid-column:1}.evway .sb{grid-column:2;grid-row:1/span 3}
+.gtabs{display:flex;gap:6px;margin:-2px 0 8px}.gtabs button{flex:1;border:2.5px solid var(--edge);background:#fff;border-radius:999px;padding:7px 6px;font:inherit;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer}.gtabs button[aria-pressed=true]{background:#ffd34d}
+.gmodal.lim .gtabs button[data-g=lim][aria-pressed=true]{background:#e2483d;color:#fff}
+.gmodal.lim .gsheet{background:linear-gradient(#fff1ec,#fffaf0 40%)}.gmodal.lim .gmachine svg rect:first-child{fill:#2f9e6e}
+.glim{flex:none;display:flex;gap:10px;align-items:center;background:#fff;border:2.5px solid #e2483d;border-radius:14px;padding:6px 10px;margin:6px 0}.glim[hidden]{display:none!important}
+.glimprev{width:64px;height:64px;flex:none;display:grid;place-items:center}.glimprev svg{width:64px;height:64px}
+.glim small{display:block;color:#c9391e;font-size:12px;font-weight:700}.glim b{display:block;font-size:17px}.glim span{display:block;font-size:13px;color:#6a5a4a}
 /* ---- safety net: auto-compact when content would not fit (any device) ---- */
 @media (max-width:1023px) and (min-height:521px),(max-width:1023px) and (orientation:portrait){.app{padding-bottom:calc(var(--navH,80px) + 4px)}}
 html.fit1 .top{margin-bottom:6px}html.fit1 .top h1{font-size:clamp(20px,6vw,28px);margin-bottom:4px}
@@ -875,11 +881,11 @@ html.fit3 .app>section{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-ac
 
 <div class="modal gmodal" id="gModal" hidden><div class="sheet gsheet">
     <div id="p-gacha">
-      <div class="gtop"><button class="sb gx" id="gClose" aria-label="關閉">✕</button><span class="shellpill">🐚 <b id="shellN">0</b></span><small>釣魚會撈到貝殼代幣，稀有魚掉得更多</small></div>
+      <div class="gtabs" id="gTabs" hidden><button data-g="std" aria-pressed="true">常駐扭蛋</button><button data-g="lim" aria-pressed="false" id="gTabLim">限定扭蛋</button></div><div class="gtop"><button class="sb gx" id="gClose" aria-label="關閉">✕</button><span class="shellpill">🐚 <b id="shellN">0</b></span><small>釣魚會撈到貝殼代幣，稀有魚掉得更多</small></div>
       <div class="gmachine" id="gmachine"><svg viewBox="0 0 200 220" aria-hidden="true"><rect x="40" y="150" width="120" height="62" rx="10" fill="#e2483d" stroke="#10303f" stroke-width="4"/><rect x="88" y="172" width="26" height="26" rx="5" fill="#2a1a12"/><circle cx="64" cy="181" r="12" fill="#ffd23f" stroke="#10303f" stroke-width="3"/><path d="M64 172 v18" stroke="#10303f" stroke-width="3"/><circle cx="100" cy="88" r="70" fill="#dff4fb" stroke="#10303f" stroke-width="4"/><g class="gballs" id="gballs"></g><ellipse cx="74" cy="52" rx="16" ry="8" fill="#fff" opacity=".7" transform="rotate(-30 74 52)"/><rect x="70" y="10" width="60" height="16" rx="6" fill="#ffd23f" stroke="#10303f" stroke-width="3"/><text x="100" y="23" font-size="12" text-anchor="middle" fill="#10303f" font-family="Huninn,sans-serif">幸運扭蛋</text></svg></div>
-      <div id="gRes" hidden></div>
+      <div class="glim" id="gLim" hidden></div><div id="gRes" hidden></div>
       <div class="btns gbtns"><button class="big" id="g1">抽 1 次<small>🐚5</small></button><button class="big alt" id="g10">抽 10 次<small>🐚45・必出稀有</small></button></div>
-            <p class="gnote">機率：普通 65%・稀有 27%・史詩 7%・傳說 1%・外觀不會重複，收齊後改送金幣<br><span id="gPity"></span></p>
+            <p class="gnote"><span id="gRate">機率：普通 65%・稀有 27%・史詩 7%・傳說 1%・外觀不會重複，收齊後改送金幣</span><br><span id="gPity"></span></p>
     </div>
 </div></div>
 <nav class="nav"><div id="nav">
@@ -2353,16 +2359,16 @@ function cosmLocked(ty,k){const o=cosmFind(ty,k);if(!o)return;$("modal").classLi
   const nm=on?E.n:(()=>{for(let i=0;i<370;i++){const e=ev(new Date(Date.now()+i*864e5));if(e&&e.k===o.ev)return e.n}return "活動"})();
   body=on?`<p><b>${nm}</b>限定・只到 ${evEnd(E)}，錯過要等明年。三種方式任選一種：</p>
   <div class="evway"><b>① 完成活動任務</b><span>活動期間釣到 ${EVTGT} 條魚（${Math.min(pr,EVTGT)} / ${EVTGT}）</span><div class="bar"><i style="width:${Math.min(100,pr/EVTGT*100)}%;background:var(--gold)"></i></div><button class="sb ${pr>=EVTGT?"ok":""}" id="cClaim" ${pr>=EVTGT?"":"disabled"}>${pr>=EVTGT?"免費領取":"還沒完成"}</button></div>
-  <div class="evway"><b>② 幸運扭蛋</b><span>活動期間抽到史詩、傳說時，有一半機會直接拿到它</span><button class="sb" id="cGacha">去抽獎</button></div>
+  <div class="evway"><b>② 限定扭蛋</b><span>每抽 ${LIMRATE}% 機會，${LIMPITY} 抽內保證拿到</span><button class="sb" id="cGacha">去抽獎</button></div>
   <div class="evway"><b>③ 直接購買</b><span>$${price.toLocaleString()}（目前 $${Math.floor(S.coins).toLocaleString()}）</span><button class="sb ${can?"ok":""}" id="cEvBuy" ${can?"":"disabled"}>${can?"購買":"金幣不夠"}</button></div>
   <button class="big alt" id="closeM">關閉</button>`
-  :`<p>這是「<b>${nm}</b>」的限定${TYN[ty]}，只有活動期間拿得到${info?`，下次活動 ${info} 開始`:""}。</p><p class="mute">活動期間可以：完成活動任務免費領取、抽獎抽到，或用金幣直接買。</p><button class="big alt" id="closeM">知道了</button>`}
+  :`<p>這是「<b>${nm}</b>」的限定${TYN[ty]}，只有活動期間拿得到${info?`，下次活動 ${info} 開始`:""}。</p><p class="mute">活動期間可以：完成活動任務免費領取、抽限定扭蛋（30 抽保底），或用金幣直接買。</p><button class="big alt" id="closeM">知道了</button>`}
  $("sheet").innerHTML=`<div class="cbuy"><h2 style="justify-content:center">${o.n}</h2><div class="cprev">${prev}</div>${body}</div>`;
  $("modal").hidden=false;const close=()=>$("modal").hidden=true;$("closeM").onclick=close;
  const b1=$("cBuy");if(b1)b1.onclick=()=>{if(S.coins<o.price||owns(ty,o.k))return;S.coins-=o.price;close();cosmGive(ty,o,"購買成功")};
  const b2=$("cClaim");if(b2)b2.onclick=()=>{if(evProg(o.ev)<EVTGT)return;close();cosmGive(ty,o,"活動任務完成")};
  const b3=$("cEvBuy");if(b3)b3.onclick=()=>{const price=EVPRICE[ty]||20000;if(S.coins<price)return;S.coins-=price;close();cosmGive(ty,o,"購買成功")};
- const b4=$("cGacha");if(b4)b4.onclick=()=>{close();gOpen()};
+ const b4=$("cGacha");if(b4)b4.onclick=()=>{close();GT="lim";gOpen()};
 }
 /* ---------- daily login ---------- */
 const dstr=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
@@ -2385,8 +2391,7 @@ const GMILE=[[50,"t_gacha"],[100,"t_king"]];
 function shellDrop(f){let n=Math.random()<[.12,.25,.45,1][f.t]?(f.t===3?2+Math.floor(Math.random()*3):1):0,box=0;if(Math.random()<.03){box=3+Math.floor(Math.random()*4);n+=box}if(n){S.shell=(S.shell||0)+n;S.st.shells=(S.st.shells||0)+n}return {n,box}}
 function gRoll(force){const g=S.gacha;let r;if(force)r=force;else{let x=Math.random()*100;r=x<1?"l":x<8?"e":x<35?"r":"c"}if(g.pity>=39&&(r==="c"||r==="r"))r="e";g.pulls++;GMILE.forEach(([n,k])=>{if(g.pulls>=n&&!g.own.includes(k)){g.own.push(k);const t=GTITLE.find(x=>x[0]===k)[1];setTimeout(()=>toast(`累計抽獎 ${n} 次：獲得稱號「${t}」`),1600)}});g.pity=r==="e"||r==="l"?0:g.pity+1;return gPrize(r)}
 function gPrize(r){const lv=level().n,R=a=>a[Math.floor(Math.random()*a.length)];
- if(r==="e"||r==="l"){const E=ev(),it=E&&evItem(E.k);if(it&&!owns(it[1],it[2].k)&&Math.random()<.5){OWNL().push(it[1]+":"+it[2].k);return {r,ty:it[1],k:it[2].k,n:it[2].n,d:`${E.n}限定${TYN[it[1]]}`}}
-  const left=GCOS[r].filter(([,k])=>!gOwn(k));if(left.length){const [ty,k]=R(left);S.gacha.own.push(k);
+ if(r==="e"||r==="l"){const left=GCOS[r].filter(([,k])=>!gOwn(k));if(left.length){const [ty,k]=R(left);S.gacha.own.push(k);
   const nm=ty==="rod"?RTIER.find(x=>x.k===k).n:ty==="look"?LOOKS.find(x=>x.k===k).n:"稱號「"+GTITLE.find(x=>x[0]===k)[1]+"」";return {r,ty,k,n:nm,d:ty==="rod"?"限定釣竿":ty==="look"?"限定造型":"限定稱號"}}
   const c=r==="l"?3000:1500;S.coins+=c;S.shell=(S.shell||0)+(r==="l"?10:5);return {r,ty:"coin",n:`$${c}＋🐚${r==="l"?10:5}`,d:"已收齊，改送獎勵"}}
  const opts=r==="r"?[()=>{const c=400+lv*10;S.coins+=c;return {ty:"coin",n:`$${c}`,d:"金幣"}},()=>{S.bait.gold=(S.bait.gold||0)+2;return {ty:"bait",n:"黃金魚餌 ×2",d:"魚餌"}},()=>{gainXP(300+lv*8,1);return {ty:"xp",n:`經驗 ${300+lv*8}`,d:"經驗值"}},()=>{S.shell=(S.shell||0)+8;return {ty:"shell",n:"🐚 ×8",d:"貝殼代幣"}}]
@@ -2397,9 +2402,20 @@ function gIcon(x){if(x.ty==="boat"){const b=BOATS.find(y=>y.k===x.k)||{};return 
  if(x.ty==="look"){const L=LOOKS.find(y=>y.k===x.k);return `<svg viewBox="${fview(L,"40 -56 80 78","40 -66 80 92")}">${fisher(L,1)}</svg>`}if(0)return `<svg viewBox="40 -56 80 78">${fisher(LOOKS.find(y=>y.k===x.k),1)}</svg>`;return GICON[x.ty]||GICON.coin}
 function gOpen(){renderGacha();$("gRes").hidden=true;$("gmachine").hidden=false;$("gModal").hidden=false;sfx("coin")}
 $("gClose").onclick=()=>{$("gModal").hidden=true};$("gModal").onclick=e=>{if(e.target.id==="gModal")$("gModal").hidden=true};
+let GT="std";
+const LIMRATE=5,LIMPITY=30;
+const limNow=()=>{const E=ev(),it=E&&evItem(E.k);return it?{E,it,o:it[2],ty:it[1]}:null};
+const limGot=L=>L.ty==="title"?titleOK(L.o):srcOK(L.ty,L.o,()=>false);
+function limState(L){const id=evId(L.E.k);if(!S.glim||S.glim.id!==id)S.glim={id,pity:0,pulls:0};return S.glim}
+function gRollLim(L,forceR){const g=limState(L);g.pulls++;
+ if(!limGot(L)&&(g.pity>=LIMPITY-1||Math.random()*100<LIMRATE)){g.pity=0;OWNL().push(L.ty+":"+L.o.k);return {r:"l",ty:L.ty,k:L.o.k,n:L.o.n,d:`${L.E.n}限定${TYN[L.ty]}`}}
+ g.pity++;let r=forceR;if(!r){const x=Math.random()*100;r=x<1?"l":x<8?"e":x<35?"r":"c"}
+ if(r==="e"||r==="l"){const c=r==="l"?3000:1500;S.coins+=c;S.shell=(S.shell||0)+(r==="l"?10:5);return {r,ty:"coin",n:`$${c}＋🐚${r==="l"?10:5}`,d:"限定扭蛋獎勵"}}
+ return gPrize(r)}
 function gDraw(n){if(!$("gRes").hidden){$("gRes").hidden=true;$("gmachine").hidden=false}const cost=n===10?45:5;if((S.shell||0)<cost){toast(`貝殼不夠，需要 🐚${cost}`);return}
- S.shell-=cost;S.gacha=S.gacha||{own:[],pity:0,pulls:0};const res=[];for(let i=0;i<n;i++)res.push(gRoll());
- if(n===10&&res.every(x=>x.r==="c")){S.gacha.pulls--;S.gacha.pity=Math.max(0,S.gacha.pity-1);res[9]=gRoll("r")}
+ const L=GT==="lim"?limNow():null;if(GT==="lim"&&!L){GT="std";renderGacha();return}
+ S.shell-=cost;S.gacha=S.gacha||{own:[],pity:0,pulls:0};const res=[];for(let i=0;i<n;i++)res.push(L?gRollLim(L):gRoll());
+ if(n===10&&res.every(x=>x.r==="c")){if(L){S.glim.pulls--;S.glim.pity=Math.max(0,S.glim.pity-1);res[9]=gRollLim(L,"r")}else{S.gacha.pulls--;S.gacha.pity=Math.max(0,S.gacha.pity-1);res[9]=gRoll("r")}}
  save();renderAll();const best=res.some(x=>x.r==="l")?"l":res.some(x=>x.r==="e")?"e":res.some(x=>x.r==="r")?"r":"c";
  const m=$("gmachine");m.classList.remove("spin");void m.offsetWidth;m.classList.add("spin");sfx("bite");
  setTimeout(()=>{$("gRes").hidden=false;$("gmachine").hidden=true;
@@ -2408,7 +2424,16 @@ function gDraw(n){if(!$("gRes").hidden){$("gRes").hidden=true;$("gmachine").hidd
   sfx(best==="l"||best==="e"?"level":best==="r"?"done":"coin")},700)}
 function renderGacha(){if(!$("gballs").childElementCount)$("gballs").innerHTML=[[70,100,"#ff6f9a"],[100,112,"#4f86c6"],[130,98,"#ffd23f"],[82,128,"#5ad88a"],[118,128,"#a05ad8"],[100,84,"#ff8a3a"],[64,70,"#4fd8e0"],[136,70,"#e2483d"],[100,56,"#ffe066"]].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><circle r="13" fill="${c}" stroke="#10303f" stroke-width="2"/><path d="M-13 0 a13 13 0 0 0 26 0Z" fill="#fff" opacity=".85"/></g>`).join("");const g=S.gacha||{pity:0,pulls:0,own:[]};
  $("shellN").textContent=S.shell||0;$("gPity").textContent=`保底：再 ${40-g.pity} 抽內必出史詩以上・已抽 ${g.pulls} 次・限定收藏 ${[...GCOS.e,...GCOS.l].filter(([,k])=>g.own.includes(k)).length}/${GCOS.e.length+GCOS.l.length}`;
+ const L=limNow();$("gTabs").hidden=!L;if(!L)GT="std";
+ if(L){$("gTabLim").textContent=`限定・${L.E.n}`;$("gTabs").querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===GT))}
+ const lim=GT==="lim"&&L;$("gModal").classList.toggle("lim",!!lim);$("gLim").hidden=!lim;
+ if(lim){const gl=limState(L),got=limGot(L),prev=gIcon({ty:L.ty,k:L.o.k,n:L.o.n});
+  $("gLim").innerHTML=`<div class="glimprev">${prev}</div><div><small>${L.E.n}限定・到 ${evEnd(L.E)}</small><b>${L.o.n}</b><span>${got?"已經拿到了！這台現在只剩一般獎勵":`再 ${LIMPITY-gl.pity} 抽內一定拿到`}</span></div>`;
+  $("gRate").textContent=got?"機率：普通 65%・稀有 27%・史詩 7%・傳說 1%（史詩以上改送金幣與貝殼）":`限定外觀 ${LIMRATE}%・${LIMPITY} 抽保底・其餘為一般獎勵`;
+  $("gPity").textContent=`限定扭蛋已抽 ${gl.pulls} 次・保底與常駐分開計算・貝殼共用`}
+ else{$("gRate").textContent="機率：普通 65%・稀有 27%・史詩 7%・傳說 1%・外觀不會重複，收齊後改送金幣"}
  $("g1").disabled=(S.shell||0)<5;$("g10").disabled=(S.shell||0)<45}
+$("gTabs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;GT=b.dataset.g;$("gRes").hidden=true;$("gmachine").hidden=false;renderGacha();sfx("coin")};
 /* ---------- real visible height (Android PWA: 100dvh can be taller than the window) ---------- */
 (()=>{const set=()=>{const h=Math.round(Math.min(innerHeight,document.documentElement.clientHeight||innerHeight));if(h>0)document.documentElement.style.setProperty("--appH",h+"px")};set();addEventListener("resize",set);addEventListener("orientationchange",()=>setTimeout(set,250));window.visualViewport&&visualViewport.addEventListener("resize",set);addEventListener("pageshow",set);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(set,100)})})();
 /* ---------- safety net: measure nav, then compact step by step until the open page fits ---------- */
