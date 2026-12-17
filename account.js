@@ -268,7 +268,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
 #lbModal li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lbModal li .vl{font-weight:800;font-variant-numeric:tabular-nums}
 #lbModal .msg{padding:18px 14px;text-align:center;color:#7a6a5a;font-size:14px}
-#lbModal footer{display:flex;gap:8px;padding:10px 14px 12px;border-top:1.5px dashed #ead9b8;align-items:center;justify-content:space-between;font-size:13px;color:#7a6a5a}#lbModal footer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbModal footer{display:flex;gap:8px;padding:10px 14px 12px;border-top:1.5px dashed #ead9b8;align-items:center;justify-content:space-between;font-size:13px;color:#7a6a5a}#lbModal footer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lbModal footer span{flex:1;min-width:0}#lbModal .dcl{background:#5865f2;color:#fff;text-decoration:none;border-radius:999px;padding:6px 10px;font-size:13px;white-space:nowrap}
 #lbModal footer label{font-size:12px;color:#7a6a5a;white-space:nowrap}
 #lbModal footer input{flex:1;min-width:0;border:2px solid #3a2a20;border-radius:10px;padding:7px 9px;font-size:14px;font-family:inherit}
 #lbModal footer button{border:2px solid #3a2a20;background:#ffd34d;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;color:#3a2a20;font-family:inherit}
@@ -284,7 +284,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     root = document.createElement("div"); root.id = "lbModal"; root.hidden = true;
     root.innerHTML = `<div class="lb" role="dialog" aria-modal="true" aria-label="排行榜"><header><h2>🏆 排行榜</h2><button class="x" aria-label="關閉">✕</button></header>
 <div class="tabs">${TABS.map(([k, n]) => `<button data-t="${k}" aria-pressed="${k === tab}">${n}</button>`).join("")}</div>
-<ol></ol><footer><span id="lbMe"></span><button class="nk">改暱稱</button></footer></div>`;
+<ol></ol><footer><span id="lbMe"></span><a class="dcl" href="https://discord.gg/rFUxkZKt99" target="_blank" rel="noopener">💬 Discord</a><button class="nk">改暱稱</button></footer></div>`;
     document.body.appendChild(root);
     root.addEventListener("click", async e => {
       if (e.target === root || e.target.closest(".x")) { root.hidden = true; return }
