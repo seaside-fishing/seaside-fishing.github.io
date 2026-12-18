@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797616000"</script><script src="firebase-config.js?v=1797616000"></script><script src="account.js?v=1797616000"></script><script src="push.js?v=1797616000"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797617000"</script><script src="firebase-config.js?v=1797617000"></script><script src="account.js?v=1797617000"></script><script src="push.js?v=1797617000"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -756,7 +756,7 @@ body.tutting .hl{box-shadow:none!important;animation:none!important}
 @keyframes tspin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.tring2::before{animation:none}}
 .look{position:relative}.stag{position:absolute;top:4px;left:4px;font-style:normal;font-size:10px;line-height:1;padding:3px 5px;border-radius:6px;color:#fff;font-weight:700;z-index:1}
-.stag.co{background:#c48a12}.stag.ga{background:#a05ad8}.stag.ev{background:#e2483d}
+.stag.co{background:#c48a12}.stag.wk{background:#1f7fb8}.look.wkl small{color:#1f6f9a;font-weight:700}.stag.ga{background:#a05ad8}.stag.ev{background:#e2483d}
 .look.buy small{color:#9a6a08;font-weight:700}.look.evl small{color:#c9391e;font-weight:700}.look.evl.on{box-shadow:0 0 0 2px #e2483d inset}
 .look[data-lock] svg,.look[data-lock] .dthumb{filter:grayscale(.65) brightness(.95);opacity:.8}
 .cbuy{text-align:center}.cbuy .cprev{display:grid;place-items:center;margin:6px 0 4px}.cbuy p{margin:6px 0}.cprice{font-size:26px;font-weight:800;color:#9a6a08}.cprice small{display:block;font-size:13px;color:#7a6a5a;font-weight:400}
@@ -1249,10 +1249,16 @@ const E_ITEMS=[
 const EVT_TITLES=[];
 E_ITEMS.forEach(([ev,ty,o])=>{const it={...o,ev,lv:1};if(ty==="look")LOOKS.push(it);else if(ty==="boat")BOATS.push(it);else if(ty==="title")EVT_TITLES.push(it);else if(ty==="rod")it._rod=1;E_ITEMS.find(x=>x[2]===o)[2]=it});
 LOOKS.push(...C_LOOKS);BOATS.push(...C_BOATS);DECOR.push(...C_DECOR);
+// 每週排行榜冠軍獎勵（每週日晚上 10 點結算，第一名獲得；稱號一週有效，其他永久擁有）
+const WK_TITLE="我最多餘",WKCAT={fish:"釣魚數",lv:"等級",earned:"總收入",ord:"接單數"};
+const WK_ITEMS={lv:["boat",{k:"wk_whaleshark",n:"鯨鯊來襲",lv:1,wk:"lv",hull:"#3a5a78"}],
+ earned:["look",{k:"wk_rich",n:"榮華富貴",lv:1,wk:"earned",skin:"#ffe0a8",shirt:"#e0a818",boat:"#c9391e",hat:"crown",hairc:"#c48a12",sw:["monarch",{"#6b3fa0":"#e0a818","#906fb7":"#f2c850","#553280":"#b07a10"}]}],
+ ord:["rod",{k:"wk_burger",n:"單單漢堡",wk:"ord",type:"spin",len:1,c:"#d8902a",hl:"#ffd08a",grip:"#c9391e",reel:"#ffd23f",tip:"burger",d:"接單王專屬・竿尖掛著一顆漢堡"}]};
+LOOKS.push(WK_ITEMS.earned[1]);BOATS.push(WK_ITEMS.lv[1]);
 const OWNL=()=>S.owned||(S.owned=[]),owns=(ty,k)=>OWNL().includes(ty+":"+k);
-const srcOK=(ty,o,base)=>(o.ev||o.price)?(owns(ty,o.k)||gOwn(o.k)):o.gacha?gOwn(o.k):base();
+const srcOK=(ty,o,base)=>(o.ev||o.price||o.wk)?(owns(ty,o.k)||gOwn(o.k)):o.gacha?gOwn(o.k):base();
 const boatOK=b=>srcOK("boat",b,()=>level().n>=b.lv),decorOK=d=>srcOK("decor",d,()=>level().n>=d.lv),titleOK=t=>owns("title",t.k);
-const SRANK=o=>o.ev?(ev()&&ev().k===o.ev?2.5:3):o.gacha?2:o.price?1:0,bySrc=a=>a.map((o,i)=>[o,i]).sort((x,y)=>SRANK(x[0])-SRANK(y[0])||(x[0].price||0)-(y[0].price||0)||x[1]-y[1]).map(x=>x[0]);
+const SRANK=o=>o.wk?2.2:o.ev?(ev()&&ev().k===o.ev?2.5:3):o.gacha?2:o.price?1:0,bySrc=a=>a.map((o,i)=>[o,i]).sort((x,y)=>SRANK(x[0])-SRANK(y[0])||(x[0].price||0)-(y[0].price||0)||x[1]-y[1]).map(x=>x[0]);
 const evItem=k=>E_ITEMS.find(x=>x[0]===k),evItemOf=(ty,k)=>E_ITEMS.find(x=>x[1]===ty&&x[2].k===k);
 const FACE=["#f3c7a1","#e0a982","#c68b62","#f6d5b8","#a8754f"],HAIR=["#3b2a20","#8a4a2a","#1d2630","#e0b04a","#6b4c9a","#c9c2b8"],SHIRT=["#ff8a5c","#4f86c6","#37b26c","#e86f8a","#f2c14e","#7a6ad8","#2fb5b0"];
 
@@ -1261,7 +1267,7 @@ let TSAVE=null;
 let CLOUD={ref:null,state:"wait",timer:0,busy:false,again:false,ready:false,remote:null,pending:null};
 const save=()=>{if(TSAVE)return;S.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudPush();try{window.SEASIDE_BOARD?.push()}catch(e){}};
 window.__seaside={renderCloud:()=>renderCloud(),stats:()=>({fish:tot(S.st.caught),earned:Math.round(S.st.earned||0),lv:level().n,day:S.day||1,look:S.look||"straw",
-  prof:{k:String((LOOKS.find(l=>l.k===S.look&&lookOK(l))||LOOKS[0]).k),boat:String((BOATS.find(b=>b.k===S.boat&&boatOK(b))||BOATS[0]).k),rod:String(rodCur().k),title:String(S.title||"").slice(0,16),days:S.day||1,dex:kinds(),dexAll:BASEF.length,ach:(S.ach||[]).length,served:S.st.served||0}}),
+  prof:{k:String((LOOKS.find(l=>l.k===S.look&&lookOK(l))||LOOKS[0]).k),boat:String((BOATS.find(b=>b.k===S.boat&&boatOK(b))||BOATS[0]).k),rod:String(rodCur().k),title:String(S.title===WK_TITLE&&!wkTitleOn()?"":S.title||"").slice(0,16),days:S.day||1,dex:kinds(),dexAll:BASEF.length,ach:(S.ach||[]).length,served:S.st.served||0,ord:S.st.orders||0}}),weekly:W=>wkClaim(W),
  gear:p=>{p=p||{};const L=LOOKS.find(l=>l.k===p.k)||LOOKS.find(l=>l.k===p.look),B=BOATS.find(b=>b.k===p.boat),R=RTIER.find(r=>r.k===p.rod),o={};
   try{if(L){const sb=S.boat,c="gc"+(UID++);S.boat="wood";try{o.look={n:L.n,svg:`<svg viewBox="40 -66 80 106"><defs><clipPath id="${c}"><rect x="40" y="-66" width="80" height="106"/></clipPath></defs><g clip-path="url(#${c})">${hasCh(L)?fisher(L,1,"body")+fisher(L,1,"fist"):fisher(L,1)}</g></svg>`}}finally{S.boat=sb}}}catch(e){}try{if(B)o.boat={n:B.n,svg:gIcon({ty:"boat",k:B.k})}}catch(e){}try{if(R)o.rod={n:R.n,svg:gIcon({ty:"rod",k:R.k})}}catch(e){}return o},toast:m=>toast(m),sfx:k=>sfx(k)};
 // progress decides which save wins: day, then xp, then total earnings (never the clock)
@@ -1331,8 +1337,8 @@ const RTIER=[
  {k:"rainbow",n:"彩虹釣竿",price:14000,type:"bait",len:.95,c:"#ff6f9a",hl:"#ffffff",grip:"#4f86c6",reel:"#37b26c",glow:"#ffe066",rainbow:1,d:"七彩漸層竿身"},
  {k:"dragonking",n:"龍王釣竿",price:40000,type:"game",len:.95,c:"#2f9e6e",hl:"#bfffe0",grip:"#0f3a2a",reel:"#ffd23f",glow:"#7fffd0",tip:"trident",gem:"#e2483d",spark:1,d:"龍王的神竿"},
  {k:"star",n:"星辰傳說竿",m:45,type:"fly",len:1.15,c:"#1a2a5a",hl:"#8fd3ff",grip:"#0a1030",reel:"#e6d6ff",glow:"#8fd3ff",tip:"star",gem:"#fff",spark:1,d:"竿身流轉著星光"}];
-RTIER.push(...C_RODS,...E_ITEMS.filter(x=>x[1]==="rod").map(x=>x[2]));
-const RBASE=()=>RTIER.filter(r=>!r.gacha&&!r.price&&!r.ev),gOwn=k=>(S.gacha&&S.gacha.own||[]).includes(k),rodOK=r=>srcOK("rod",r,()=>RBASE().indexOf(r)<=rodTier());
+RTIER.push(...C_RODS,...E_ITEMS.filter(x=>x[1]==="rod").map(x=>x[2]),WK_ITEMS.ord[1]);
+const RBASE=()=>RTIER.filter(r=>!r.gacha&&!r.price&&!r.ev&&!r.wk),gOwn=k=>(S.gacha&&S.gacha.own||[]).includes(k),rodOK=r=>srcOK("rod",r,()=>RBASE().indexOf(r)<=rodTier());
 const rodSum=()=>L("rod")+L("reel")+L("grip")+L("luck"),rodTier=()=>{const s=rodSum();let i=0;RBASE().forEach((r,j)=>{if(s>=r.m)i=j});return i};
 const rodCur=()=>{const r=RTIER.find(r=>r.k===S.rodSkin);return r&&rodOK(r)?r:RBASE()[rodTier()]};
 function drawRod(r,B,G,C,T,u,now=0){
@@ -1376,6 +1382,7 @@ function drawRod(r,B,G,C,T,u,now=0){
  else if(r.tip==="star")s+=`<path d="M${f(T[0])} ${f(T[1]-7)} Q${f(T[0])} ${f(T[1])} ${f(T[0]+7)} ${f(T[1])} Q${f(T[0])} ${f(T[1])} ${f(T[0])} ${f(T[1]+7)} Q${f(T[0])} ${f(T[1])} ${f(T[0]-7)} ${f(T[1])} Q${f(T[0])} ${f(T[1])} ${f(T[0])} ${f(T[1]-7)}Z" fill="#fff6c8"/>`;
  else if(r.tip==="bell")s+=`<path d="M${f(T[0])} ${f(T[1])} v4" stroke="#e2483d" stroke-width="1.4"/><circle cx="${f(T[0])}" cy="${f(T[1]+8)}" r="4.2" fill="#ffd23f" stroke="#b07a10" stroke-width="1"/><path d="M${f(T[0]-3)} ${f(T[1]+8)} h6" stroke="#b07a10" stroke-width="1"/><circle cx="${f(T[0])}" cy="${f(T[1]+10)}" r="1" fill="#6a4a08"/>`;
  else if(r.tip==="flame")s+=`<path d="M${f(T[0])} ${f(T[1]+3)} q-5 -4 0 -12 q5 8 0 12Z" fill="#ffb35c"/><circle cx="${f(T[0])}" cy="${f(T[1])}" r="2" fill="#ffe066"/>`;
+ else if(r.tip==="burger")s+=`<g transform="translate(${f(T[0])} ${f(T[1])})"><path d="M0 0 v4" stroke="#8a6a4a" stroke-width="1.2"/><path d="M-6 8 Q-6 3 0 3 Q6 3 6 8Z" fill="#e8a848" stroke="#9a5a18" stroke-width=".8"/><circle cx="-2" cy="5.5" r=".7" fill="#fff2c0"/><circle cx="2" cy="5" r=".7" fill="#fff2c0"/><rect x="-6.6" y="8" width="13.2" height="1.8" rx=".9" fill="#5ac04a"/><rect x="-6" y="9.8" width="12" height="2.4" rx="1" fill="#6a3a1a"/><rect x="-6" y="12.2" width="12" height="2.2" rx="1" fill="#d08a30" stroke="#9a5a18" stroke-width=".6"/></g>`;
  else s+=`<circle cx="${f(T[0])}" cy="${f(T[1])}" r="1.6" fill="#ff6f59"/>`;
  if(r.spark)[.2,.5,.8].forEach((t,i)=>{const [x,y]=q(t),o=(Math.sin(now/220+i*2)+1)/2;s+=`<path d="M${f(x+pp[0]*8)} ${f(y+pp[1]*8-4)} l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1Z" fill="#fff" opacity="${o.toFixed(2)}"/>`});
  return s}
@@ -1408,6 +1415,7 @@ function drawRodPix(r,B,G,C,T,u,now=0,O=PXO,P=PXS){
   if(r.tip==="trident")[[0,0],[1,0],[2,0],[2,-1],[2,1],[3,-2],[3,0],[3,2]].forEach(([a,b])=>set(gx+a,gy+b,"#ffd23f",1));
   else if(r.tip==="star")[[0,-1],[-1,0],[0,0],[1,0],[0,1],[0,-2],[2,0],[0,2],[-2,0]].forEach(([a,b])=>set(gx+a,gy+b,Math.abs(a)+Math.abs(b)>1?"#ffe066":"#fffbe0",1));
   else if(r.tip==="bell")[[0,1],[0,2],[-1,3],[0,3],[1,3],[-1,4],[0,4],[1,4]].forEach(([a,b])=>set(gx+a,gy+b,b===1?"#e2483d":b===4?"#c48a12":"#ffd23f",1));
+  else if(r.tip==="burger"){set(gx,gy+1,"#8a6a4a",1);[-1,0,1].forEach(a=>set(gx+a,gy+2,a?"#e8a848":"#fff2c0",1));[-2,-1,0,1,2].forEach(a=>{set(gx+a,gy+3,a===-1||a===1?"#fff2c0":"#e8a848",1);set(gx+a,gy+4,"#5ac04a",1);set(gx+a,gy+5,"#6a3a1a",1);set(gx+a,gy+6,"#d08a30",1)})}
   else if(r.tip==="flame"){const fl=Math.floor(now/140)%2;[[0,0],[0,-1],[-1,-1],[0,-2],[fl?1:-1,-3],[0,-3]].forEach(([a,b],i)=>set(gx+a,gy+b,i<2?"#ffe066":"#ff8a3a",1))}
   else set(gx,gy,"#ff6f59",1)}
  const oc=r.glow?(Math.floor(now/260)%2?r.glow:pxsh(r.glow,-.25)):"#2b1a12",out=new Set();
@@ -1856,6 +1864,15 @@ function fisher(o,noRod,part){
    `<path d="M2 40 H150 L149 44 H3Z" fill="#3a4a60"/><path d="M152 44 Q147 54 153 65" stroke="#4a5a70" stroke-width="2" fill="none"/>`+
    `<path d="M128 60 Q114 63 104 71 Q120 70 132 64Z" fill="#4a5a70"/><g fill="#ffd23f">${[26,36,46].map(x=>`<path d="M${x} 74 l3 6 l3 -6Z"/>`).join("")}</g>`+
    `<circle cx="160" cy="50" r="4.2" fill="#fff"/><circle cx="160.8" cy="50" r="2.4" fill="#0e151f"/><path d="M173 57 L164 58" stroke="#0e151f" stroke-width="1.5"/>`},
+  wk_whaleshark:{b:`<path d="M18 41 Q24 20 42 12 Q36 28 42 41Z" fill="#3a5a78" stroke="#1f3448" stroke-width="1.6" stroke-linejoin="round"/><g fill="#f4f8fa" opacity=".9"><circle cx="30" cy="34" r="1.5"/><circle cx="36" cy="27" r="1.3"/><circle cx="37" cy="36" r="1.4"/></g>`+
+   `<g stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"><path d="M168 34 q6 -5 12 0 M172 26 q5 -4 9 0"/></g>`,
+   f:`<path d="M8 48 Q-2 32 -11 14 Q2 24 13 41Z M8 52 Q-1 62 -10 78 Q3 70 13 58Z" fill="#3a5a78" stroke="#1f3448" stroke-width="1.5" stroke-linejoin="round"/>`+
+   `<path d="M-2 40 H150 Q168 41 176 50 Q176 61 160 68 Q120 80 70 78 Q30 78 14 68 Q2 58 -2 40Z" fill="#3a5a78" stroke="#1f3448" stroke-width="2" stroke-linejoin="round"/>`+
+   `<path d="M14 66 Q70 72 120 68 Q150 64 173 59 Q164 68 146 72 Q112 80 70 78 Q30 78 14 68Z" fill="#e8eef2"/>`+
+   `<g fill="#f4f8fa">${[[22,50],[34,47],[46,52],[58,48],[70,53],[82,49],[94,54],[106,50],[118,55],[130,51],[28,58],[40,61],[52,57],[64,62],[76,58],[88,62],[100,58],[112,62],[124,59],[138,57],[142,47]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7"/>`).join("")}</g>`+
+   `<path d="M2 40 H150 L149 44 H3Z" fill="#2a4660"/><path d="M146 47 q-3 6 0 12 M141 47 q-3 6 0 12 M136 48 q-3 6 0 11" stroke="#1f3448" stroke-width="1.4" fill="none"/>`+
+   `<path d="M120 64 Q107 70 98 79 Q114 77 127 68Z" fill="#2a4660" stroke="#1f3448" stroke-width="1"/>`+
+   `<circle cx="163" cy="49" r="2.6" fill="#0e151f"/><circle cx="163.8" cy="48.2" r=".9" fill="#fff"/><path d="M176 55 Q170 59 156 58" stroke="#1f3448" stroke-width="2" fill="none" stroke-linecap="round"/>`},
   e_typhoon:{b:`<g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"><path d="M-12 48 H-2 M-14 56 H0 M-10 64 H2"/></g>`,
    f:nose("#8a9aac","#4a5a70")+rim("#e8eef4")+`<path d="M60 46 L86 46 L79 54 L102 54 L70 71 L78 59 L55 59Z" fill="#ffd23f" stroke="#b88a00" stroke-width="1.2" stroke-linejoin="round"/>`+
    `<circle cx="40" cy="56" r="6.5" fill="#8a9aac"/><path d="M40 56 m-7 0 a7 7 0 1 1 7 7 a4 4 0 1 1 -4 -4 a1.5 1.5 0 1 1 1.5 1.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>`+
@@ -2434,6 +2451,7 @@ const openGoals=()=>GOALS.map((q,i)=>({...q,i})).filter(q=>!S.claimed.includes(q
 function rowGoal(q,done,kind){const v=Math.min(q.g,q.f()||0),ok=v>=q.g;return `<div class="${done?"done":ok?"ready":""}"><span class="md">${done?"✓":Math.floor(v/q.g*100)+"%"}</span><div><b>${q.n}</b>${q.d?`<small>${q.d}</small>`:""}<small>${v} / ${q.g}</small></div>${done?`<small>已領</small>`:`<button class="sb ${ok?"ok":""}" data-${kind}="${q.i}" ${ok?"":"disabled"}>${ok?"領取":""} $${q.r}</button>`}</div>`}
 
 function srcTag(ty,o,ok,lockTxt){
+ if(o.wk)return ok?{cls:"",tag:`<i class="stag wk">週冠軍</i>`,sub:"已解鎖",click:true}:{cls:" wkl",tag:`<i class="stag wk">週冠軍</i>`,sub:`每週${WKCAT[o.wk]}第一名`,click:true};
  if(ok)return {cls:"",tag:o.ev?`<i class="stag ev">限定</i>`:o.gacha?`<i class="stag ga">抽獎</i>`:o.price?`<i class="stag co">金幣</i>`:"",sub:"已解鎖",click:true};
  if(o.price)return {cls:" buy",tag:`<i class="stag co">金幣</i>`,sub:`$${o.price.toLocaleString()} 購買`,click:true};
  if(o.ev){const e=evItem(o.ev),E=ev(),on=E&&E.k===o.ev;return {cls:" evl"+(on?" on":""),tag:`<i class="stag ev">限定</i>`,sub:on?`活動中・${EVIAN[evVia(o.ev)]}`:`活動限定・${EVIAN[evVia(o.ev)]}`,click:true}}
@@ -2449,7 +2467,7 @@ function renderMore(){
  $("looks").innerHTML=bySrc(LOOKS).map(l=>{const ok=lookOK(l),t=srcTag("look",l,ok,l.req?`集滿 ${l.req} 個釣點`:"Lv"+l.lv);return `<button class="look${t.cls}" data-k="${l.k}" data-ty="look" aria-pressed="${l.k===S.look}" ${ok?"":t.click?'data-lock="1"':"disabled"}>${t.tag}<svg viewBox="${fview(l,"56 -50 56 68","44 -66 74 90")}" width="54" height="66" aria-hidden="true">${fisher(l)}</svg>${l.n}<small>${t.sub}</small></button>`}).join("");
  const curL=LOOKS.find(l=>l.k===S.look&&lookOK(l))||LOOKS[0];
  const rc=rodCur();$("rods").innerHTML=bySrc(RTIER).map(r=>{const ok=rodOK(r),t=srcTag("rod",r,ok,"釣竿等級 "+r.m+" 解鎖");return `<button class="look rodl${r.gacha?" gl":""}${t.cls}" data-k="${r.k}" data-ty="rod" aria-pressed="${r.k===rc.k}" ${ok?"":t.click?'data-lock="1"':"disabled"}>${t.tag}${rodThumb(r,!ok)}${r.n}<small>${ok?r.d:t.sub}</small></button>`}).join("");
- const TT=Object.entries(SPOTREW);$("titles").innerHTML=`<button class="look ttl" data-t="" aria-pressed="${!S.title}">不顯示<small>稱號</small></button>`+TT.map(([k,[c,n]])=>{const ok=(S.spotRew||[]).includes(k);return `<button class="look ttl" data-t="${n}" aria-pressed="${S.title===n}" ${ok?"":"disabled"}><span class="tbadge">${n}</span><small>${ok?"已獲得":"集滿「"+DEXLOC().find(l=>l.k===k).n+"」"}</small></button>`}).join("")+GTITLE.map(([k,n])=>`<button class="look ttl" data-t="${n}" aria-pressed="${S.title===n}" ${gOwn(k)?"":"disabled"}><i class="stag ga">抽獎</i><span class="tbadge">${n}</span><small>${gOwn(k)?"已獲得":(GMILE.find(x=>x[1]===k)?`累計抽獎 ${GMILE.find(x=>x[1]===k)[0]} 次`:"抽獎限定")}</small></button>`).join("")+EVT_TITLES.map(o=>{const ok=titleOK(o),t=srcTag("title",o,ok,"");return `<button class="look ttl${t.cls}" data-t="${o.n}" data-k="${o.k}" data-ty="title" aria-pressed="${S.title===o.n}" ${ok?"":'data-lock="1"'}>${t.tag}<span class="tbadge">${o.n}</span><small>${ok?"已獲得":t.sub}</small></button>`}).join("");
+ const TT=Object.entries(SPOTREW);$("titles").innerHTML=`<button class="look ttl" data-t="" aria-pressed="${!S.title}">不顯示<small>稱號</small></button>`+(wkTitleOn()?`<button class="look ttl" data-t="${WK_TITLE}" aria-pressed="${S.title===WK_TITLE}"><i class="stag wk">週冠軍</i><span class="tbadge">${WK_TITLE}</span><small>到 ${wkWhen(S.wkt.until)}</small></button>`:`<button class="look ttl wkl" data-wkt="1"><i class="stag wk">週冠軍</i><span class="tbadge">${WK_TITLE}</span><small>每週釣魚數第一名</small></button>`)+TT.map(([k,[c,n]])=>{const ok=(S.spotRew||[]).includes(k);return `<button class="look ttl" data-t="${n}" aria-pressed="${S.title===n}" ${ok?"":"disabled"}><span class="tbadge">${n}</span><small>${ok?"已獲得":"集滿「"+DEXLOC().find(l=>l.k===k).n+"」"}</small></button>`}).join("")+GTITLE.map(([k,n])=>`<button class="look ttl" data-t="${n}" aria-pressed="${S.title===n}" ${gOwn(k)?"":"disabled"}><i class="stag ga">抽獎</i><span class="tbadge">${n}</span><small>${gOwn(k)?"已獲得":(GMILE.find(x=>x[1]===k)?`累計抽獎 ${GMILE.find(x=>x[1]===k)[0]} 次`:"抽獎限定")}</small></button>`).join("")+EVT_TITLES.map(o=>{const ok=titleOK(o),t=srcTag("title",o,ok,"");return `<button class="look ttl${t.cls}" data-t="${o.n}" data-k="${o.k}" data-ty="title" aria-pressed="${S.title===o.n}" ${ok?"":'data-lock="1"'}>${t.tag}<span class="tbadge">${o.n}</span><small>${ok?"已獲得":t.sub}</small></button>`}).join("");
  $("boats").innerHTML=bySrc(BOATS).map(b=>{const ok=boatOK(b),t=srcTag("boat",b,ok,"Lv"+b.lv),sv=S.boat,so=S.owned;S.boat=b.k;S.owned=[...OWNL(),"boat:"+b.k];const svg=fisher(curL);S.boat=sv;S.owned=so;return `<button class="look${t.cls}" data-k="${b.k}" data-ty="boat" aria-pressed="${b.k===(S.boat||"wood")}" ${ok?"":t.click?'data-lock="1"':"disabled"}>${t.tag}<svg viewBox="-14 -52 190 128" width="96" height="64" aria-hidden="true">${svg}</svg>${b.n}<small>${t.sub}</small></button>`}).join("");
  $("decors").innerHTML=bySrc(DECOR).map(d=>{const ok=decorOK(d),t=srcTag("decor",d,ok,"Lv"+d.lv);return `<button class="look${t.cls}" data-k="${d.k}" data-ty="decor" aria-pressed="${d.k===(S.decor||"wood")}" ${ok?"":t.click?'data-lock="1"':"disabled"}>${t.tag}<span class="dthumb" style="background:${d.bg}">${decorSVG(d.art||d.k,"wall","250 0 300 130")}</span>${d.n}<small>${t.sub}</small></button>`}).join("");
  const cur=curTrack();
@@ -2485,7 +2503,7 @@ $("achs").onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)ret
 $("boats").onclick=e=>{const b=e.target.closest(".look");if(!b||b.disabled)return;if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.boat=b.dataset.k;save();renderAll();sfx("coin")};
 $("decors").onclick=e=>{const b=e.target.closest(".look");if(!b||b.disabled)return;if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.decor=b.dataset.k;save();renderAll();sfx("bell")};
 $("rods").onclick=e=>{const b=e.target.closest(".look");if(!b||b.disabled)return;if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.rodSkin=b.dataset.k;save();renderAll();sfx("coin")};
-$("titles").onclick=e=>{const b=e.target.closest(".look");if(!b||b.disabled)return;if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.title=b.dataset.t||"";save();renderAll();sfx("coin")};
+$("titles").onclick=e=>{const b=e.target.closest(".look");if(!b||b.disabled)return;if(b.dataset.wkt){$("modal").classList.remove("tut");$("sheet").innerHTML=`<div class="cbuy"><h2 style="justify-content:center">${WK_TITLE}</h2><div class="cprev"><span class="tbadge" style="font-size:18px">${WK_TITLE}</span></div><p>每週排行榜冠軍專屬稱號。每週日晚上 10 點結算，<b>釣魚數榜</b>第一名獲得，可以戴一週。</p><p class="mute">下次結算：${wkNextTxt()}</p><button class="big alt" id="closeM">知道了</button></div>`;$("modal").hidden=false;$("closeM").onclick=()=>$("modal").hidden=true;return}if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.title=b.dataset.t||"";save();renderAll();sfx("coin")};
 $("looks").onclick=e=>{const b=e.target.closest(".look");if(!b||b.disabled)return;if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.look=b.dataset.k;save();renderAll();sfx("coin")};
 $("tracks").onclick=e=>{const b=e.target.closest(".trk");if(!b||b.disabled)return;S.track=b.dataset.k;S.autoTrack=false;S.music=true;save();ac();startSong(S.track);renderMore()};
 $("tMusic").onchange=e=>{S.music=e.target.checked;save();S.music?musicOn():musicOff();renderMore()};
@@ -2500,6 +2518,23 @@ const cosmFind=(ty,k)=>(COSM[ty]()||[]).find(o=>o.k===k);
 function cosmGive(ty,o,why){if(owns(ty,o.k))return false;OWNL().push(ty+":"+o.k);
  if(ty==="look")S.look=o.k;else if(ty==="boat")S.boat=o.k;else if(ty==="decor")S.decor=o.k;else if(ty==="rod")S.rodSkin=o.k;else if(ty==="title")S.title=o.n;
  sfx("level");toast(`${why}：獲得${TYN[ty]}「${o.n}」，已換上`);save();renderAll();return true}
+// ---------- 每週排行榜結算（GitHub Actions 每週日 22:00 台北時間寫進 board/_weekly，這裡領獎） ----------
+const WKMS=7*864e5,wkNext=(t=Date.now())=>{const d=new Date(t),sun=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-d.getUTCDay(),14);return sun>t?sun:sun+WKMS};
+const wkWhen=t=>{const d=new Date(t+8*36e5);return `${d.getUTCMonth()+1}/${d.getUTCDate()}（${"日一二三四五六"[d.getUTCDay()]}）${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}`};
+const wkNextTxt=()=>wkWhen(wkNext());
+const wkTitleOn=()=>!!(S.wkt&&Date.now()<S.wkt.until);
+function wkExpire(){if(S.wkt&&!wkTitleOn()){if(S.title===S.wkt.n)S.title=S.wkt.prev||"";S.wkt=null}}
+function wkClaim(W){
+ const me=window.SEASIDE_UID||"";if(!W||!me||!Array.isArray(W.hist))return [];
+ S.wkc=S.wkc||[];const got=[];
+ W.hist.slice(0,8).forEach(h=>{if(!h||!h.w||!h.win)return;Object.keys(WKCAT).forEach(c=>{const x=h.win[c];if(!x||x.u!==me)return;const key=h.w+":"+c;if(S.wkc.includes(key))return;S.wkc.push(key);
+  if(c==="fish"){const until=+h.until||0;if(Date.now()<until){if(!S.wkt||S.wkt.until<until){const prev=S.title===WK_TITLE?(S.wkt&&S.wkt.prev)||"":S.title||"";S.wkt={n:WK_TITLE,until,prev};S.title=WK_TITLE}got.push(`${WKCAT[c]}第一名：稱號「${WK_TITLE}」（到 ${wkWhen(until)}）`)}}
+  else{const [ty,o]=WK_ITEMS[c];if(!owns(ty,o.k)){OWNL().push(ty+":"+o.k);if(ty==="look")S.look=o.k;else if(ty==="boat")S.boat=o.k;else if(ty==="rod")S.rodSkin=o.k}got.push(`${WKCAT[c]}第一名：${TYN[ty]}「${o.n}」`)}})});
+ S.wkc=S.wkc.slice(-40);
+ if(got.length){save();renderAll();sfx("level");$("modal").classList.remove("tut");
+  $("sheet").innerHTML=`<div class="cbuy"><h2 style="justify-content:center">🏆 排行榜週冠軍</h2><p>恭喜！你拿下排行榜週冠軍：</p><ul style="text-align:left;line-height:1.7;margin:0 0 10px;padding-left:20px">${got.map(g=>`<li>${g}</li>`).join("")}</ul><p class="mute">獎勵已經換上，可以到「更多 → 外觀」更換。</p><button class="big" id="closeM">太棒了</button></div>`;
+  $("modal").hidden=false;$("closeM").onclick=()=>$("modal").hidden=true}
+ return got}
 function evStartDate(k){let d=new Date();for(let i=0;i<20;i++){const p=new Date(Date.now()-(i+1)*864e5),e=ev(p);if(!e||e.k!==k)break;d=p}return d}
 const evId=k=>{const d=evStartDate(k);return `${k}-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 function evProg(k){const id=evId(k);if(!S.evq||S.evq.id!==id)S.evq={id,n:0};return S.evq.n}
@@ -2507,7 +2542,8 @@ function evCount(n){const E=ev();if(!E||!evItem(E.k)||evVia(E.k)!=="quest")retur
 function cosmLocked(ty,k){const o=cosmFind(ty,k);if(!o)return;$("modal").classList.remove("tut");
  const prev=ty==="rod"?rodThumb(o):ty==="look"?`<svg viewBox="${fview(o,"56 -50 56 68","44 -66 74 90")}" width="90" height="110">${fisher(o)}</svg>`:ty==="decor"?`<span class="dthumb" style="background:${o.bg};width:160px">${decorSVG(o.art||o.k,"wall","250 0 300 130")}</span>`:ty==="boat"?(()=>{const sv=S.boat,so=S.owned;S.boat=o.k;S.owned=[...OWNL(),"boat:"+o.k];const cur=LOOKS.find(l=>l.k===S.look&&lookOK(l))||LOOKS[0],g=fisher(cur);S.boat=sv;S.owned=so;return `<svg viewBox="-14 -52 190 128" width="150" height="100">${g}</svg>`})():`<span class="tbadge" style="font-size:18px">${o.n}</span>`;
  let body="";
- if(o.price){const can=S.coins>=o.price;body=`<p>用金幣購買這個${TYN[ty]}，買了就永久擁有。</p><p class="cprice">$${o.price.toLocaleString()}<small>目前 $${Math.floor(S.coins).toLocaleString()}</small></p><div class="btns"><button class="big" id="cBuy" ${can?"":"disabled"}>${can?"購買":"金幣不夠"}</button><button class="big alt" id="closeM">取消</button></div>`}
+ if(o.wk)body=`<p>每週排行榜冠軍專屬。每週日晚上 10 點結算，<b>${WKCAT[o.wk]}榜</b>第一名就能拿到這個${TYN[ty]}，拿到後永久擁有。</p><p class="mute">下次結算：${wkNextTxt()}</p><button class="big alt" id="closeM">知道了</button>`;
+ else if(o.price){const can=S.coins>=o.price;body=`<p>用金幣購買這個${TYN[ty]}，買了就永久擁有。</p><p class="cprice">$${o.price.toLocaleString()}<small>目前 $${Math.floor(S.coins).toLocaleString()}</small></p><div class="btns"><button class="big" id="cBuy" ${can?"":"disabled"}>${can?"購買":"金幣不夠"}</button><button class="big alt" id="closeM">取消</button></div>`}
  else if(o.ev){const E=ev(),on=E&&E.k===o.ev,pr=on?evProg(o.ev):0,price=EVPRICE[ty]||20000,can=S.coins>=price,info=(()=>{for(let i=0;i<370;i++){const d=new Date(Date.now()+i*864e5),e=ev(d);if(e&&e.k===o.ev)return `${d.getMonth()+1}/${d.getDate()}`}return ""})();
   const nm=on?E.n:(()=>{for(let i=0;i<370;i++){const e=ev(new Date(Date.now()+i*864e5));if(e&&e.k===o.ev)return e.n}return "活動"})();
   const via=evVia(o.ev);
@@ -2715,7 +2751,7 @@ function badges(){
  set("gBadge",g);set("aBadge",a);set("mBadge",g+a+sr);set("uBadge",u);set("oBadge",od);set("hBadge",od);set("dBadge",sr);try{newScan();newDots()}catch(e){console.warn(e)}
 }
 function renderAll(){
- renderHeader();renderStore();badges();
+ wkExpire();renderHeader();renderStore();badges();
  if(S.nav==="sea"){renderScene();renderBait();renderWx()}
  if(S.nav==="shop"){renderTank();renderSeats()}
  if(S.nav==="up")renderUps();

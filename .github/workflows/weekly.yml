@@ -1,0 +1,44 @@
+name: 每週排行榜結算
+
+on:
+  schedule:
+    - cron: "0 14 * * 0"    # 每週日 22:00 台北時間
+    - cron: "40 15 * * 0"   # 備援：GitHub 排程偶爾會漏跑，已結算過就會自動略過
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只試算冠軍，不寫入"
+        type: boolean
+        default: true
+      force:
+        description: "這週已結算過也重新結算"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-settle
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 安裝 firebase-admin
+        working-directory: tools/weekly
+        run: npm install --no-audit --no-fund
+      - name: 結算排行榜
+        working-directory: tools/weekly
+        env:
+          TZ: UTC
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: node settle.mjs

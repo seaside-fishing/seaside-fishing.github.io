@@ -1,0 +1,9 @@
+{
+  "name": "seaside-weekly",
+  "private": true,
+  "type": "module",
+  "description": "漁港海產店 每週排行榜結算（GitHub Actions 每週日 22:00 台北時間執行）",
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
