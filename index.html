@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797608223"</script><script src="firebase-config.js?v=1797608223"></script><script src="account.js?v=1797608223"></script><script src="push.js?v=1797608223"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797608563"</script><script src="firebase-config.js?v=1797608563"></script><script src="account.js?v=1797608563"></script><script src="push.js?v=1797608563"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2926,9 +2926,9 @@ if(window.SEASIDE_GATE)window.SEASIDE_START=()=>init(null);else window.claude?.h
 #v-shop .diner.serving .dwall,#v-shop .diner.serving .dfloor{display:none!important}
 #v-shop .diner.serving .tankw{max-height:46px;overflow:hidden}#v-shop .diner.serving .tankw .tcap{display:none}
 #v-shop .diner.serving #special{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 6px;font-size:13px}
-#v-shop .diner.serving #seats{display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:auto!important;gap:7px!important;min-height:0!important;align-content:start!important;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px!important;background:none!important}
+#v-shop .diner.serving #seats{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:max-content!important;gap:7px!important;min-height:0!important;align-content:start!important;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px!important;background:none!important}
 @media (min-width:700px){#v-shop .diner.serving #seats{grid-template-columns:1fr 1fr!important}}
-#v-shop .diner.serving #seats .seat{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;grid-template-areas:"av bub btn" "av pat btn"!important;align-items:center!important;gap:2px 10px!important;padding:7px 9px!important;border-radius:14px}
+#v-shop .diner.serving #seats .seat{height:auto!important;max-height:none!important;min-height:max-content!important;flex:none!important;overflow:visible!important;display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;grid-template-areas:"av bub btn" "av pat btn"!important;align-items:center!important;gap:2px 10px!important;padding:7px 9px!important;border-radius:14px}
 #v-shop .diner.serving #seats .seat>svg{grid-area:av!important;width:42px!important;height:42px!important;margin:0!important}
 #v-shop .diner.serving #seats .seat .bubble{grid-area:bub!important;position:static!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;text-align:left!important;width:auto!important;max-width:none!important}
 #v-shop .diner.serving #seats .seat .bubble::before,#v-shop .diner.serving #seats .seat .bubble::after{display:none!important}
@@ -2941,6 +2941,14 @@ if(window.SEASIDE_GATE)window.SEASIDE_START=()=>init(null);else window.claude?.h
 #v-shop .diner.serving #seats .seat.empty .ghost{display:none!important}#v-shop .diner.serving #seats .seat.empty .el{position:static!important;transform:none!important;background:none!important;color:#7a6a5a;font-size:13px}
 #v-shop .diner.serving~.ctrl{display:none!important}
 #v-shop .diner.serving .dbar .clock{font-size:22px}
+
+/* v71: 營業列的評價、客人狀態、活動與今日特餐不再被截斷：放不下就換行 */
+#v-shop .dbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"rep clk" "msg msg";gap:2px 10px!important;align-items:center}
+#v-shop .dbar>span:first-child{grid-area:rep;min-width:0;white-space:normal}
+#v-shop .dbar #dinerMsg{grid-area:msg;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:left!important;font-size:14px;line-height:1.35;min-height:0}
+#v-shop .dbar #dinerMsg:empty{display:none}
+#v-shop .dbar .clock{grid-area:clk}
+#v-shop #special,#v-shop .diner.serving #special{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4;max-height:none!important;display:block!important;-webkit-line-clamp:unset!important}
 </style>
 <script>
 (()=>{const mq=matchMedia("(orientation:portrait) and (max-width:700px)"),h=document.getElementById("rotHint");
