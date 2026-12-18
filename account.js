@@ -91,7 +91,7 @@
     const [app, auth, fs] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
     const a = app.initializeApp(cfg);
     const au = auth.getAuth(a); au.languageCode = "zh-TW";
-    fb = { auth, fs, au, db: fs.getFirestore(a) };
+    fb = { app: a, auth, fs, au, db: fs.getFirestore(a) };
     return fb;
   }
 
@@ -159,6 +159,7 @@
     if (!started) { started = true; window.SEASIDE_START && window.SEASIDE_START() }
     setTimeout(() => pushAll(true), 4000);
     setTimeout(() => prefetch(), 2500);
+    setTimeout(() => { try { window.SEASIDE_PUSH?.start?.() } catch (e) { console.warn(e) } }, 3000);
   }
 
   async function pushSave(force) {
@@ -166,7 +167,7 @@
     const now = Date.now();
     if (!force && now - lastSave < 15000) { if (!saveTimer) saveTimer = setTimeout(() => { saveTimer = null; pushSave(true) }, 15000 - (now - lastSave)); return }
     lastSave = now;
-    try { const raw = ls.get(KEY); if (!raw) return; const { fs, db } = await boot(); await fs.setDoc(fs.doc(db, "saves", user.uid), { data: raw, at: fs.serverTimestamp() }); synced = Date.now(); window.__seaside?.renderCloud?.() } catch (e) { console.warn("save push", e) }
+    try { const raw = ls.get(KEY); if (!raw) return; const { fs, db } = await boot(); const doc = { data: raw, at: fs.serverTimestamp() }; const pf = window.SEASIDE_PUSH?.field?.(); if (pf) doc.push = pf; await fs.setDoc(fs.doc(db, "saves", user.uid), doc); synced = Date.now(); window.__seaside?.renderCloud?.() } catch (e) { console.warn("save push", e) }
   }
   async function pushBoard(force) {
     if (!user) return;
@@ -191,7 +192,9 @@
   window.SEASIDE_ACCOUNT = {
     label: () => user ? `已綁定 ${user.email || "帳號"}（${linked().map(k => PROV[k] || k).join("、") || "—"}），進度會自動存到雲端` + (synced ? `，${new Date(synced).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })} 已同步` : "") : "未登入",
     manage: () => manage(),
-    update: m => checkUpdate(m)
+    update: m => checkUpdate(m),
+    app: async () => (await boot()).app,
+    saveNow: () => pushSave(true)
   };
 
   // ---------- account manager: link more sign-in methods ----------

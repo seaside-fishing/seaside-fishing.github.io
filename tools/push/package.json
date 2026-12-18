@@ -1,0 +1,9 @@
+{
+  "name": "seaside-push",
+  "private": true,
+  "type": "module",
+  "description": "漁港海產店 推播通知排程（GitHub Actions 每小時執行）",
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

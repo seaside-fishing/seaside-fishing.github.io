@@ -22,3 +22,17 @@ service cloud.firestore {
   }
 }
 ```
+
+## 推播通知
+
+玩家在遊戲裡同意通知後，裝置的推播代碼會跟著雲端存檔存在 `saves/{uid}.push`。
+GitHub Actions（`.github/workflows/push.yml` → `tools/push/send.mjs`）每小時檢查一次，用 Firebase Cloud Messaging 發送：
+
+- 限定活動開始：活動第一天、玩家當地早上 10 點後（活動日曆直接讀 `index.html`）
+- 排行榜名次被超越：總漁獲、總收入前 50 名，同一榜 3 小時內最多一則，晚上 10 點到早上 9 點不發
+- 今天還沒簽到：當地晚上 8 點後
+
+發過的紀錄存在 `push_state/{uid}`（只有伺服器讀寫，玩家端碰不到，規則不用改）。
+
+設定一次：Firebase 主控台 → 專案設定 → 服務帳戶 → 產生新的私密金鑰，把下載的 JSON 全文存成 GitHub secret `FIREBASE_SERVICE_ACCOUNT`。
+測試：Actions → 推播通知 → Run workflow，填自己的暱稱，會只發一則測試通知給你。

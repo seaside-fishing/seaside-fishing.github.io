@@ -1,0 +1,43 @@
+name: 推播通知
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # 每小時檢查一次（GitHub 排程常會晚幾分鐘到半小時）
+  workflow_dispatch:
+    inputs:
+      test_name:
+        description: "只發一則測試通知給這個暱稱的玩家（留空就照常檢查）"
+        required: false
+        default: ""
+      dry_run:
+        description: "只列出會發哪些通知，不真的發送"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-notify
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 安裝 firebase-admin
+        working-directory: tools/push
+        run: npm install --no-audit --no-fund
+      - name: 檢查並發送通知
+        working-directory: tools/push
+        env:
+          TZ: UTC
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TEST_NAME: ${{ github.event.inputs.test_name }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: node send.mjs
