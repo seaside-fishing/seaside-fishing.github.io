@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797617000"</script><script src="firebase-config.js?v=1797617000"></script><script src="account.js?v=1797617000"></script><script src="push.js?v=1797617000"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797618000"</script><script src="firebase-config.js?v=1797618000"></script><script src="account.js?v=1797618000"></script><script src="push.js?v=1797618000"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1249,14 +1249,14 @@ const E_ITEMS=[
 const EVT_TITLES=[];
 E_ITEMS.forEach(([ev,ty,o])=>{const it={...o,ev,lv:1};if(ty==="look")LOOKS.push(it);else if(ty==="boat")BOATS.push(it);else if(ty==="title")EVT_TITLES.push(it);else if(ty==="rod")it._rod=1;E_ITEMS.find(x=>x[2]===o)[2]=it});
 LOOKS.push(...C_LOOKS);BOATS.push(...C_BOATS);DECOR.push(...C_DECOR);
-// 每週排行榜冠軍獎勵（每週日晚上 10 點結算，第一名獲得；稱號一週有效，其他永久擁有）
+// 每週排行榜冠軍獎勵（每週日晚上 10 點結算，第一名獲得；全部只能用一週，到下次結算收回）
 const WK_TITLE="我最多餘",WKCAT={fish:"釣魚數",lv:"等級",earned:"總收入",ord:"接單數"};
 const WK_ITEMS={lv:["boat",{k:"wk_whaleshark",n:"鯨鯊來襲",lv:1,wk:"lv",hull:"#3a5a78"}],
  earned:["look",{k:"wk_rich",n:"榮華富貴",lv:1,wk:"earned",skin:"#ffe0a8",shirt:"#e0a818",boat:"#c9391e",hat:"crown",hairc:"#c48a12",sw:["monarch",{"#6b3fa0":"#e0a818","#906fb7":"#f2c850","#553280":"#b07a10"}]}],
  ord:["rod",{k:"wk_burger",n:"單單漢堡",wk:"ord",type:"spin",len:1,c:"#d8902a",hl:"#ffd08a",grip:"#c9391e",reel:"#ffd23f",tip:"burger",d:"接單王專屬・竿尖掛著一顆漢堡"}]};
 LOOKS.push(WK_ITEMS.earned[1]);BOATS.push(WK_ITEMS.lv[1]);
 const OWNL=()=>S.owned||(S.owned=[]),owns=(ty,k)=>OWNL().includes(ty+":"+k);
-const srcOK=(ty,o,base)=>(o.ev||o.price||o.wk)?(owns(ty,o.k)||gOwn(o.k)):o.gacha?gOwn(o.k):base();
+const srcOK=(ty,o,base)=>o.wk?wkHas(ty,o.k):(o.ev||o.price)?(owns(ty,o.k)||gOwn(o.k)):o.gacha?gOwn(o.k):base();
 const boatOK=b=>srcOK("boat",b,()=>level().n>=b.lv),decorOK=d=>srcOK("decor",d,()=>level().n>=d.lv),titleOK=t=>owns("title",t.k);
 const SRANK=o=>o.wk?2.2:o.ev?(ev()&&ev().k===o.ev?2.5:3):o.gacha?2:o.price?1:0,bySrc=a=>a.map((o,i)=>[o,i]).sort((x,y)=>SRANK(x[0])-SRANK(y[0])||(x[0].price||0)-(y[0].price||0)||x[1]-y[1]).map(x=>x[0]);
 const evItem=k=>E_ITEMS.find(x=>x[0]===k),evItemOf=(ty,k)=>E_ITEMS.find(x=>x[1]===ty&&x[2].k===k);
@@ -2451,7 +2451,7 @@ const openGoals=()=>GOALS.map((q,i)=>({...q,i})).filter(q=>!S.claimed.includes(q
 function rowGoal(q,done,kind){const v=Math.min(q.g,q.f()||0),ok=v>=q.g;return `<div class="${done?"done":ok?"ready":""}"><span class="md">${done?"✓":Math.floor(v/q.g*100)+"%"}</span><div><b>${q.n}</b>${q.d?`<small>${q.d}</small>`:""}<small>${v} / ${q.g}</small></div>${done?`<small>已領</small>`:`<button class="sb ${ok?"ok":""}" data-${kind}="${q.i}" ${ok?"":"disabled"}>${ok?"領取":""} $${q.r}</button>`}</div>`}
 
 function srcTag(ty,o,ok,lockTxt){
- if(o.wk)return ok?{cls:"",tag:`<i class="stag wk">週冠軍</i>`,sub:"已解鎖",click:true}:{cls:" wkl",tag:`<i class="stag wk">週冠軍</i>`,sub:`每週${WKCAT[o.wk]}第一名`,click:true};
+ if(o.wk)return ok?{cls:"",tag:`<i class="stag wk">週冠軍</i>`,sub:`用到 ${wkWhen(S.wkr[ty].until)}`,click:true}:{cls:" wkl",tag:`<i class="stag wk">週冠軍</i>`,sub:`每週${WKCAT[o.wk]}第一名`,click:true};
  if(ok)return {cls:"",tag:o.ev?`<i class="stag ev">限定</i>`:o.gacha?`<i class="stag ga">抽獎</i>`:o.price?`<i class="stag co">金幣</i>`:"",sub:"已解鎖",click:true};
  if(o.price)return {cls:" buy",tag:`<i class="stag co">金幣</i>`,sub:`$${o.price.toLocaleString()} 購買`,click:true};
  if(o.ev){const e=evItem(o.ev),E=ev(),on=E&&E.k===o.ev;return {cls:" evl"+(on?" on":""),tag:`<i class="stag ev">限定</i>`,sub:on?`活動中・${EVIAN[evVia(o.ev)]}`:`活動限定・${EVIAN[evVia(o.ev)]}`,click:true}}
@@ -2523,16 +2523,18 @@ const WKMS=7*864e5,wkNext=(t=Date.now())=>{const d=new Date(t),sun=Date.UTC(d.ge
 const wkWhen=t=>{const d=new Date(t+8*36e5);return `${d.getUTCMonth()+1}/${d.getUTCDate()}（${"日一二三四五六"[d.getUTCDay()]}）${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}`};
 const wkNextTxt=()=>wkWhen(wkNext());
 const wkTitleOn=()=>!!(S.wkt&&Date.now()<S.wkt.until);
-function wkExpire(){if(S.wkt&&!wkTitleOn()){if(S.title===S.wkt.n)S.title=S.wkt.prev||"";S.wkt=null}}
+function wkHas(ty,k){const x=S.wkr&&S.wkr[ty];return !!(x&&x.k===k&&Date.now()<x.until)}
+function wkExpire(){if(S.wkt&&!wkTitleOn()){if(S.title===S.wkt.n)S.title=S.wkt.prev||"";S.wkt=null}
+ if(S.wkr)Object.keys(S.wkr).forEach(ty=>{const x=S.wkr[ty];if(!x||Date.now()<x.until)return;const sk={look:"look",boat:"boat",rod:"rodSkin"}[ty];if(sk&&S[sk]===x.k)S[sk]=x.prev||"";delete S.wkr[ty]})}
 function wkClaim(W){
  const me=window.SEASIDE_UID||"";if(!W||!me||!Array.isArray(W.hist))return [];
  S.wkc=S.wkc||[];const got=[];
  W.hist.slice(0,8).forEach(h=>{if(!h||!h.w||!h.win)return;Object.keys(WKCAT).forEach(c=>{const x=h.win[c];if(!x||x.u!==me)return;const key=h.w+":"+c;if(S.wkc.includes(key))return;S.wkc.push(key);
   if(c==="fish"){const until=+h.until||0;if(Date.now()<until){if(!S.wkt||S.wkt.until<until){const prev=S.title===WK_TITLE?(S.wkt&&S.wkt.prev)||"":S.title||"";S.wkt={n:WK_TITLE,until,prev};S.title=WK_TITLE}got.push(`${WKCAT[c]}第一名：稱號「${WK_TITLE}」（到 ${wkWhen(until)}）`)}}
-  else{const [ty,o]=WK_ITEMS[c];if(!owns(ty,o.k)){OWNL().push(ty+":"+o.k);if(ty==="look")S.look=o.k;else if(ty==="boat")S.boat=o.k;else if(ty==="rod")S.rodSkin=o.k}got.push(`${WKCAT[c]}第一名：${TYN[ty]}「${o.n}」`)}})});
+  else{const until=+h.until||0;if(Date.now()<until){const [ty,o]=WK_ITEMS[c],sk={look:"look",boat:"boat",rod:"rodSkin"}[ty];S.wkr=S.wkr||{};const cur=S.wkr[ty];if(!cur||cur.until<until){const prev=cur&&S[sk]===o.k?cur.prev||"":S[sk]===o.k?"":S[sk]||"";S.wkr[ty]={k:o.k,until,prev};S[sk]=o.k}got.push(`${WKCAT[c]}第一名：${TYN[ty]}「${o.n}」（到 ${wkWhen(until)}）`)}}})});
  S.wkc=S.wkc.slice(-40);
  if(got.length){save();renderAll();sfx("level");$("modal").classList.remove("tut");
-  $("sheet").innerHTML=`<div class="cbuy"><h2 style="justify-content:center">🏆 排行榜週冠軍</h2><p>恭喜！你拿下排行榜週冠軍：</p><ul style="text-align:left;line-height:1.7;margin:0 0 10px;padding-left:20px">${got.map(g=>`<li>${g}</li>`).join("")}</ul><p class="mute">獎勵已經換上，可以到「更多 → 外觀」更換。</p><button class="big" id="closeM">太棒了</button></div>`;
+  $("sheet").innerHTML=`<div class="cbuy"><h2 style="justify-content:center">🏆 排行榜週冠軍</h2><p>恭喜！你拿下排行榜週冠軍：</p><ul style="text-align:left;line-height:1.7;margin:0 0 10px;padding-left:20px">${got.map(g=>`<li>${g}</li>`).join("")}</ul><p class="mute">獎勵已經換上，可以用到下次結算（一週），到時候會換回原本的裝備。</p><button class="big" id="closeM">太棒了</button></div>`;
   $("modal").hidden=false;$("closeM").onclick=()=>$("modal").hidden=true}
  return got}
 function evStartDate(k){let d=new Date();for(let i=0;i<20;i++){const p=new Date(Date.now()-(i+1)*864e5),e=ev(p);if(!e||e.k!==k)break;d=p}return d}
@@ -2542,7 +2544,7 @@ function evCount(n){const E=ev();if(!E||!evItem(E.k)||evVia(E.k)!=="quest")retur
 function cosmLocked(ty,k){const o=cosmFind(ty,k);if(!o)return;$("modal").classList.remove("tut");
  const prev=ty==="rod"?rodThumb(o):ty==="look"?`<svg viewBox="${fview(o,"56 -50 56 68","44 -66 74 90")}" width="90" height="110">${fisher(o)}</svg>`:ty==="decor"?`<span class="dthumb" style="background:${o.bg};width:160px">${decorSVG(o.art||o.k,"wall","250 0 300 130")}</span>`:ty==="boat"?(()=>{const sv=S.boat,so=S.owned;S.boat=o.k;S.owned=[...OWNL(),"boat:"+o.k];const cur=LOOKS.find(l=>l.k===S.look&&lookOK(l))||LOOKS[0],g=fisher(cur);S.boat=sv;S.owned=so;return `<svg viewBox="-14 -52 190 128" width="150" height="100">${g}</svg>`})():`<span class="tbadge" style="font-size:18px">${o.n}</span>`;
  let body="";
- if(o.wk)body=`<p>每週排行榜冠軍專屬。每週日晚上 10 點結算，<b>${WKCAT[o.wk]}榜</b>第一名就能拿到這個${TYN[ty]}，拿到後永久擁有。</p><p class="mute">下次結算：${wkNextTxt()}</p><button class="big alt" id="closeM">知道了</button>`;
+ if(o.wk)body=`<p>每週排行榜冠軍專屬。每週日晚上 10 點結算，<b>${WKCAT[o.wk]}榜</b>第一名就能拿到這個${TYN[ty]}，可以用一週，到下次結算就會收回。</p><p class="mute">下次結算：${wkNextTxt()}</p><button class="big alt" id="closeM">知道了</button>`;
  else if(o.price){const can=S.coins>=o.price;body=`<p>用金幣購買這個${TYN[ty]}，買了就永久擁有。</p><p class="cprice">$${o.price.toLocaleString()}<small>目前 $${Math.floor(S.coins).toLocaleString()}</small></p><div class="btns"><button class="big" id="cBuy" ${can?"":"disabled"}>${can?"購買":"金幣不夠"}</button><button class="big alt" id="closeM">取消</button></div>`}
  else if(o.ev){const E=ev(),on=E&&E.k===o.ev,pr=on?evProg(o.ev):0,price=EVPRICE[ty]||20000,can=S.coins>=price,info=(()=>{for(let i=0;i<370;i++){const d=new Date(Date.now()+i*864e5),e=ev(d);if(e&&e.k===o.ev)return `${d.getMonth()+1}/${d.getDate()}`}return ""})();
   const nm=on?E.n:(()=>{for(let i=0;i<370;i++){const e=ev(new Date(Date.now()+i*864e5));if(e&&e.k===o.ev)return e.n}return "活動"})();

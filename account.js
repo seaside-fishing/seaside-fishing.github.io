@@ -384,7 +384,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     const r = ui(), pf = r.querySelector(".pf"), el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e };
     pf.textContent = ""; pf.appendChild(el("button", "back", "← 回排行榜"));
     pf.appendChild(el("h3", "", "🏆 每週排行榜獎勵"));
-    pf.appendChild(el("p", "note", `每週日晚上 10 點（台北時間）結算一次，四個榜的第一名各得一份獎勵。稱號可以戴一週，造型、漁船、釣竿拿到就永久擁有。下次結算：${twWhen(nextSettle())} 22:00`));
+    pf.appendChild(el("p", "note", `每週日晚上 10 點（台北時間）結算一次，四個榜的第一名各得一份獎勵，每種獎勵都只能用一週，到下次結算就收回。下次結算：${twWhen(nextSettle())} 22:00`));
     let gear = {}; try { gear = window.__seaside?.gear?.({ k: "wk_rich", boat: "wk_whaleshark", rod: "wk_burger" }) || {} } catch (e) {}
     const cw = curWin(), gd = el("div", "gear g4");
     const box = (lab, it, name, who, svg) => { const d = el("div"); if (svg) { const w = el("div"); w.innerHTML = svg; const s = w.querySelector("svg"); if (s) d.appendChild(s) } else if (it && it.svg) { const w = el("div"); w.innerHTML = it.svg; const s = w.querySelector("svg"); if (s) d.appendChild(s) } d.appendChild(el("small", "", lab)); d.appendChild(el("span", "", name)); d.appendChild(el("small", "", who ? "本週：" + who : "")); gd.appendChild(d) };

@@ -43,11 +43,11 @@ GitHub Actions（`.github/workflows/push.yml` → `tools/push/send.mjs`）每小
 GitHub Actions（`.github/workflows/weekly.yml` → `tools/weekly/settle.mjs`）每週日 22:00（台北時間）結算一次，
 把四個榜的第一名寫進 `board/_weekly`（board 本來就公開可讀，玩家打開遊戲時自己領獎）：
 
-- 釣魚數第一：稱號「我最多餘」，戴到下次結算（一週）
-- 等級第一：漁船「鯨鯊來襲」（永久）
-- 總收入第一：造型「榮華富貴」（永久）
-- 接單數第一：釣竿「單單漢堡」（永久）
+- 釣魚數第一：稱號「我最多餘」
+- 等級第一：漁船「鯨鯊來襲」
+- 總收入第一：造型「榮華富貴」
+- 接單數第一：釣竿「單單漢堡」
 
-這週沒上線的冠軍，之後 8 週內打開遊戲還是領得到造型、漁船、釣竿（稱號過期就沒有了）。
+每種獎勵都只能用一週，到下次結算就收回並換回原本的裝備；那一週沒上線的冠軍就領不到。
 和推播通知共用同一個 secret `FIREBASE_SERVICE_ACCOUNT`；沒設定前排程會跑但直接略過。
 試算：Actions → 每週排行榜結算 → Run workflow（預設只試算不寫入）。
