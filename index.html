@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797621000"</script><script src="firebase-config.js?v=1797621000"></script><script src="account.js?v=1797621000"></script><script src="push.js?v=1797621000"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797608223"</script><script src="firebase-config.js?v=1797608223"></script><script src="account.js?v=1797608223"></script><script src="push.js?v=1797608223"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2267,7 +2267,7 @@ function fitWall(){const fl=$("dfloor");if(fl)fl.classList.remove("fold");[["dwa
   if(id==="dwall"){const dn=el.parentElement,over=dn.scrollHeight-dn.clientHeight;if(over>0){h=H-over;if(h<56){el.style.visibility="hidden";h=0}el.style.setProperty("--wh",h+"px")}}
   if(!h)return;const v2=w*vh/h;sv.setAttribute("viewBox",`${(400-v2/2).toFixed(1)} 0 ${v2.toFixed(1)} ${vh}`);sv.setAttribute("preserveAspectRatio","xMidYMid meet")});if(fl&&fl.offsetParent){const dn=fl.parentElement;if(dn.scrollHeight>dn.clientHeight+1)fl.classList.add("fold")}}
 addEventListener("resize",()=>fitWall());
-function seatMin(){const s=$("seats");if(!s.offsetParent)return;const cols=getComputedStyle(s).gridTemplateColumns.split(" ").filter(Boolean).length||1,rows=Math.ceil(O.seats.length/cols),rh=innerHeight<780?94:100;s.style.minHeight=rows*rh+(rows-1)*6+12+"px"}
+function seatMin(){const s=$("seats");if(!s.offsetParent)return;if(O.open){s.style.minHeight="";return}const cols=getComputedStyle(s).gridTemplateColumns.split(" ").filter(Boolean).length||1,rows=Math.ceil(O.seats.length/cols),rh=innerHeight<780?94:100;s.style.minHeight=rows*rh+(rows-1)*6+12+"px"}
 addEventListener("resize",()=>seatMin());
 function renderSeats(){
  while(O.seats.length<seatN())O.seats.push(null);
@@ -2277,7 +2277,7 @@ function renderSeats(){
   const multi=Object.keys(c.d.need).length>1,nd=Object.entries(c.d.need).map(([k,n])=>c.got&&c.got[k]?`<span class="ing ok">✓${FM[k].n}</span>`:multi&&O.open&&(S.inv[k]||0)>=n?`<span class="ing go" data-i="${i}" data-k="${k}">${FM[k].n}×${n}</span>`:`<span class="ing">${FM[k].n}×${n}</span>`).join(""),r=c.pat/c.max,mk=canFin(c),pr=Math.round(price(c.d)*payMul(c))+(c.type==="regular"?10:0)-(c.paid||0);
   return `<div class="seat${c.vip?" vip":c.type?" "+c.type:""}">${c.vip?`<span class="vipt">VIP</span>`:c.type==="critic"?`<span class="vipt crit">評論家</span>`:c.type==="regular"?`<span class="vipt reg">熟客</span>`:""}${avatar(c)}<div class="bubble"><span class="dn">${c.d.n}<span class="star">${starTxt(c.d)}</span></span><small>${multi&&O.open?"":"需要 "}${nd}</small></div><div class="pat"><i class="${r<.35?"low":""}" style="width:${r*100}%"></i></div><button class="serve" data-i="${i}" ${mk?"":"disabled"}>${mk?(c.paid?`補齊上菜 +${pr}`:`上菜 +${pr}`):"食材不夠"}</button></div>`;
  }).join("");
- $("clock").textContent=O.open?Math.ceil(O.t)+"s":"";
+ $("clock").textContent=O.open?Math.ceil(O.t)+"s":"";{const dn=document.querySelector("#sp-main .diner");if(dn)dn.classList.toggle("serving",!!O.open)}
  $("rep").textContent=repTxt()+`・售價 +${Math.round(repBonus()*100)}%`;
  const E=ev();$("special").innerHTML=(E?`<b>${E.n}</b>・${E.d}　`:"")+(O.sp?`今日特餐：<b>${O.sp}</b>，售價 1.5 倍`:"開店時會挑一道做得出來的菜當今日特餐")+(L("staff")?`　店員 ×${L("staff")}`:"");
  const ob=$("open");
@@ -2856,6 +2856,7 @@ function hl(sel){document.querySelectorAll(".hl").forEach(e=>e.classList.remove(
   HLRAF=requestAnimationFrame(loop)};
  loop()}
 function placeCoach(b){const c=$("coach");if(c.hidden)return;
+ if(c.classList.contains("mini")&&b&&TUT[TI]&&TUT[TI].hl2){const sc=document.querySelector("#v-sea .scene"),sr=sc&&sc.getBoundingClientRect(),w=c.offsetWidth||320;if(sr&&sr.height){Object.assign(c.style,{top:(sr.top+8)+"px",left:Math.min(Math.max(8,sr.left+sr.width/2-w/2),innerWidth-w-8)+"px",bottom:"auto",transform:"none"});return}}
  if(c.classList.contains("mini")&&b){const h=c.offsetHeight||70,w=c.offsetWidth||320,nav=document.querySelector(".nav"),navTop=nav&&getComputedStyle(nav).position==="fixed"&&nav.getBoundingClientRect().top>innerHeight/2?nav.getBoundingClientRect().top:innerHeight;
   let top=b.bottom+12;if(top+h>navTop-6)top=Math.max(6,b.top-h-12);let left=Math.min(Math.max(8,b.left+b.width/2-w/2),innerWidth-w-8);
   Object.assign(c.style,{top:top+"px",left:left+"px",bottom:"auto",transform:"none"});return}
@@ -2920,6 +2921,26 @@ if(window.SEASIDE_GATE)window.SEASIDE_START=()=>init(null);else window.claude?.h
 #rotHint button{border:0;background:#ffe066;color:#1f3b4d;font-weight:800;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
 @keyframes rhTilt{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){#rotHint .rh-ic{animation:none}}
+
+/* v70: 營業中改成「一位客人一列」：頭像｜菜名與食材＋耐心條｜大大的上菜鈕；招牌和地板收起來，座位區佔滿畫面 */
+#v-shop .diner.serving .dwall,#v-shop .diner.serving .dfloor{display:none!important}
+#v-shop .diner.serving .tankw{max-height:46px;overflow:hidden}#v-shop .diner.serving .tankw .tcap{display:none}
+#v-shop .diner.serving #special{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 6px;font-size:13px}
+#v-shop .diner.serving #seats{display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:auto!important;gap:7px!important;min-height:0!important;align-content:start!important;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px!important;background:none!important}
+@media (min-width:700px){#v-shop .diner.serving #seats{grid-template-columns:1fr 1fr!important}}
+#v-shop .diner.serving #seats .seat{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;grid-template-areas:"av bub btn" "av pat btn"!important;align-items:center!important;gap:2px 10px!important;padding:7px 9px!important;border-radius:14px}
+#v-shop .diner.serving #seats .seat>svg{grid-area:av!important;width:42px!important;height:42px!important;margin:0!important}
+#v-shop .diner.serving #seats .seat .bubble{grid-area:bub!important;position:static!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;text-align:left!important;width:auto!important;max-width:none!important}
+#v-shop .diner.serving #seats .seat .bubble::before,#v-shop .diner.serving #seats .seat .bubble::after{display:none!important}
+#v-shop .diner.serving #seats .seat .dn{display:block!important;font-size:16px!important;font-weight:700;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;line-height:1.25;-webkit-line-clamp:unset!important}
+#v-shop .diner.serving #seats .seat .bubble small{display:flex!important;flex-wrap:wrap;gap:3px;font-size:12px;line-height:1.3;margin-top:2px}
+#v-shop .diner.serving #seats .seat .pat{grid-area:pat!important;height:6px!important;margin:3px 0 0!important;width:auto!important}
+#v-shop .diner.serving #seats .seat .serve{grid-area:btn!important;min-width:96px;min-height:46px!important;height:auto!important;margin:0!important;font-size:16px!important;padding:0 12px!important;white-space:nowrap;align-self:center!important;width:auto!important}
+#v-shop .diner.serving #seats .seat>.vipt{top:-8px;left:8px;font-size:10px}
+#v-shop .diner.serving #seats .seat.empty{display:flex!important;align-items:center;justify-content:center;min-height:44px!important;padding:6px!important;border-style:dashed}
+#v-shop .diner.serving #seats .seat.empty .ghost{display:none!important}#v-shop .diner.serving #seats .seat.empty .el{position:static!important;transform:none!important;background:none!important;color:#7a6a5a;font-size:13px}
+#v-shop .diner.serving~.ctrl{display:none!important}
+#v-shop .diner.serving .dbar .clock{font-size:22px}
 </style>
 <script>
 (()=>{const mq=matchMedia("(orientation:portrait) and (max-width:700px)"),h=document.getElementById("rotHint");
