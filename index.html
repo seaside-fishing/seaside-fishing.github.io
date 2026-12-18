@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797521809"</script><script src="firebase-config.js?v=1797521809"></script><script src="account.js?v=1797521809"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797612600"</script><script src="firebase-config.js?v=1797612600"></script><script src="account.js?v=1797612600"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -797,6 +797,22 @@ html.fit2 .ctrl{gap:4px;padding-top:6px;padding-bottom:6px}
 html.fit2 .chip{min-height:32px;font-size:14px}
 html.fit2 .big{min-height:40px;font-size:17px}
 html.fit3 .app>section{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+
+
+/* v63: 送餐卡片不再被遮住或擠扁：頭像、對話框、耐心條、上菜鈕各佔固定位置，菜名與食材完整顯示，放不下就捲動 */
+#v-shop #seats{overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:minmax(min-content,1fr)!important;align-content:start}
+#seats .seat{grid-template-areas:"av bb" "pt pt" "sv sv"!important;grid-template-columns:40px minmax(0,1fr)!important;grid-template-rows:minmax(min-content,1fr) auto auto!important;height:auto!important;min-height:0;align-items:stretch}
+#seats .seat>svg,#seats .seat .ghost>svg{grid-area:av;display:block!important;width:40px;height:auto;margin:0;align-self:center}
+#seats .seat .bubble{grid-area:bb;height:auto!important;min-height:46px!important;max-height:none!important;overflow:visible!important;align-self:stretch;justify-content:center}
+#seats .seat .pat{grid-area:pt}#seats .seat .serve{grid-area:sv}
+#seats .bubble .dn{-webkit-line-clamp:2!important}
+#seats .bubble small{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;line-height:1.5}
+#seats .bubble small .ing{display:inline-block;white-space:nowrap}
+@media(max-width:420px){#seats .seat{grid-template-columns:34px minmax(0,1fr)!important}#seats .seat>svg,#seats .seat .ghost>svg{width:34px}}
+@media(max-height:520px) and (orientation:landscape),(max-width:420px){
+#seats[data-n="5"] .seat,#seats[data-n="6"] .seat{grid-template-areas:"bb" "pt" "sv"!important;grid-template-columns:minmax(0,1fr)!important}
+#seats[data-n="5"] .seat>svg,#seats[data-n="6"] .seat>svg,#seats[data-n="5"] .ghost>svg,#seats[data-n="6"] .ghost>svg{display:none!important}
+#seats[data-n="5"] .bubble::before,#seats[data-n="6"] .bubble::before{display:none}}
 </style>
 
 <div class="app">
@@ -1090,7 +1106,7 @@ function evInfo(){
  const ic=k=>`<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">${k}</svg>`;
  $("modal").classList.remove("tut");
  $("sheet").innerHTML=`<div class="evinfo ${E?"on":""}">
- ${E?`<section class="evx hot"><div class="evi">${ic(EVI?EVI.evIcon(E.k):"")}</div><div><small>進行中・到 ${evEnd(E)}</small><h3>${E.n}</h3><p>${E.d}</p>${(()=>{const it=evItem(E.k);if(!it)return "";const got=it[1]==="title"?titleOK(it[2]):srcOK(it[1],it[2],()=>false);return `<p>限定${TYN[it[1]]}：<b>${it[2].n}</b>${got?"（已擁有）":`・任務進度 ${Math.min(evProg(E.k),EVTGT)}/${EVTGT}`}</p>${got?"":`<button class="sb" id="evItemBtn">怎麼拿？</button>`}`})()}</div></section>`:""}
+ ${E?`<section class="evx hot"><div class="evi">${ic(EVI?EVI.evIcon(E.k):"")}</div><div><small>進行中・到 ${evEnd(E)}</small><h3>${E.n}</h3><p>${E.d}</p>${(()=>{const it=evItem(E.k);if(!it)return "";const got=it[1]==="title"?titleOK(it[2]):srcOK(it[1],it[2],()=>false);return `<p>限定${TYN[it[1]]}：<b>${it[2].n}</b>${got?"（已擁有）":`・${evWay(E.k,it[1])}`}</p>${got?"":`<button class="sb" id="evItemBtn">怎麼拿？</button>`}`})()}</div></section>`:""}
  <section class="evx sea"><div class="evi">${ic(EVI?EVI.seasonIcon:"")}</div><div><small>${SEASONS[ss].n}限定</small><h3>季節料理售價 +30%</h3><p>季節魚：${sf.map(f=>S.st.caught[f.k]?f.n:"？？？").join("、")}</p>${L>=10?`<button class="sb" id="goSeason">前往季節漁場</button>`:`<p class="mute">Lv10 解鎖季節漁場就能釣季節魚</p>`}</div></section>
  ${N?`<section class="evx next"><div class="evi">${ic(EVI?EVI.evIcon(N.k):"")}</div><div><small>預告・${N.on} 開始（還有 ${days} 天）</small><h3>${N.n}</h3><p>${N.d}</p></div></section>`:""}
  <button class="big alt" id="closeM">關閉</button></div>`;
@@ -1196,7 +1212,11 @@ const C_RODS=[
  {k:"c_jade",n:"翡翠釣竿",price:9000,type:"fly",len:1.1,c:"#2f9e6e",hl:"#bfffe0",grip:"#d8b070",reel:"#c48a12",glow:"#7fffd0",d:"溫潤的翡翠綠"},
  {k:"c_obsid",n:"黑曜石釣竿",price:20000,type:"game",len:.95,c:"#1a1a22",hl:"#8a7aff",grip:"#0a0a10",reel:"#8a7aff",glow:"#8a7aff",gem:"#c8b8ff",d:"閃著紫光的黑曜石"}];
 // one limited item per event — only obtainable while that event is running (returns next year)
-const EVTGT=40,EVPRICE={look:30000,rod:24000,boat:26000,title:12000};
+// 每個限定外觀只有一種取得方式，依活動順序輪流：活動任務（活動期間釣 500 條魚）→ 限定扭蛋（和傳說同機率 1%）→ 直接購買（原價）
+const EVTGT=500,EVPRICE={look:30000,rod:24000,boat:26000,title:12000};
+const EVIA=["quest","gacha","buy"],EVIAN={quest:"活動任務",gacha:"限定扭蛋",buy:"直接購買"};
+const evVia=k=>{const i=E_ITEMS.findIndex(x=>x[0]===k);return EVIA[(i<0?0:i)%3]};
+const evWay=(k,ty)=>{const v=evVia(k);return v==="quest"?`活動任務 ${Math.min(evProg(k),EVTGT)}/${EVTGT} 條`:v==="gacha"?`限定扭蛋・每抽 ${LIMRATE}%`:`直接購買 $${(EVPRICE[ty]||20000).toLocaleString()}`};
 const E_ITEMS=[
  ["cny","look",{k:"e_cny",n:"財神爺",skin:"#ffe0a8",shirt:"#d8282a",boat:"#c9391e",hat:"god",beard:1,hairc:"#f5f0e0",sw:["god",{"#f2b632":"#d8282a","#f5c865":"#e65a4a","#c19128":"#a01c1c"}]}],
  ["lantern","rod",{k:"e_lantern",n:"花燈釣竿",type:"fly",len:1.1,c:"#ff8a3a",hl:"#ffe0a0",grip:"#c9391e",reel:"#ffd23f",glow:"#ffd06a",tip:"star",d:"元宵限定・竿尖掛著小花燈"}],
@@ -1240,7 +1260,10 @@ let S={v:3,coins:60,xp:0,day:1,stam:20,shiftDone:false,rep:2.5,inv:{sardine:2},l
 let TSAVE=null;
 let CLOUD={ref:null,state:"wait",timer:0,busy:false,again:false,ready:false,remote:null,pending:null};
 const save=()=>{if(TSAVE)return;S.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudPush();try{window.SEASIDE_BOARD?.push()}catch(e){}};
-window.__seaside={renderCloud:()=>renderCloud(),stats:()=>({fish:tot(S.st.caught),earned:Math.round(S.st.earned||0),lv:level().n,day:S.day||1,look:S.look||"straw"}),toast:m=>toast(m),sfx:k=>sfx(k)};
+window.__seaside={renderCloud:()=>renderCloud(),stats:()=>({fish:tot(S.st.caught),earned:Math.round(S.st.earned||0),lv:level().n,day:S.day||1,look:S.look||"straw",
+  prof:{k:String((LOOKS.find(l=>l.k===S.look&&lookOK(l))||LOOKS[0]).k),boat:String((BOATS.find(b=>b.k===S.boat&&boatOK(b))||BOATS[0]).k),rod:String(rodCur().k),title:String(S.title||"").slice(0,16),days:S.day||1,dex:kinds(),dexAll:BASEF.length,ach:(S.ach||[]).length,served:S.st.served||0}}),
+ gear:p=>{p=p||{};const L=LOOKS.find(l=>l.k===p.k)||LOOKS.find(l=>l.k===p.look),B=BOATS.find(b=>b.k===p.boat),R=RTIER.find(r=>r.k===p.rod),o={};
+  try{if(L)o.look={n:L.n,svg:gIcon({ty:"look",k:L.k})}}catch(e){}try{if(B)o.boat={n:B.n,svg:gIcon({ty:"boat",k:B.k})}}catch(e){}try{if(R)o.rod={n:R.n,svg:gIcon({ty:"rod",k:R.k})}}catch(e){}return o},toast:m=>toast(m),sfx:k=>sfx(k)};
 // progress decides which save wins: day, then xp, then total earnings (never the clock)
 const prog=s=>[s.day||0,s.xp||0,(s.st&&s.st.earned)||0];
 function cmp(a,b){const x=prog(a),y=prog(b);for(let k=0;k<3;k++)if(x[k]!==y[k])return x[k]-y[k];return 0}
@@ -2107,8 +2130,12 @@ function renderTank(){renderDecor();
 }
 $("tank").onclick=e=>{const b=e.target.closest(".tf");if(!b)return;const k=S.tank.splice(+b.dataset.i,1)[0];S.inv[k]=(S.inv[k]||0)+1;save();renderAll();sfx("coin")};
 const payMul=c=>({vip:1.6,critic:2.5}[c.type]||(c.vip?1.6:1));
+// 扣掉已入座客人還沒上的食材，剩下的才算可用漁貨
+function freeStock(){const f={...S.inv};(O.seats||[]).forEach(c=>{if(c)leftOf(c).forEach(([k,n])=>f[k]=(f[k]||0)-n)});return f}
+const fitsIn=(d,f)=>Object.entries(d.need).every(([k,n])=>(f[k]||0)>=n);
+function servings(){const f={...S.inv},kn=DISH.filter(known);let n=0;while(n<30){const d=kn.filter(x=>fitsIn(x,f)).sort((a,b)=>needTot(a)-needTot(b))[0];if(!d)break;Object.entries(d.need).forEach(([k,q])=>f[k]-=q);n++}return n}
 function newCustomer(){
- const kn=DISH.filter(known),ok=kn.filter(canMake),pool=ok.length&&Math.random()<.7?ok:(kn.length?kn:DISH.slice(0,2));
+ const kn=DISH.filter(known),fs=freeStock(),free=kn.filter(d=>fitsIn(d,fs)),ok=free.length?free:kn.filter(canMake),pool=ok.length&&Math.random()<.92?ok:(kn.length?kn:DISH.slice(0,2));
  const d=pool[Math.floor(Math.random()*pool.length)],x=Math.random(),
   type=S.rep>=4&&x<.06?"critic":S.rep>=3&&x<.18?"regular":Math.random()<.03+.015*S.rep?"vip":"",
   vip=type==="vip",m=patMax()*({vip:.7,critic:.6,regular:1.5}[type]||1);
@@ -2152,7 +2179,12 @@ function renderSeats(){
  const ob=$("open");
  ob.disabled=O.open;ob.classList.toggle("alt",!S.shiftDone);
  ob.textContent=O.open?"營業中……":S.shiftDone?"結束今天，打烊結算":`開店營業（${shift()} 秒）`;
+ if(!O.open&&!S.shiftDone&&!TSAVE){const n=servings();$("dinerMsg").textContent=n?`魚箱約可出 ${n}${n>=30?"+":""} 份菜`:"魚箱的魚做不出菜"}
 }
+function noFishWarn(){$("modal").classList.remove("tut");const st=S.stam>0;
+ $("sheet").innerHTML=`<div class="cbuy"><h2 style="justify-content:center">魚箱的魚不夠做菜</h2><p>現在的漁貨做不出任何一道菜，開店的話客人點了也吃不到，今天會賺不到錢。</p><p class="mute">${st?`還有 ${S.stam} 點體力，先出海補一些魚再開店比較划算。`:"今天體力用完了，可以照樣開店，明天再多釣一點。"}</p><div class="btns">${st?`<button class="big" id="nfSea">先出海補漁貨</button>`:""}<button class="big alt" id="nfOpen">照樣開店</button></div></div>`;
+ $("modal").hidden=false;const c=()=>$("modal").hidden=true;
+ const a=$("nfSea");if(a)a.onclick=()=>{c();go("sea");renderAll()};$("nfOpen").onclick=()=>{c();openShop(true)}}
 function serve(i,byStaff){
  const c=O.seats[i];if(!O.open||!c||!canFin(c))return;
  leftOf(c).forEach(([k,n])=>S.inv[k]-=n);
@@ -2176,9 +2208,10 @@ function serveOne(i,k){
  sfx("coin");$("dinerMsg").textContent=`先上了${FM[k].n} +${g}，其他的也要補齊喔`;
  save();renderAll();
 }
-function openShop(){if(S.seg.shop!=="main"){S.seg.shop="main";seg("segShop","shop","sp-")}
+function openShop(force){if(S.seg.shop!=="main"){S.seg.shop="main";seg("segShop","shop","sp-")}
  if(O.open)return;
  if(S.shiftDone){endDay();return}
+ if(force!==true&&!TSAVE&&!DISH.filter(known).some(canMake)){noFishWarn();return}
  const ok=DISH.filter(canMake);
  const n=seatN(),order=[...Array(n).keys()].sort(()=>Math.random()-.5);
  O={open:true,t:TSAVE?25:shift(),seats:Array(n).fill(null),cd:Array(n).fill(0),earned:0,served:0,iv:0,sp:ok.length?ok[Math.floor(Math.random()*ok.length)].n:null};
@@ -2258,7 +2291,7 @@ function renderStore(){
  const machine=`<g transform="translate(4 1)"><rect x="8" y="30" width="24" height="14" rx="3" fill="#e2483d" stroke="#10303f" stroke-width="2"/><rect x="17" y="35" width="6" height="6" rx="1.5" fill="#2a1a12"/><circle cx="20" cy="18" r="14" fill="#dff4fb" stroke="#10303f" stroke-width="2"/><circle cx="14" cy="20" r="4" fill="#ff6f9a"/><circle cx="23" cy="23" r="4" fill="#4f86c6"/><circle cx="25" cy="14" r="4" fill="#ffd23f"/><circle cx="16" cy="12" r="3.4" fill="#5ad88a"/><ellipse cx="14" cy="10" rx="3" ry="1.6" fill="#fff" opacity=".8"/></g>`;
  const box=`<path d="M6 18 L24 10 L42 18 V36 L24 44 L6 36Z" fill="#d8a060" stroke="#10303f" stroke-width="2" stroke-linejoin="round"/><path d="M6 18 L24 26 L42 18 M24 26 V44" stroke="#10303f" stroke-width="2" fill="none"/><path d="M15 14 L33 22" stroke="#f6e0b0" stroke-width="3"/>`;
  EVI={evIcon,seasonIcon};
- $("stash").innerHTML=tile(E?"ev":"se","evinfo",E?evIcon(E.k):seasonIcon,`${E?E.n:SEASONS[ss].n+"限定"}・活動與加成`,E?`<i class="evdot">!</i>`:(sf?`<i>${sf}</i>`:""))
+ $("stash").innerHTML=tile(E?"ev":"se","evinfo",E?evIcon(E.k):seasonIcon,`${E?E.n:SEASONS[ss].n+"限定"}・活動與加成`,E?(S.evSeen!==evId(E.k)?`<i class="evdot">!</i>`:""):(sf?`<i>${sf}</i>`:""))
   +tile(`sh${(S.shell||0)>=5?" ready":""}`,"gacha",machine,`扭蛋 🐚${S.shell||0}`,(S.shell||0)>=5?`<i class="evdot">${Math.min(99,Math.floor((S.shell||0)/5))}</i>`:"")
   +tile("li","login",`<rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#10303f" stroke-width="2"/><path d="M6 15 Q6 9 12 9 H36 Q42 9 42 15 V19 H6Z" fill="#4f86c6" stroke="#10303f" stroke-width="2"/><path d="M15 5 v8 M33 5 v8" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path d="M15 30 l6 6 l12 -12" stroke="#2f9e6e" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,`簽到紀錄・連續 ${S.login.m===mkey(new Date())?S.login.streak:0} 天`)
   +(od?tile("od","shop:ord",box,"訂單可交貨",`<i>${od}</i>`):"")
@@ -2268,7 +2301,7 @@ $("stash").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;const 
  if(v==="gacha"){gOpen();return}
  if(v==="login"){loginInfo();return}
  if(v==="board"){window.SEASIDE_BOARD?.open();return}
- if(v==="evinfo"){evInfo();return}
+ if(v==="evinfo"){const E=ev();if(E&&S.evSeen!==evId(E.k)){S.evSeen=evId(E.k);save();renderAll()}evInfo();return}
  if(v==="sea"){if(level().n>=10){S.loc="season";save();renderAll();toast(`前往${SEASONS[curSeason()].n}漁場`)}else toast("Lv10 解鎖季節漁場就能釣季節魚");return}
  if(v==="more"){S.seg.more=s;seg("segMore","more","p-")}if(v==="shop"){S.seg.shop=s;seg("segShop","shop","sp-")}go(v);renderAll()};
 $("g1").onclick=()=>gDraw(1);$("g10").onclick=()=>gDraw(10);
@@ -2338,7 +2371,7 @@ function rowGoal(q,done,kind){const v=Math.min(q.g,q.f()||0),ok=v>=q.g;return `<
 function srcTag(ty,o,ok,lockTxt){
  if(ok)return {cls:"",tag:o.ev?`<i class="stag ev">限定</i>`:o.gacha?`<i class="stag ga">抽獎</i>`:o.price?`<i class="stag co">金幣</i>`:"",sub:"已解鎖",click:true};
  if(o.price)return {cls:" buy",tag:`<i class="stag co">金幣</i>`,sub:`$${o.price.toLocaleString()} 購買`,click:true};
- if(o.ev){const e=evItem(o.ev),E=ev(),on=E&&E.k===o.ev;return {cls:" evl"+(on?" on":""),tag:`<i class="stag ev">限定</i>`,sub:on?"活動中・點我取得":"活動限定",click:true}}
+ if(o.ev){const e=evItem(o.ev),E=ev(),on=E&&E.k===o.ev;return {cls:" evl"+(on?" on":""),tag:`<i class="stag ev">限定</i>`,sub:on?`活動中・${EVIAN[evVia(o.ev)]}`:`活動限定・${EVIAN[evVia(o.ev)]}`,click:true}}
  if(o.gacha)return {cls:"",tag:`<i class="stag ga">抽獎</i>`,sub:"抽獎限定",click:false};
  return {cls:"",tag:"",sub:lockTxt,click:false};
 }
@@ -2405,24 +2438,25 @@ function cosmGive(ty,o,why){if(owns(ty,o.k))return false;OWNL().push(ty+":"+o.k)
 function evStartDate(k){let d=new Date();for(let i=0;i<20;i++){const p=new Date(Date.now()-(i+1)*864e5),e=ev(p);if(!e||e.k!==k)break;d=p}return d}
 const evId=k=>{const d=evStartDate(k);return `${k}-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 function evProg(k){const id=evId(k);if(!S.evq||S.evq.id!==id)S.evq={id,n:0};return S.evq.n}
-function evCount(n){const E=ev();if(!E||!evItem(E.k))return;evProg(E.k);const before=S.evq.n;S.evq.n+=n;const it=evItem(E.k);if(before<EVTGT&&S.evq.n>=EVTGT&&!owns(it[1],it[2].k))setTimeout(()=>toast(`🎉 ${E.n}任務完成！到「更多 → 外觀」領取限定${TYN[it[1]]}「${it[2].n}」`),900)}
+function evCount(n){const E=ev();if(!E||!evItem(E.k)||evVia(E.k)!=="quest")return;evProg(E.k);const before=S.evq.n;S.evq.n+=n;const it=evItem(E.k);if(before<EVTGT&&S.evq.n>=EVTGT&&!owns(it[1],it[2].k))setTimeout(()=>toast(`🎉 ${E.n}任務完成！到「更多 → 外觀」領取限定${TYN[it[1]]}「${it[2].n}」`),900)}
 function cosmLocked(ty,k){const o=cosmFind(ty,k);if(!o)return;$("modal").classList.remove("tut");
  const prev=ty==="rod"?rodThumb(o):ty==="look"?`<svg viewBox="${fview(o,"56 -50 56 68","44 -66 74 90")}" width="90" height="110">${fisher(o)}</svg>`:ty==="decor"?`<span class="dthumb" style="background:${o.bg};width:160px">${decorSVG(o.art||o.k,"wall","250 0 300 130")}</span>`:ty==="boat"?(()=>{const sv=S.boat,so=S.owned;S.boat=o.k;S.owned=[...OWNL(),"boat:"+o.k];const cur=LOOKS.find(l=>l.k===S.look&&lookOK(l))||LOOKS[0],g=fisher(cur);S.boat=sv;S.owned=so;return `<svg viewBox="-14 -52 190 128" width="150" height="100">${g}</svg>`})():`<span class="tbadge" style="font-size:18px">${o.n}</span>`;
  let body="";
  if(o.price){const can=S.coins>=o.price;body=`<p>用金幣購買這個${TYN[ty]}，買了就永久擁有。</p><p class="cprice">$${o.price.toLocaleString()}<small>目前 $${Math.floor(S.coins).toLocaleString()}</small></p><div class="btns"><button class="big" id="cBuy" ${can?"":"disabled"}>${can?"購買":"金幣不夠"}</button><button class="big alt" id="closeM">取消</button></div>`}
  else if(o.ev){const E=ev(),on=E&&E.k===o.ev,pr=on?evProg(o.ev):0,price=EVPRICE[ty]||20000,can=S.coins>=price,info=(()=>{for(let i=0;i<370;i++){const d=new Date(Date.now()+i*864e5),e=ev(d);if(e&&e.k===o.ev)return `${d.getMonth()+1}/${d.getDate()}`}return ""})();
   const nm=on?E.n:(()=>{for(let i=0;i<370;i++){const e=ev(new Date(Date.now()+i*864e5));if(e&&e.k===o.ev)return e.n}return "活動"})();
-  body=on?`<p><b>${nm}</b>限定・只到 ${evEnd(E)}，錯過要等明年。三種方式任選一種：</p>
-  <div class="evway"><b>① 完成活動任務</b><span>活動期間釣到 ${EVTGT} 條魚（${Math.min(pr,EVTGT)} / ${EVTGT}）</span><div class="bar"><i style="width:${Math.min(100,pr/EVTGT*100)}%;background:var(--gold)"></i></div><button class="sb ${pr>=EVTGT?"ok":""}" id="cClaim" ${pr>=EVTGT?"":"disabled"}>${pr>=EVTGT?"免費領取":"還沒完成"}</button></div>
-  <div class="evway"><b>② 限定扭蛋</b><span>每抽 ${LIMRATE}% 機會，${LIMPITY} 抽內保證拿到</span><button class="sb" id="cGacha">去抽獎</button></div>
-  <div class="evway"><b>③ 直接購買</b><span>$${price.toLocaleString()}（目前 $${Math.floor(S.coins).toLocaleString()}）</span><button class="sb ${can?"ok":""}" id="cEvBuy" ${can?"":"disabled"}>${can?"購買":"金幣不夠"}</button></div>
+  const via=evVia(o.ev);
+  body=on?`<p><b>${nm}</b>限定・只到 ${evEnd(E)}，錯過要等明年。這個${TYN[ty]}只能用這個方式拿到：</p>
+  ${via==="quest"?`<div class="evway"><b>完成活動任務</b><span>活動期間釣到 ${EVTGT} 條魚（${Math.min(pr,EVTGT)} / ${EVTGT}）</span><div class="bar"><i style="width:${Math.min(100,pr/EVTGT*100)}%;background:var(--gold)"></i></div><button class="sb ${pr>=EVTGT?"ok":""}" id="cClaim" ${pr>=EVTGT?"":"disabled"}>${pr>=EVTGT?"免費領取":"還沒完成"}</button></div>`
+  :via==="gacha"?`<div class="evway"><b>限定扭蛋</b><span>每抽 ${LIMRATE}% 機會，和傳說一樣難抽，沒有保底</span><button class="sb" id="cGacha">去抽獎</button></div>`
+  :`<div class="evway"><b>直接購買</b><span>$${price.toLocaleString()}（目前 $${Math.floor(S.coins).toLocaleString()}）</span><button class="sb ${can?"ok":""}" id="cEvBuy" ${can?"":"disabled"}>${can?"購買":"金幣不夠"}</button></div>`}
   <button class="big alt" id="closeM">關閉</button>`
-  :`<p>這是「<b>${nm}</b>」的限定${TYN[ty]}，只有活動期間拿得到${info?`，下次活動 ${info} 開始`:""}。</p><p class="mute">活動期間可以：完成活動任務免費領取、抽限定扭蛋（30 抽保底），或用金幣直接買。</p><button class="big alt" id="closeM">知道了</button>`}
+  :`<p>這是「<b>${nm}</b>」的限定${TYN[ty]}，只有活動期間拿得到${info?`，下次活動 ${info} 開始`:""}。</p><p class="mute">取得方式：${via==="quest"?`活動期間釣到 ${EVTGT} 條魚免費領取`:via==="gacha"?`限定扭蛋（每抽 ${LIMRATE}%，沒有保底）`:`用金幣直接買（$${price.toLocaleString()}）`}，只有這一種。</p><button class="big alt" id="closeM">知道了</button>`}
  $("sheet").innerHTML=`<div class="cbuy"><h2 style="justify-content:center">${o.n}</h2><div class="cprev">${prev}</div>${body}</div>`;
  $("modal").hidden=false;const close=()=>$("modal").hidden=true;$("closeM").onclick=close;
  const b1=$("cBuy");if(b1)b1.onclick=()=>{if(S.coins<o.price||owns(ty,o.k))return;S.coins-=o.price;close();cosmGive(ty,o,"購買成功")};
- const b2=$("cClaim");if(b2)b2.onclick=()=>{if(evProg(o.ev)<EVTGT)return;close();cosmGive(ty,o,"活動任務完成")};
- const b3=$("cEvBuy");if(b3)b3.onclick=()=>{const price=EVPRICE[ty]||20000;if(S.coins<price)return;S.coins-=price;close();cosmGive(ty,o,"購買成功")};
+ const b2=$("cClaim");if(b2)b2.onclick=()=>{if(evVia(o.ev)!=="quest"||evProg(o.ev)<EVTGT)return;close();cosmGive(ty,o,"活動任務完成")};
+ const b3=$("cEvBuy");if(b3)b3.onclick=()=>{const price=EVPRICE[ty]||20000;if(evVia(o.ev)!=="buy"||S.coins<price||owns(ty,o.k))return;S.coins-=price;close();cosmGive(ty,o,"購買成功")};
  const b4=$("cGacha");if(b4)b4.onclick=()=>{close();GT="lim";gOpen()};
 }
 function loginInfo(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),dim=new Date(y,m+1,0).getDate(),td=now.getDate(),L=S.login,days=L.m===mkey(now)?(L.days||[]):[],got=L.m===mkey(now)?(L.got||[]):[];
@@ -2478,12 +2512,12 @@ function gIcon(x){if(x.ty==="boat"){const b=BOATS.find(y=>y.k===x.k)||{};return 
 function gOpen(){renderGacha();$("gRes").hidden=true;$("gmachine").hidden=false;$("gModal").hidden=false;sfx("coin")}
 $("gClose").onclick=()=>{$("gModal").hidden=true};$("gModal").onclick=e=>{if(e.target.id==="gModal")$("gModal").hidden=true};
 let GT="std";
-const LIMRATE=5,LIMPITY=30;
-const limNow=()=>{const E=ev(),it=E&&evItem(E.k);return it?{E,it,o:it[2],ty:it[1]}:null};
+const LIMRATE=1;// 限定外觀和傳說同機率，沒有保底
+const limNow=()=>{const E=ev(),it=E&&evItem(E.k);return it&&evVia(E.k)==="gacha"?{E,it,o:it[2],ty:it[1]}:null};
 const limGot=L=>L.ty==="title"?titleOK(L.o):srcOK(L.ty,L.o,()=>false);
 function limState(L){const id=evId(L.E.k);if(!S.glim||S.glim.id!==id)S.glim={id,pity:0,pulls:0};return S.glim}
 function gRollLim(L,forceR){const g=limState(L);g.pulls++;
- if(!limGot(L)&&(g.pity>=LIMPITY-1||Math.random()*100<LIMRATE)){g.pity=0;OWNL().push(L.ty+":"+L.o.k);return {r:"l",ty:L.ty,k:L.o.k,n:L.o.n,d:`${L.E.n}限定${TYN[L.ty]}`}}
+ if(!limGot(L)&&Math.random()*100<LIMRATE){g.pity=0;OWNL().push(L.ty+":"+L.o.k);return {r:"l",ty:L.ty,k:L.o.k,n:L.o.n,d:`${L.E.n}限定${TYN[L.ty]}`}}
  g.pity++;let r=forceR;if(!r){const x=Math.random()*100;r=x<1?"l":x<8?"e":x<35?"r":"c"}
  if(r==="e"||r==="l"){const c=r==="l"?3000:1500;S.coins+=c;S.shell=(S.shell||0)+(r==="l"?10:5);return {r,ty:"coin",n:`$${c}＋🐚${r==="l"?10:5}`,d:"限定扭蛋獎勵"}}
  return gPrize(r)}
@@ -2503,9 +2537,9 @@ function renderGacha(){if(!$("gballs").childElementCount)$("gballs").innerHTML=[
  if(L){$("gTabLim").textContent=`限定・${L.E.n}`;$("gTabs").querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===GT))}
  const lim=GT==="lim"&&L;$("gModal").classList.toggle("lim",!!lim);$("gLim").hidden=!lim;
  if(lim){const gl=limState(L),got=limGot(L),prev=gIcon({ty:L.ty,k:L.o.k,n:L.o.n});
-  $("gLim").innerHTML=`<div class="glimprev">${prev}</div><div><small>${L.E.n}限定・到 ${evEnd(L.E)}</small><b>${L.o.n}</b><span>${got?"已經拿到了！這台現在只剩一般獎勵":`再 ${LIMPITY-gl.pity} 抽內一定拿到`}</span></div>`;
-  $("gRate").textContent=got?"機率：普通 65%・稀有 27%・史詩 7%・傳說 1%（史詩以上改送金幣與貝殼）":`限定外觀 ${LIMRATE}%・${LIMPITY} 抽保底・其餘為一般獎勵`;
-  $("gPity").textContent=`限定扭蛋已抽 ${gl.pulls} 次・保底與常駐分開計算・貝殼共用`}
+  $("gLim").innerHTML=`<div class="glimprev">${prev}</div><div><small>${L.E.n}限定・到 ${evEnd(L.E)}</small><b>${L.o.n}</b><span>${got?"已經拿到了！這台現在只剩一般獎勵":`每抽 ${LIMRATE}% 機會，和傳說一樣難抽`}</span></div>`;
+  $("gRate").textContent=got?"機率：普通 65%・稀有 27%・史詩 7%・傳說 1%（史詩以上改送金幣與貝殼）":`限定外觀 ${LIMRATE}%（傳說機率）・沒有保底・其餘為一般獎勵`;
+  $("gPity").textContent=`限定扭蛋已抽 ${gl.pulls} 次・不算常駐保底・貝殼共用`}
  else{$("gRate").textContent="機率：普通 65%・稀有 27%・史詩 7%・傳說 1%・外觀不會重複，收齊後改送金幣"}
  $("g1").disabled=(S.shell||0)<5;$("g10").disabled=(S.shell||0)<45}
 $("gTabs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;GT=b.dataset.g;$("gRes").hidden=true;$("gmachine").hidden=false;renderGacha();sfx("coin")};

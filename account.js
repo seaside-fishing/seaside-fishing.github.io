@@ -176,10 +176,16 @@
     try {
       const st = window.__seaside?.stats?.(); if (!st) return;
       const { fs, db } = await boot();
-      await fs.setDoc(fs.doc(db, "board", user.uid), { name: nick || "漁夫", fish: st.fish | 0, earned: st.earned | 0, lv: Math.min(200, st.lv | 0), day: st.day | 0, look: String(st.look || "straw").slice(0, 20), ts: fs.serverTimestamp() });
+      // look 欄位改存玩家資料（造型、釣竿、漁船、稱號、圖鑑、成就），排行榜點名字時顯示；若資料庫規則不接受就退回只存造型
+      const pf = st.prof || {}, s20 = v => String(v || "").replace(/[\u0000-\u001f<>]/g, "").slice(0, 20);
+      const plainLook = String(st.look || "straw").slice(0, 20);
+      const richLook = { k: s20(pf.k || st.look || "straw"), boat: s20(pf.boat), rod: s20(pf.rod), title: s20(pf.title).slice(0, 16), dex: pf.dex | 0, dexAll: pf.dexAll | 0, ach: pf.ach | 0, served: pf.served | 0 };
+      const doc = { name: nick || "漁夫", fish: st.fish | 0, earned: st.earned | 0, lv: Math.min(200, st.lv | 0), day: st.day | 0, look: lookPlain ? plainLook : richLook, ts: fs.serverTimestamp() };
+      try { await fs.setDoc(fs.doc(db, "board", user.uid), doc) }
+      catch (e) { if (lookPlain || !/permission/i.test(String(e && (e.code || e.message)))) throw e; lookPlain = true; doc.look = plainLook; await fs.setDoc(fs.doc(db, "board", user.uid), doc) }
     } catch (e) { console.warn("board push", e) }
   }
-  let synced = 0;
+  let synced = 0, lookPlain = false;
   const PROV = { "google.com": "Google", "password": "Email", "facebook.com": "Facebook", "oidc.line": "LINE" };
   const linked = () => user ? user.providerData.map(p => p.providerId) : [];
   window.SEASIDE_ACCOUNT = {
@@ -279,7 +285,18 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
 #lbModal .acct{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#7a6a5a;gap:8px}
 #lbModal .acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lbModal .acct button{background:#fff;font-size:12px;padding:4px 10px}
-@media (max-height:480px){#lbModal .lb{max-height:100%}#lbModal li{padding:4px 10px}}`;
+#lbModal li{cursor:pointer}#lbModal li:hover{border-color:#c9a86a}
+#lbModal li .nm{display:flex;align-items:center;gap:6px;min-width:0}#lbModal li .nm .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#lbModal .tt{flex:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:800;color:#5a3a00;background:#ffd34d;border:1.5px solid #b07a10;border-radius:999px;padding:1px 7px;line-height:1.4}
+#lbModal .pf{flex:1;overflow:auto;padding:0 14px 6px}#lbModal .pf[hidden]{display:none}
+#lbModal .pf .back{border:2px solid #3a2a20;background:#fff;border-radius:10px;padding:4px 10px;font-weight:700;cursor:pointer;color:#3a2a20;font-family:inherit;font-size:13px;margin-bottom:8px}
+#lbModal .pf .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}#lbModal .pf .who b{font-size:18px;word-break:break-all}
+#lbModal .pf .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+#lbModal .pf .grid div{background:#fff;border:1.5px solid #ead9b8;border-radius:12px;padding:6px 4px;text-align:center}#lbModal .pf .grid small{display:block;font-size:11px;color:#7a6a5a}#lbModal .pf .grid b{font-size:15px;font-variant-numeric:tabular-nums}
+#lbModal .pf h3{font-size:14px;margin:4px 0 6px}#lbModal .pf .gear{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#lbModal .pf .gear div{background:#fff;border:1.5px solid #ead9b8;border-radius:12px;padding:6px 4px;text-align:center;font-size:12px}#lbModal .pf .gear svg{width:100%;height:52px;display:block}#lbModal .pf .gear small{display:block;color:#7a6a5a;font-size:11px}
+#lbModal .pf .note{font-size:12px;color:#7a6a5a;margin:8px 0 0}
+@media (max-height:480px){#lbModal .lb{max-height:100%}#lbModal li{padding:4px 10px}#lbModal .pf .grid{grid-template-columns:repeat(6,minmax(0,1fr))}#lbModal .pf .gear svg{height:40px}}`;
   const TABS = [["fish", "釣魚數", v => v + " 條"], ["earned", "總收入", v => "$" + v.toLocaleString()], ["lv", "等級", v => "Lv" + v]];
   let root = null, tab = "fish";
   function ui() {
@@ -288,13 +305,15 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     root = document.createElement("div"); root.id = "lbModal"; root.hidden = true;
     root.innerHTML = `<div class="lb" role="dialog" aria-modal="true" aria-label="排行榜"><header><h2>🏆 排行榜</h2><button class="x" aria-label="關閉">✕</button></header>
 <div class="tabs">${TABS.map(([k, n]) => `<button data-t="${k}" aria-pressed="${k === tab}">${n}</button>`).join("")}</div>
-<ol></ol><footer><span id="lbMe"></span><a class="dcl" href="https://discord.gg/rFUxkZKt99" target="_blank" rel="noopener">💬 Discord</a><button class="nk">改暱稱</button></footer></div>`;
+<ol></ol><div class="pf" hidden></div><footer><span id="lbMe"></span><a class="dcl" href="https://discord.gg/rFUxkZKt99" target="_blank" rel="noopener">💬 Discord</a><button class="nk">改暱稱</button></footer></div>`;
     document.body.appendChild(root);
     root.addEventListener("click", async e => {
       if (e.target === root || e.target.closest(".x")) { root.hidden = true; return }
-      const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; root.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === tab)); load() }
+      const t = e.target.closest("[data-t]"); if (t) { showList(); tab = t.dataset.t; root.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === tab)); load() }
       if (e.target.closest(".nk")) { root.hidden = true; manage() }
       if (e.target.closest(".rt")) load(true);
+      if (e.target.closest(".back")) { showList(); return }
+      const li = e.target.closest("li[data-id]"); if (li) profile(li.dataset.id);
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && root && !root.hidden) root.hidden = true });
     return root;
@@ -321,11 +340,37 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
       const i = j + 1, li = document.createElement("li");
       if (user && id === user.uid) li.className = "me";
       const rk = document.createElement("span"); rk.className = "rk"; rk.textContent = i <= 3 ? ["🥇", "🥈", "🥉"][i - 1] : i;
-      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = clean(v.name) || "漁夫";
+      const nm = document.createElement("span"); nm.className = "nm"; const nn = document.createElement("span"); nn.className = "n"; nn.textContent = clean(v.name) || "漁夫"; nm.appendChild(nn);
+      const tt = titleOf(v); if (tt) { const b = document.createElement("span"); b.className = "tt"; b.textContent = tt; nm.appendChild(b) }
+      li.dataset.id = id;
       const vl = document.createElement("span"); vl.className = "vl"; vl.textContent = fmt(Number(v[k]) || 0);
       li.append(rk, nm, vl); frag.appendChild(li);
     });
     ol.appendChild(frag);
+  }
+  const titleOf = v => v && v.look && typeof v.look === "object" ? clean(v.look.title).slice(0, 16) : "";
+  function findRow(id) { for (const k of Object.keys(CACHE)) { const hit = CACHE[k] && CACHE[k].rows.find(x => x[0] === id); if (hit) return hit[1] } return null }
+  function showList() { const r = ui(); r.querySelector(".pf").hidden = true; r.querySelector("ol").hidden = false; r.querySelector(".tabs").hidden = false }
+  // 點排行榜上的玩家：顯示稱號、等級、釣魚天數、圖鑑、裝備（只用 textContent 放別人的資料；圖示由遊戲自己依代號畫）
+  function profile(id) {
+    const v = findRow(id); if (!v) return;
+    const r = ui(), pf = r.querySelector(".pf"), L = v.look && typeof v.look === "object" ? v.look : { k: typeof v.look === "string" ? v.look : "" };
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e };
+    pf.textContent = "";
+    pf.appendChild(el("button", "back", "← 回排行榜"));
+    const who = el("div", "who"); who.appendChild(el("b", "", clean(v.name) || "漁夫")); const tt = titleOf(v); if (tt) who.appendChild(el("span", "tt", tt)); if (user && id === user.uid) who.appendChild(el("small", "", "（你）")); pf.appendChild(who);
+    const n = x => (Number(x) || 0), g = el("div", "grid");
+    const cell = (k, val) => { const d = el("div"); d.appendChild(el("small", "", k)); d.appendChild(el("b", "", val)); g.appendChild(d) };
+    cell("等級", "Lv" + n(v.lv)); cell("釣魚天數", n(v.day) + " 天"); cell("圖鑑", L.dexAll ? `${n(L.dex)}/${n(L.dexAll)} 種` : "—");
+    cell("總釣魚數", n(v.fish).toLocaleString() + " 條"); cell("總收入", "$" + n(v.earned).toLocaleString()); cell("成就", L.dexAll ? n(L.ach) + " 個" : "—");
+    pf.appendChild(g);
+    pf.appendChild(el("h3", "", "目前裝備"));
+    let gear = {}; try { gear = window.__seaside?.gear?.({ k: String(L.k || ""), boat: String(L.boat || ""), rod: String(L.rod || "") }) || {} } catch (e) {}
+    const gd = el("div", "gear");
+    [["look", "造型"], ["rod", "釣竿"], ["boat", "漁船"]].forEach(([k, lab]) => { const d = el("div"), it = gear[k]; if (it && it.svg) { const w = el("div"); w.innerHTML = it.svg; const s = w.querySelector("svg"); if (s) d.appendChild(s) } d.appendChild(el("small", "", lab)); d.appendChild(el("span", "", it ? it.n : "—")); gd.appendChild(d) });
+    pf.appendChild(gd);
+    if (!L.dexAll) pf.appendChild(el("p", "note", "這位玩家還沒更新到新版，圖鑑、成就和部分裝備要等對方下次上線才會顯示。"));
+    r.querySelector("ol").hidden = true; r.querySelector(".tabs").hidden = true; pf.hidden = false; pf.scrollTop = 0;
   }
   async function load(fresh) {
     const k = tab; render(k);
@@ -336,7 +381,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
   function prefetch() { TABS.forEach(([k]) => { if (!CACHE[k] || Date.now() - CACHE[k].at > 20000) fetchTab(k).catch(() => {}) }) }
   window.SEASIDE_BOARD = {
     open() {
-      const r = ui(); r.hidden = false; r.querySelector("#lbMe").textContent = "我的暱稱：" + (nick || "漁夫");
+      const r = ui(); showList(); r.hidden = false; r.querySelector("#lbMe").textContent = "我的暱稱：" + (nick || "漁夫");
       load(); prefetch();
       pushBoard(true).then(() => { TABS.forEach(([k]) => { if (CACHE[k]) CACHE[k].at = 0 }); if (!r.hidden) load(true) });
     },
