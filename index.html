@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797619000"</script><script src="firebase-config.js?v=1797619000"></script><script src="account.js?v=1797619000"></script><script src="push.js?v=1797619000"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797621000"</script><script src="firebase-config.js?v=1797621000"></script><script src="account.js?v=1797621000"></script><script src="push.js?v=1797621000"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -153,7 +153,7 @@ h3{font-size:14px;margin:14px 0 4px;color:var(--mute)}
 .look:disabled,.trk:disabled,.look[aria-disabled=true]{opacity:.5;cursor:default}
 .looks .look{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .lphint{margin:2px 0 8px;font-size:12px}
-.cinfo .ctype{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:2px 0 8px}.cinfo .ctype span{background:light-dark(#eef2f3,#1d3a47);border-radius:8px;padding:3px 8px}.cinfo .ctype .cok{color:#1d8a4a;font-weight:700}
+.cinfo .ctype{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:2px 0 8px}.cinfo .ctype span{background:light-dark(#eef2f3,#1d3a47);border-radius:8px;padding:3px 8px}.cinfo .ctype .cok{color:#1d8a4a;font-weight:700}.cinfo .cdesc{margin:0 0 6px}.cinfo .cway{border-top:1.5px dashed var(--line);margin-top:8px;padding-top:6px}.cinfo .cway>p{margin:6px 0}
 .look small,.trk small{font-weight:500;color:var(--mute);font-size:12px}
 .trk{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;margin-bottom:6px;font-size:15px}
 .trk small{display:block}
@@ -646,6 +646,7 @@ h1{display:none}
 /* v41: wall art keeps full height and shows as much width as fits */
 #v-shop .dwall{height:var(--wh,110px)!important;aspect-ratio:auto!important;max-height:none!important;flex:none!important}
 #v-shop .dfloor{height:var(--wh,58px)!important;aspect-ratio:auto!important;max-height:none!important}
+#v-shop .dfloor.fold{display:none!important}
 .stash .hud span{all:unset;display:flex;flex-direction:column}
 
 /* HUD tiles: big picture, small label */
@@ -816,6 +817,24 @@ html.fit3 .app>section{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-ac
 #seats[data-n="5"] .seat,#seats[data-n="6"] .seat{grid-template-areas:"bb" "pt" "sv"!important;grid-template-columns:minmax(0,1fr)!important}
 #seats[data-n="5"] .seat>svg,#seats[data-n="6"] .seat>svg,#seats[data-n="5"] .ghost>svg,#seats[data-n="6"] .ghost>svg{display:none!important}
 #seats[data-n="5"] .bubble::before,#seats[data-n="6"] .bubble::before{display:none}}
+/* v69: 送餐畫面整理：直向手機卡片精簡、4 位客人不用滑就看得到、座位區背景改淡 */
+@media(min-height:521px),(orientation:portrait){
+#v-shop #seats{background:light-dark(#fffaf0b3,#10283466);border-radius:16px;padding:6px;gap:6px!important;box-shadow:inset 0 0 0 2px light-dark(#ffffffb0,#ffffff1f);align-content:stretch}
+#v-shop .tank{height:clamp(52px,8dvh,100px)!important;padding-bottom:16px!important}
+#v-shop .dbar{margin-bottom:4px}
+#seats .seat:not(.empty){padding:5px 6px!important;gap:4px 6px!important;border-width:2.5px;box-shadow:0 2px 0 #0002}
+#seats .seat{grid-template-columns:30px minmax(0,1fr)!important}
+#seats .seat>svg,#seats .seat .ghost>svg{width:30px}
+#seats .seat .bubble{min-height:38px!important;padding:3px 7px!important;line-height:1.25;font-size:13.5px}
+#seats .bubble::before{top:11px}
+#seats .bubble .dn{-webkit-line-clamp:2!important}
+#seats .bubble .dn .star{font-size:10px;margin-left:2px}
+#seats .bubble small{line-height:1.35!important;font-size:11px}
+#seats .seat .pat{height:5px}
+#seats .seat .serve{min-height:32px!important;font-size:14px!important;border-radius:11px}
+#seats .seat>.vipt{top:-8px;font-size:10px}
+#seats .seat.empty{background:light-dark(#ffffff70,#ffffff12);border:2px dashed light-dark(#c9a874,#ffffff55)!important;min-height:88px}
+}
 </style>
 
 <div class="app">
@@ -2242,13 +2261,13 @@ const avatar=c=>{
   `<path d="M40 25 q2 4 -1 5" stroke="#00000030" stroke-width="1.3" fill="none"/>`+(mood===2?`<ellipse cx="31" cy="30" rx="3" ry="1.7" fill="#ff8a7a" opacity=".5"/><ellipse cx="49" cy="30" rx="3" ry="1.7" fill="#ff8a7a" opacity=".5"/>`:"")+mouth+
   (mood===0?`<path d="M58 10 q3 -4 6 0 q-3 4 -6 0Z" fill="#e2483d"/>`:"")+`</svg>`;
 };
-function fitWall(){[["dwall",130,170,.2],["dfloor",64,72,.08]].forEach(([id,vh,mx,fr])=>{const el=$(id);if(!el||!el.offsetParent)return;const sv=el.querySelector("svg");if(!sv)return;
+function fitWall(){const fl=$("dfloor");if(fl)fl.classList.remove("fold");[["dwall",130,170,.2],["dfloor",64,72,.08]].forEach(([id,vh,mx,fr])=>{const el=$(id);if(!el||!el.offsetParent)return;const sv=el.querySelector("svg");if(!sv)return;
   const w=el.clientWidth;if(!w)return;const H=Math.max(36,Math.round(Math.min(mx,innerHeight*fr,w*vh/420))),vis=w*vh/H;
   let h=H;el.style.setProperty("--wh",h+"px");el.style.visibility="";
   if(id==="dwall"){const dn=el.parentElement,over=dn.scrollHeight-dn.clientHeight;if(over>0){h=H-over;if(h<56){el.style.visibility="hidden";h=0}el.style.setProperty("--wh",h+"px")}}
-  if(!h)return;const v2=w*vh/h;sv.setAttribute("viewBox",`${(400-v2/2).toFixed(1)} 0 ${v2.toFixed(1)} ${vh}`);sv.setAttribute("preserveAspectRatio","xMidYMid meet")})}
+  if(!h)return;const v2=w*vh/h;sv.setAttribute("viewBox",`${(400-v2/2).toFixed(1)} 0 ${v2.toFixed(1)} ${vh}`);sv.setAttribute("preserveAspectRatio","xMidYMid meet")});if(fl&&fl.offsetParent){const dn=fl.parentElement;if(dn.scrollHeight>dn.clientHeight+1)fl.classList.add("fold")}}
 addEventListener("resize",()=>fitWall());
-function seatMin(){const s=$("seats");if(!s.offsetParent)return;const cols=getComputedStyle(s).gridTemplateColumns.split(" ").filter(Boolean).length||1,rows=Math.ceil(O.seats.length/cols),rh=innerHeight<780?118:128;s.style.minHeight=rows*rh+(rows-1)*10+"px"}
+function seatMin(){const s=$("seats");if(!s.offsetParent)return;const cols=getComputedStyle(s).gridTemplateColumns.split(" ").filter(Boolean).length||1,rows=Math.ceil(O.seats.length/cols),rh=innerHeight<780?94:100;s.style.minHeight=rows*rh+(rows-1)*6+12+"px"}
 addEventListener("resize",()=>seatMin());
 function renderSeats(){
  while(O.seats.length<seatN())O.seats.push(null);
@@ -2507,7 +2526,7 @@ $("achs").onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)ret
 $("boats").onclick=e=>{const b=e.target.closest(".look");if(!b||cOff(b))return;if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.boat=b.dataset.k;save();renderAll();sfx("coin")};
 $("decors").onclick=e=>{const b=e.target.closest(".look");if(!b||cOff(b))return;if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.decor=b.dataset.k;save();renderAll();sfx("bell")};
 $("rods").onclick=e=>{const b=e.target.closest(".look");if(!b||cOff(b))return;if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.rodSkin=b.dataset.k;save();renderAll();sfx("coin")};
-$("titles").onclick=e=>{const b=e.target.closest(".look");if(!b||cOff(b))return;if(b.dataset.wkt){$("modal").classList.remove("tut");$("sheet").innerHTML=`<div class="cbuy"><h2 style="justify-content:center">${WK_TITLE}</h2><div class="cprev"><span class="tbadge" style="font-size:18px">${WK_TITLE}</span></div><p>每週排行榜冠軍專屬稱號。每週日晚上 10 點結算，<b>釣魚數榜</b>第一名獲得，可以戴一週。</p><p class="mute">下次結算：${wkNextTxt()}</p><button class="big alt" id="closeM">知道了</button></div>`;$("modal").hidden=false;$("closeM").onclick=()=>$("modal").hidden=true;return}if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.title=b.dataset.t||"";save();renderAll();sfx("coin")};
+$("titles").onclick=e=>{const b=e.target.closest(".look");if(!b||cOff(b))return;if(b.dataset.wkt){cosmInfo(b);return}if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.title=b.dataset.t||"";save();renderAll();sfx("coin")};
 $("looks").onclick=e=>{const b=e.target.closest(".look");if(!b||cOff(b))return;if(b.dataset.lock){cosmLocked(b.dataset.ty,b.dataset.k);return}S.look=b.dataset.k;save();renderAll();sfx("coin")};
 $("tracks").onclick=e=>{const b=e.target.closest(".trk");if(!b||b.disabled)return;S.track=b.dataset.k;S.autoTrack=false;S.music=true;save();ac();startSong(S.track);renderMore()};
 $("tMusic").onchange=e=>{S.music=e.target.checked;save();S.music?musicOn():musicOff();renderMore()};
@@ -2552,16 +2571,22 @@ function titleInfo(b){const t=b.dataset.t;if(b.dataset.wkt||t===WK_TITLE)return 
  const sp=Object.entries(SPOTREW).find(([k,[c,n]])=>n===t);if(sp){const ok=(S.spotRew||[]).includes(sp[0]);return {o:{k:sp[0],n:t},ok,st:ok?"已獲得":`集滿「${DEXLOC().find(l=>l.k===sp[0]).n}」的魚`}}
  const g=GTITLE.find(([k,n])=>n===t);if(g){const ok=gOwn(g[0]),m=GMILE.find(x=>x[1]===g[0]);return {o:{k:g[0],n:t},ok,st:ok?"已獲得":m?`累計抽獎 ${m[0]} 次`:"抽獎限定"}}
  const e=EVT_TITLES.find(x=>x.n===t);if(e){const ok=titleOK(e);return {o:e,ok,st:ok?"已獲得":srcTag("title",e,false,"").sub}}return null}
+function cmeta(ty,o){if(!o)return null;let ok,st,on=false;
+ if(ty==="title"){const r=titleInfo({dataset:{t:o.n}});if(!r)return null;return {o:r.o,ok:r.ok,st:r.st,on:r.ok&&S.title===o.n}}
+ ok=ty==="look"?lookOK(o):ty==="boat"?boatOK(o):ty==="decor"?decorOK(o):rodOK(o);
+ const lk=ty==="look"?(o.req?`集滿 ${o.req} 個釣點`:"Lv"+o.lv+" 解鎖"):ty==="rod"?"釣竿等級 "+o.m+" 解鎖":"Lv"+o.lv+" 解鎖",t=srcTag(ty,o,ok,lk);
+ on=ok&&(ty==="look"?S.look===o.k:ty==="boat"?(S.boat||"wood")===o.k:ty==="decor"?(S.decor||"wood")===o.k:rodCur().k===o.k);
+ st=o.wk?`週冠軍獎勵・${t.sub}`:ok?(on?"使用中":"已擁有"):t.sub;return {o,ok,st,on}}
+function cinfoHead(ty,o){const m=cmeta(ty,o);if(!m)return "";const d=(CDESC[ty]&&CDESC[ty][m.o.k])||m.o.d||o.d||"";
+ return `<p class="ctype"><span>${TYN[ty]}</span><span class="${m.ok?"cok":""}">${m.ok&&m.on?"✓ ":""}${m.st}</span></p>${d?`<p class="cdesc">${d}</p>`:""}`}
 function cosmInfo(b){const ty=b.dataset.ty||(b.classList.contains("ttl")?"title":"");if(!ty)return false;
- let o,ok,st,on=false;
- if(ty==="title"){if(!b.dataset.t&&!b.dataset.wkt)return false;const r=titleInfo(b);if(!r)return false;({o,ok,st}=r);on=ok&&S.title===o.n}
- else{o=cosmFind(ty,b.dataset.k);if(!o)return false;ok=ty==="look"?lookOK(o):ty==="boat"?boatOK(o):ty==="decor"?decorOK(o):rodOK(o);
-  const lk=ty==="look"?(o.req?`集滿 ${o.req} 個釣點`:"Lv"+o.lv+" 解鎖"):ty==="rod"?"釣竿等級 "+o.m+" 解鎖":"Lv"+o.lv+" 解鎖",t=srcTag(ty,o,ok,lk);
-  on=ok&&(ty==="look"?S.look===o.k:ty==="boat"?(S.boat||"wood")===o.k:ty==="decor"?(S.decor||"wood")===o.k:rodCur().k===o.k);
-  st=o.wk?`週冠軍獎勵・${t.sub}`:ok?(on?"使用中":"已擁有"):t.sub}
- const d=(CDESC[ty]&&CDESC[ty][o.k])||o.d||"";
+ let o;
+ if(ty==="title"){if(!b.dataset.t&&!b.dataset.wkt)return false;const r=titleInfo(b);if(!r)return false;o=r.o}
+ else{o=cosmFind(ty,b.dataset.k);if(!o)return false}
+ const m=cmeta(ty,o);if(!m)return false;
+ if(!m.ok&&(o.price||o.ev||o.wk)){cosmLocked(ty,o.k,o);return true}
  $("modal").classList.remove("tut");
- $("sheet").innerHTML=`<div class="cbuy cinfo"><h2 style="justify-content:center">${o.n}</h2><div class="cprev">${cosmPrev(ty,o)}</div><p class="ctype"><span>${TYN[ty]}</span><span class="${ok?"cok":""}">${ok&&on?"✓ ":""}${st}</span></p>${d?`<p>${d}</p>`:""}<button class="big alt" id="closeM">知道了</button></div>`;
+ $("sheet").innerHTML=`<div class="cbuy cinfo"><h2 style="justify-content:center">${o.n}</h2><div class="cprev">${cosmPrev(ty,o)}</div>${cinfoHead(ty,o)}<button class="big alt" id="closeM">知道了</button></div>`;
  $("modal").hidden=false;const t0=Date.now();$("closeM").onclick=()=>{if(Date.now()-t0>350)$("modal").hidden=true};return true}
 const cOff=b=>b.disabled||b.getAttribute("aria-disabled")==="true";
 (()=>{const LP={t:0,b:null,x:0,y:0,fired:0};const clr=()=>{clearTimeout(LP.t);LP.t=0;LP.b=null};
@@ -2572,7 +2597,7 @@ const cOff=b=>b.disabled||b.getAttribute("aria-disabled")==="true";
   ["pointerup","pointercancel","pointerleave"].forEach(n=>box.addEventListener(n,clr));
   box.addEventListener("contextmenu",e=>{const b=e.target.closest(".look");if(!b)return;e.preventDefault();if(LP.t)fire(LP.b);else if(Date.now()-LP.fired>800&&cosmInfo(b))LP.fired=Date.now()});
   box.addEventListener("click",e=>{if(Date.now()-LP.fired<800){e.stopPropagation();e.preventDefault();LP.fired=0;return}const b=e.target.closest(".look");if(b&&b.getAttribute("aria-disabled")==="true"){e.stopPropagation();cosmInfo(b)}},true)})})();
-function cosmLocked(ty,k){const o=cosmFind(ty,k);if(!o)return;$("modal").classList.remove("tut");
+function cosmLocked(ty,k,o0){const o=o0||cosmFind(ty,k);if(!o)return;$("modal").classList.remove("tut");
  const prev=cosmPrev(ty,o);
  let body="";
  if(o.wk)body=`<p>每週排行榜冠軍專屬。每週日晚上 10 點結算，<b>${WKCAT[o.wk]}榜</b>第一名就能拿到這個${TYN[ty]}，可以用一週，到下次結算就會收回。</p><p class="mute">下次結算：${wkNextTxt()}</p><button class="big alt" id="closeM">知道了</button>`;
@@ -2586,8 +2611,8 @@ function cosmLocked(ty,k){const o=cosmFind(ty,k);if(!o)return;$("modal").classLi
   :`<div class="evway"><b>直接購買</b><span>$${price.toLocaleString()}（目前 $${Math.floor(S.coins).toLocaleString()}）</span><button class="sb ${can?"ok":""}" id="cEvBuy" ${can?"":"disabled"}>${can?"購買":"金幣不夠"}</button></div>`}
   <button class="big alt" id="closeM">關閉</button>`
   :`<p>這是「<b>${nm}</b>」的限定${TYN[ty]}，只有活動期間拿得到${info?`，下次活動 ${info} 開始`:""}。</p><p class="mute">取得方式：${via==="quest"?`活動期間釣到 ${EVTGT} 條魚免費領取`:via==="gacha"?`限定扭蛋（每抽 ${LIMRATE}%，沒有保底）`:`用金幣直接買（$${price.toLocaleString()}）`}，只有這一種。</p><button class="big alt" id="closeM">知道了</button>`}
- $("sheet").innerHTML=`<div class="cbuy"><h2 style="justify-content:center">${o.n}</h2><div class="cprev">${prev}</div>${body}</div>`;
- $("modal").hidden=false;const close=()=>$("modal").hidden=true;$("closeM").onclick=close;
+ $("sheet").innerHTML=`<div class="cbuy cinfo"><h2 style="justify-content:center">${o.n}</h2><div class="cprev">${prev}</div>${cinfoHead(ty,o)}<div class="cway">${body}</div></div>`;
+ $("modal").hidden=false;const t0=Date.now(),close=()=>$("modal").hidden=true;$("closeM").onclick=()=>{if(Date.now()-t0>350)close()};
  const b1=$("cBuy");if(b1)b1.onclick=()=>{if(S.coins<o.price||owns(ty,o.k))return;S.coins-=o.price;close();cosmGive(ty,o,"購買成功")};
  const b2=$("cClaim");if(b2)b2.onclick=()=>{if(evVia(o.ev)!=="quest"||evProg(o.ev)<EVTGT)return;close();cosmGive(ty,o,"活動任務完成")};
  const b3=$("cEvBuy");if(b3)b3.onclick=()=>{const price=EVPRICE[ty]||20000;if(evVia(o.ev)!=="buy"||S.coins<price||owns(ty,o.k))return;S.coins-=price;close();cosmGive(ty,o,"購買成功")};
