@@ -124,6 +124,7 @@ async function main() {
   const stSnaps = players.length ? await db.getAll(...players.map(p => db.collection("push_state").doc(p.uid))) : [];
   const states = {}; stSnaps.forEach(s => { if (s.exists) states[s.id] = s.data() });
   console.log(`有開通知的玩家 ${players.length} 位，排行榜 ${board.length} 位`);
+  if (DRY) console.log("有開通知的暱稱：" + (players.map(p => board.find(b => b.uid === p.uid)?.name || "（未上榜）").join("、") || "（無）"));
 
   let sends, updates;
   if (TEST) {
