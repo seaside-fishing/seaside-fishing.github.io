@@ -1,11 +1,15 @@
 // 漁港海產店・每週排行榜結算
-// GitHub Actions 每週日 22:00（台北時間）跑一次：從 board 找出四個榜的第一名，寫進 board/_weekly。
-// 遊戲打開時讀 board/_weekly（board 本來就公開可讀，不用改規則），第一名的玩家自己領獎：
-//   釣魚數 → 稱號「我最多餘」（一週）、等級 → 漁船「鯨鯊來襲」、總收入 → 造型「榮華富貴」、接單數 → 釣竿「單單漢堡」
+// GitHub Actions 每週日 22:00（台北時間）跑：從 board 找出 7 個「本週」榜的第一名，寫進 board/_weekly。
+// 玩家端把本週成績存在 board/{uid}.look.wk（上一週在 look.pw），每週日 22:00 歸零。
+// 遊戲打開時讀 board/_weekly，第一名的玩家自己領獎（都只能用一週）：
+//   最大的魚 → 漁船「鯨鯊來襲」、傳說魚 → 造型「榮華富貴」、訂單準時率 → 釣竿「單單漢堡」
+//   完美收線率 → 稱號「神準釣手」、一網打盡 → 稱號「我最多餘」、跑遍釣場 → 稱號「七海旅人」、暴風雨出海 → 稱號「暴風騎士」
 // 需要 GitHub secret：FIREBASE_SERVICE_ACCOUNT（和推播通知共用）。
 process.env.TZ = "UTC";
 const WEEK = 7 * 864e5;
-export const CATS = [["fish", "fish"], ["lv", "lv"], ["earned", "earned"], ["ord", "look.ord"]];
+// [榜, 欄位, 上榜門檻欄位, 最少]；同分時比門檻欄位（次數）多的
+export const CATS = [["big", "big"], ["leg", "leg"], ["hit", "hit", "tr", 30], ["dbl", "dbl"], ["spot", "sp"], ["storm", "st"], ["ot", "ot", "on", 5]];
+export const weekOf = at => { const tw = new Date(at + 8 * 36e5); return `${tw.getUTCFullYear()}-${String(tw.getUTCMonth() + 1).padStart(2, "0")}-${String(tw.getUTCDate()).padStart(2, "0")}` };
 
 // 最近一次「週日 22:00 台北」（= 週日 14:00 UTC），回傳 {id: "2026-12-20", at, until}
 export function settleSlot(now = Date.now()) {
@@ -17,18 +21,26 @@ export function settleSlot(now = Date.now()) {
   return { id, at, until: at + WEEK };
 }
 
-const get = (o, path) => path.split(".").reduce((x, k) => (x && typeof x === "object" ? x[k] : undefined), o);
-// rows: [{uid, data}]；每個榜取數值最高、大於 0 的玩家（同分取名單裡先出現的）
-export function winners(rows) {
+// 取出某位玩家「week 那一週」的成績：look.wk 或 look.pw（結算排程晚到時，玩家可能已經換到新的一週）
+export function weekStats(data, week) {
+  const L = data && data.look && typeof data.look === "object" ? data.look : null;
+  if (!L) return null;
+  for (const x of [L.wk, L.pw]) if (x && typeof x === "object" && x.w === week) return x;
+  return null;
+}
+// rows: [{uid, data}]；每個榜取數值最高、大於 0、過門檻的玩家（同分比次數，再同分取先出現的）
+export function winners(rows, week) {
   const win = {};
-  for (const [c, field] of CATS) {
+  for (const [c, field, thf, thn] of CATS) {
     let best = null;
     for (const r of rows) {
       if (!r || !r.uid || r.uid.startsWith("_")) continue;
-      const v = Number(get(r.data, field)) || 0;
-      if (v > 0 && (!best || v > best.v)) best = { u: r.uid, n: String(r.data.name || "漁夫").slice(0, 12), v };
+      const w = weekStats(r.data, week); if (!w) continue;
+      const v = Number(w[field]) || 0, t = thf ? Number(w[thf]) || 0 : 0;
+      if (v <= 0 || (thf && t < thn)) continue;
+      if (!best || v > best.v || (v === best.v && t > best.t)) best = { u: r.uid, n: String(r.data.name || "漁夫").slice(0, 12), v, t };
     }
-    if (best) win[c] = best;
+    if (best) { delete best.t; win[c] = best }
   }
   return win;
 }
@@ -51,13 +63,11 @@ async function main() {
   const ref = db.collection("board").doc("_weekly");
   const prev = (await ref.get()).data() || null;
   if (prev && prev.w === slot.id && !FORCE) { console.log(`${slot.id} 這週已經結算過了，略過。`); return }
-  // 每個榜各查前 5 名（排序由 Firestore 做），合併後選出第一名
-  const seen = new Map();
-  for (const [, field] of CATS) {
-    const snap = await db.collection("board").orderBy(field, "desc").limit(5).get();
-    snap.forEach(d => seen.set(d.id, { uid: d.id, data: d.data() }));
-  }
-  const win = winners([...seen.values()]);
+  // 結算剛結束的那一週（本次結算時間往前一週開始的那週）
+  const week = weekOf(slot.at - WEEK), rows = [];
+  (await db.collection("board").get()).forEach(d => rows.push({ uid: d.id, data: d.data() }));
+  const win = winners(rows, week);
+  console.log(`結算週：${week}（${rows.length} 位玩家）`);
   const doc = nextDoc(prev, slot, win);
   for (const [c] of CATS) console.log(`${c}: ${win[c] ? `${win[c].n}（${win[c].v}）` : "沒有人上榜"}`);
   if (DRY) { console.log("只試算，不寫入。", JSON.stringify(doc)); return }

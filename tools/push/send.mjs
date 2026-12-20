@@ -34,12 +34,14 @@ export function eventInfo(ev, y, m, d) {
   return { ...E, startsToday: s === 0, id: `${E.k}-${st.getFullYear()}-${st.getMonth() + 1}-${st.getDate()}`, end: `${en.getMonth() + 1}/${en.getDate()}`, len: s + e + 1, left: e + 1 };
 }
 
-const BOARDS = [["fish", "總漁獲"], ["earned", "總收入"]];
+// 排行榜改成每週歸零的榜（board/{uid}.look.wk），這裡只比對其中兩個
+const BOARDS = [["big", "本週最大的魚"], ["leg", "本週傳說魚數量"]];
+const curWeek = (t = Date.now()) => { const d = new Date(t); let at = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - d.getUTCDay(), 14); if (at > t) at -= 7 * 864e5; const tw = new Date(at + 8 * 36e5); return `${tw.getUTCFullYear()}-${String(tw.getUTCMonth() + 1).padStart(2, "0")}-${String(tw.getUTCDate()).padStart(2, "0")}` };
 const TOP = 50, KEEP = 60, LB_GAP = 3 * 3600e3;
 
 // ---------- 核心：決定要發什麼（純函式，方便測試） ----------
 // players: [{uid, push:{on,t,p,tz}, data:{login:{d,streak}}, name}]
-// board:   [{uid, name, fish, earned}]
+// board:   [{uid, name, big, leg}]（本週成績）
 // states:  {uid: {ci, ev, rk:{fish:{r,a:[uid]}}, lbAt:{fish:ms}, dead}}
 export function plan({ players, board, states, now, ev }) {
   const sends = [], updates = {};
@@ -119,7 +121,8 @@ async function main() {
   const db = getFirestore(), fcm = getMessaging();
 
   const [sv, bd] = await Promise.all([db.collection("saves").where("push.on", "==", true).get(), db.collection("board").get()]);
-  const board = bd.docs.map(d => ({ uid: d.id, name: String(d.get("name") || ""), fish: d.get("fish") | 0, earned: d.get("earned") | 0 }));
+  const wkNow = curWeek(), wkOf = d => { const L = d.get("look"), w = L && typeof L === "object" ? L.wk : null; return w && w.w === wkNow ? w : {} };
+  const board = bd.docs.map(d => { const w = wkOf(d); return { uid: d.id, name: String(d.get("name") || ""), big: w.big | 0, leg: w.leg | 0 } });
   const players = sv.docs.map(d => { let data = {}; try { data = JSON.parse(d.get("data") || "{}") } catch (e) {} return { uid: d.id, push: d.get("push") || {}, data: { login: data.login || {} } } });
   const stSnaps = players.length ? await db.getAll(...players.map(p => db.collection("push_state").doc(p.uid))) : [];
   const states = {}; stSnaps.forEach(s => { if (s.exists) states[s.id] = s.data() });

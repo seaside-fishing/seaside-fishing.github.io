@@ -198,7 +198,8 @@
       // look 欄位改存玩家資料（造型、釣竿、漁船、稱號、圖鑑、成就），排行榜點名字時顯示；若資料庫規則不接受就退回只存造型
       const pf = st.prof || {}, s20 = v => String(v || "").replace(/[\u0000-\u001f<>]/g, "").slice(0, 20);
       const plainLook = String(st.look || "straw").slice(0, 20);
-      const richLook = { k: s20(pf.k || st.look || "straw"), boat: s20(pf.boat), rod: s20(pf.rod), title: s20(pf.title).slice(0, 16), dex: pf.dex | 0, dexAll: pf.dexAll | 0, ach: pf.ach | 0, served: pf.served | 0, ord: pf.ord | 0 };
+      const wkm = x => x && typeof x === "object" ? { w: s20(x.w), big: x.big | 0, leg: x.leg | 0, hit: +x.hit || 0, tr: x.tr | 0, dbl: x.dbl | 0, sp: x.sp | 0, st: x.st | 0, ot: +x.ot || 0, on: x.on | 0 } : null;
+      const richLook = { wk: wkm(st.wk), pw: wkm(st.pw), k: s20(pf.k || st.look || "straw"), boat: s20(pf.boat), rod: s20(pf.rod), title: s20(pf.title).slice(0, 16), dex: pf.dex | 0, dexAll: pf.dexAll | 0, ach: pf.ach | 0, served: pf.served | 0, ord: pf.ord | 0 };
       const doc = { name: nick || "漁夫", fish: st.fish | 0, earned: st.earned | 0, lv: Math.min(200, st.lv | 0), day: st.day | 0, look: lookPlain ? plainLook : richLook, ts: fs.serverTimestamp() };
       try { await fs.setDoc(fs.doc(db, "board", user.uid), doc) }
       catch (e) { if (lookPlain || !/permission/i.test(String(e && (e.code || e.message)))) throw e; lookPlain = true; doc.look = plainLook; await fs.setDoc(fs.doc(db, "board", user.uid), doc) }
@@ -289,10 +290,10 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
 #lbModal header{display:flex;align-items:center;gap:8px;padding:12px 14px 6px}
 #lbModal h2{margin:0;font-size:18px;flex:1}
 #lbModal .x{border:2px solid #3a2a20;background:#fff;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}
-#lbModal .tabs{display:flex;gap:6px;padding:4px 14px 8px}
+#lbModal .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 8px}
 #lbModal .wk{margin:0 14px 8px;padding:7px 10px;border-radius:12px;background:#e8f4fb;border:1.5px solid #9ccbe6;font-size:12.5px;line-height:1.45;color:#1f4a66;cursor:pointer}#lbModal .wk b{color:#16384f}#lbModal .wk small{display:block;color:#4a6f86;font-size:11.5px}
 #lbModal li .cw{flex:none;font-size:12px}
-#lbModal .tabs button{flex:1;border:2px solid #3a2a20;background:#fff;border-radius:999px;padding:6px 4px;font-weight:700;cursor:pointer;font-size:13px;color:#3a2a20}
+#lbModal .tabs button{flex:1 1 22%;white-space:nowrap;border:2px solid #3a2a20;background:#fff;border-radius:999px;padding:6px 4px;font-weight:700;cursor:pointer;font-size:13px;color:#3a2a20}
 #lbModal .tabs button[aria-pressed=true]{background:#ffd34d}
 #lbModal ol{list-style:none;margin:0;padding:0 14px;overflow:auto;flex:1}
 #lbModal li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;margin-bottom:5px;background:#fff;border:1.5px solid #ead9b8;font-size:14px}
@@ -320,10 +321,13 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
 #lbModal .pf .gear div{background:#fff;border:1.5px solid #ead9b8;border-radius:12px;padding:6px 4px;text-align:center;font-size:12px}#lbModal .pf .gear svg{width:100%;height:52px;display:block}#lbModal .pf .gear small{display:block;color:#7a6a5a;font-size:11px}
 #lbModal .pf .note{font-size:12px;color:#7a6a5a;margin:8px 0 0}
 @media (max-height:480px){#lbModal .lb{max-height:100%}#lbModal li{padding:4px 10px}#lbModal .pf .grid{grid-template-columns:repeat(8,minmax(0,1fr))}#lbModal .pf .gear svg{height:40px}}`;
-  const TABS = [["fish", "釣魚數", v => v + " 條"], ["earned", "總收入", v => "$" + v.toLocaleString()], ["lv", "等級", v => "Lv" + v], ["look.ord", "接單數", v => v + " 張"]];
+  // 每週歸零的 7 個榜：[欄位, 分頁名稱, 顯示格式, 上榜門檻（次數欄位, 最少）]
+  const TABS = [["look.wk.big", "最大魚", v => v + " 公分"], ["look.wk.leg", "傳說魚", v => v + " 條"], ["look.wk.hit", "收線率", v => v + "%", ["tr", 30]], ["look.wk.dbl", "一網打盡", v => v + " 次"], ["look.wk.sp", "跑釣場", v => v + " 個"], ["look.wk.st", "暴風雨", v => v + " 條"], ["look.wk.ot", "準時率", v => v + "%", ["on", 5]]];
   const val = (v, k) => k.split(".").reduce((o, x) => o && typeof o === "object" ? o[x] : undefined, v);
   // 每週日 22:00（台北）結算：GitHub Actions 把冠軍寫進 board/_weekly
-  const WK = { fish: ["fish", "我最多餘", "稱號"], earned: ["earned", "榮華富貴", "造型"], lv: ["lv", "鯨鯊來襲", "漁船"], "look.ord": ["ord", "單單漢堡", "釣竿"] };
+  const WK = { "look.wk.big": ["big", "鯨鯊來襲", "漁船"], "look.wk.leg": ["leg", "榮華富貴", "造型"], "look.wk.hit": ["hit", "神準釣手", "稱號"], "look.wk.dbl": ["dbl", "我最多餘", "稱號"], "look.wk.sp": ["spot", "七海旅人", "稱號"], "look.wk.st": ["storm", "暴風騎士", "稱號"], "look.wk.ot": ["ot", "單單漢堡", "釣竿"] };
+  const WKDESC = { big: "本週釣到最長的一條魚", leg: "本週釣到的傳說魚數量", hit: "本週拉竿打在綠色區的比例（至少 30 竿）", dbl: "本週一次釣到兩條以上的次數", spot: "本週有漁獲的不同釣場數", storm: "本週在暴風雨天釣到的魚", ot: "預訂訂單在期限內完成的比例（至少 5 張）" };
+  const curWeek = () => { const d = new Date(nextSettle() - 7 * 864e5 + 8 * 36e5); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}` };
   let WDOC = null, wAt = 0;
   async function weekly(claim) {
     try {
@@ -339,7 +343,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
   const nextSettle = (t = Date.now()) => { const d = new Date(t), sun = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - d.getUTCDay(), 14); return sun > t ? sun : sun + 7 * 864e5 };
   const twWhen = t => { const d = new Date(t + 8 * 36e5); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${"日一二三四五六"[d.getUTCDay()]}）` };
   const curWin = () => WDOC && WDOC.win && Date.now() < (+WDOC.until || 0) ? WDOC.win : null;
-  let root = null, tab = "fish";
+  let root = null, tab = "look.wk.big";
   function ui() {
     if (root) return root;
     const s2 = document.createElement("style"); s2.textContent = lcss; document.head.appendChild(s2);
@@ -366,8 +370,10 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     return INFLIGHT[k] = (async () => {
       try {
         const { fs, db } = await boot();
-        const snap = await fs.getDocs(fs.query(fs.collection(db, "board"), fs.orderBy(k, "desc"), fs.limit(50)));
-        const rows = []; snap.forEach(d => rows.push([d.id, d.data()]));
+        const snap = await fs.getDocs(fs.query(fs.collection(db, "board"), fs.orderBy(k, "desc"), fs.limit(100)));
+        const T = TABS.find(t => t[0] === k), th = T && T[3], wk = curWeek(), rows = [];
+        snap.forEach(d => { const v = d.data(), w = v.look && v.look.wk; if (!w || w.w !== wk || !(Number(val(v, k)) > 0)) return; if (th && (w[th[0]] | 0) < th[1]) return; rows.push([d.id, v]) });
+        rows.sort((a, b) => (Number(val(b[1], k)) || 0) - (Number(val(a[1], k)) || 0) || (th ? (b[1].look.wk[th[0]] | 0) - (a[1].look.wk[th[0]] | 0) : 0)); rows.splice(50);
         CACHE[k] = { rows, at: Date.now() }; return CACHE[k];
       } finally { INFLIGHT[k] = null }
     })();
@@ -376,7 +382,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     const r = ui(), ol = r.querySelector("ol"), c = CACHE[k];
     if (!c) { ol.innerHTML = `<div class="msg">讀取中…</div>`; return }
     ol.textContent = "";
-    if (!c.rows.length) { ol.innerHTML = `<div class="msg">還沒有人上榜，快去釣魚吧！</div>`; return }
+    if (!c.rows.length) { ol.innerHTML = `<div class="msg">本週還沒有人上榜，快去搶第一！</div>`; return }
     const fmt = TABS.find(t => t[0] === k)[2], frag = document.createDocumentFragment(), cw = curWin(), wkey = WK[k] && WK[k][0];
     c.rows.forEach(([id, v], j) => {
       const i = j + 1, li = document.createElement("li");
@@ -391,31 +397,29 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     });
     ol.appendChild(frag);
   }
-  const titleOf = (v, id) => { const cw = curWin(); if (id && cw && cw.fish && cw.fish.u === id) return "我最多餘"; const t = v && v.look && typeof v.look === "object" ? clean(v.look.title).slice(0, 16) : ""; return t === "我最多餘" ? "" : t };
+  const WKT = { hit: "神準釣手", dbl: "我最多餘", spot: "七海旅人", storm: "暴風騎士", fish: "我最多餘" }, WKTN = Object.values(WKT);
+  const titleOf = (v, id) => { const t = v && v.look && typeof v.look === "object" ? clean(v.look.title).slice(0, 16) : ""; if (!WKTN.includes(t)) return t; const cw = curWin(); return cw && Object.keys(WKT).some(c => WKT[c] === t && cw[c] && cw[c].u === id) ? t : "" };
   // 排行榜上方：這個榜的週冠軍獎勵與本週冠軍
   function wkBar() {
     const r = ui(), el = r.querySelector(".wk"), w = WK[tab]; if (!el || !w) return;
     const cw = curWin(), c = cw && cw[w[0]];
     el.textContent = "";
-    const b = document.createElement("b"); b.textContent = `🏆 每週日 22:00 結算・第一名得${w[2]}「${w[1]}」`; el.appendChild(b);
-    const sm = document.createElement("small"); sm.textContent = (wAt && wkStale() ? "本週結算中，結果出來會自動發獎・" : c ? `本週冠軍：${clean(c.n) || "漁夫"}・` : "") + `下次結算 ${twWhen(nextSettle())}・點這裡看獎勵`; el.appendChild(sm);
+    const b = document.createElement("b"); b.textContent = `🏆 ${WKDESC[w[0]]}・第一名得${w[2]}「${w[1]}」`; el.appendChild(b);
+    const sm = document.createElement("small"); sm.textContent = (wAt && wkStale() ? "本週結算中，結果出來會自動發獎・" : c ? `本週冠軍：${clean(c.n) || "漁夫"}・` : "") + `每週日 22:00 歸零結算（下次 ${twWhen(nextSettle())}）・點這裡看獎勵`; el.appendChild(sm);
   }
   function rewards() {
     const r = ui(), pf = r.querySelector(".pf"), el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e };
     pf.textContent = ""; pf.appendChild(el("button", "back", "← 回排行榜"));
     pf.appendChild(el("h3", "", "🏆 每週排行榜獎勵"));
-    pf.appendChild(el("p", "note", `每週日晚上 10 點（台北時間）結算一次，四個榜的第一名各得一份獎勵，每種獎勵都只能用一週，到下次結算就收回。下次結算：${twWhen(nextSettle())} 22:00`));
+    pf.appendChild(el("p", "note", `每週日晚上 10 點（台北時間）結算，七個榜都是只算這一週，結算後歸零重來。每個榜的第一名各得一份獎勵，只能用一週，到下次結算就收回。下次結算：${twWhen(nextSettle())} 22:00`));
     let gear = {}; try { gear = window.__seaside?.gear?.({ k: "wk_rich", boat: "wk_whaleshark", rod: "wk_burger" }) || {} } catch (e) {}
     const cw = curWin(), gd = el("div", "gear g4");
-    const box = (lab, it, name, who, svg) => { const d = el("div"); if (svg) { const w = el("div"); w.innerHTML = svg; const s = w.querySelector("svg"); if (s) d.appendChild(s) } else if (it && it.svg) { const w = el("div"); w.innerHTML = it.svg; const s = w.querySelector("svg"); if (s) d.appendChild(s) } d.appendChild(el("small", "", lab)); d.appendChild(el("span", "", name)); d.appendChild(el("small", "", who ? "本週：" + who : "")); gd.appendChild(d) };
-    const tsvg = `<svg viewBox="0 0 100 56"><rect x="6" y="14" width="88" height="28" rx="14" fill="#ffd34d" stroke="#b07a10" stroke-width="3"/><text x="50" y="33" font-size="13" text-anchor="middle" fill="#5a3a00">我最多餘</text></svg>`;
+    const box = (lab, it, name, who, svg) => { const d = el("div"); const w = el("div"); w.innerHTML = svg || (it && it.svg) || ""; const s = w.querySelector("svg"); if (s) d.appendChild(s); d.appendChild(el("small", "", lab)); d.appendChild(el("span", "", name)); d.appendChild(el("small", "", who ? "本週：" + who : "")); gd.appendChild(d) };
+    const tsvg = n => `<svg viewBox="0 0 100 56"><rect x="6" y="14" width="88" height="28" rx="14" fill="#ffd34d" stroke="#b07a10" stroke-width="3"/><text x="50" y="33" font-size="13" text-anchor="middle" fill="#5a3a00">${n}</text></svg>`;
     const wn = c => cw && cw[c] ? clean(cw[c].n) || "漁夫" : "";
-    box("釣魚數第一", null, "稱號「我最多餘」", wn("fish"), tsvg);
-    box("等級第一", gear.boat, "漁船「鯨鯊來襲」", wn("lv"));
-    box("總收入第一", gear.look, "造型「榮華富貴」", wn("earned"));
-    box("接單數第一", gear.rod, "釣竿「單單漢堡」", wn("ord"));
+    TABS.forEach(([k, lab]) => { const [c, n, ty] = WK[k]; box(lab + "第一", ty === "漁船" ? gear.boat : ty === "造型" ? gear.look : ty === "釣竿" ? gear.rod : null, `${ty}「${n}」`, wn(c), ty === "稱號" ? tsvg(n) : "") });
     pf.appendChild(gd);
-    pf.appendChild(el("p", "note", "接單數是完成的預訂訂單張數。"));
+    pf.appendChild(el("p", "note", "收線率要本週至少拉 30 竿、準時率要至少 5 張訂單才會上榜；同分時比次數多的。"));
     r.querySelector("ol").hidden = true; r.querySelector(".tabs").hidden = true; r.querySelector(".wk").hidden = true; pf.hidden = false; pf.scrollTop = 0;
   }
   function findRow(id) { for (const k of Object.keys(CACHE)) { const hit = CACHE[k] && CACHE[k].rows.find(x => x[0] === id); if (hit) return hit[1] } return null }
@@ -433,6 +437,9 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     cell("等級", "Lv" + n(v.lv)); cell("釣魚天數", n(v.day) + " 天"); cell("圖鑑", L.dexAll ? `${n(L.dex)}/${n(L.dexAll)} 種` : "—"); cell("成就", L.dexAll ? n(L.ach) + " 個" : "—");
     cell("總釣魚數", n(v.fish).toLocaleString() + " 條"); cell("總收入", "$" + n(v.earned).toLocaleString()); cell("接單數", L.ord != null ? n(L.ord) + " 張" : "—"); cell("服務客人", L.dexAll ? n(L.served).toLocaleString() + " 位" : "—");
     pf.appendChild(g);
+    const W = L.wk && L.wk.w === curWeek() ? L.wk : null;
+    if (W) { pf.appendChild(el("h3", "", "本週成績")); const g2 = el("div", "grid"); const c2 = (k, x) => { const d = el("div"); d.appendChild(el("small", "", k)); d.appendChild(el("b", "", x)); g2.appendChild(d) };
+      c2("最大魚", n(W.big) + " 公分"); c2("傳說魚", n(W.leg) + " 條"); c2("收線率", W.tr ? n(W.hit) + "%" : "—"); c2("一網打盡", n(W.dbl) + " 次"); c2("跑釣場", n(W.sp) + " 個"); c2("暴風雨", n(W.st) + " 條"); c2("準時率", W.on ? n(W.ot) + "%" : "—"); c2("拉竿", n(W.tr) + " 次"); pf.appendChild(g2) }
     pf.appendChild(el("h3", "", "目前裝備"));
     let gear = {}; try { gear = window.__seaside?.gear?.({ k: String(L.k || ""), boat: String(L.boat || ""), rod: String(L.rod || "") }) || {} } catch (e) {}
     const gd = el("div", "gear");
