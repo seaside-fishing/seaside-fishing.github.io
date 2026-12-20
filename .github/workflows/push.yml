@@ -41,3 +41,12 @@ jobs:
           TEST_NAME: ${{ github.event.inputs.test_name }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: node send.mjs
+      # 備援：週日的排行榜結算排程若被 GitHub 漏跑，這裡補結算（已結算過會自動略過）
+      - name: 補跑排行榜結算
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        working-directory: tools/weekly
+        env:
+          TZ: UTC
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: npm install --no-audit --no-fund && node settle.mjs

@@ -3,7 +3,19 @@ name: 每週排行榜結算
 on:
   schedule:
     - cron: "0 14 * * 0"    # 每週日 22:00 台北時間
-    - cron: "40 15 * * 0"   # 備援：GitHub 排程偶爾會漏跑，已結算過就會自動略過
+    # 備援：GitHub 排程常常晚到或漏跑，多排幾次；已結算過就會自動略過
+    - cron: "12 14 * * 0"
+    - cron: "27 14 * * 0"
+    - cron: "43 14 * * 0"
+    - cron: "8 15 * * 0"
+    - cron: "40 15 * * 0"
+    - cron: "23 16 * * 0"
+    - cron: "11 18 * * 0"
+    - cron: "37 21 * * 0"
+    - cron: "19 1 * * 1"
+  push:
+    branches: [main]
+    paths: [".github/workflows/weekly.yml", "tools/weekly/**"]
   workflow_dispatch:
     inputs:
       dry_run:

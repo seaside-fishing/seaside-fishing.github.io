@@ -133,7 +133,8 @@
   }
 
   // ---------- step 3: load save & start ----------
-  let started = false, lastSave = 0, saveTimer = null, lastBoard = 0, boardTimer = null, nick = "";
+  let started = false, lastSave = 0, saveTimer = null, lastBoard = 0, boardTimer = null, nick = "", nickSure = false;
+  const NK = "seaside_nick_"; // 本機記住暱稱；排行榜資料讀不到時，不會把暱稱蓋回信箱名稱
   const clean = s => String(s || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 12);
   const defaultNick = u => clean((u.displayName || (u.email || "").split("@")[0] || "漁夫" + u.uid.slice(0, 4)));
 
@@ -144,10 +145,13 @@
     let cloud = null, boardDoc = null;
     const [s, b] = await Promise.all([
       fs.getDoc(fs.doc(db, "saves", u.uid)).catch(e => { console.warn(e); return null }),
-      fs.getDoc(fs.doc(db, "board", u.uid)).catch(() => null)]);
+      fs.getDoc(fs.doc(db, "board", u.uid)).catch(e => { console.warn("board read", e); return false })]);
     if (s && s.exists()) cloud = s.data();
     if (b && b.exists()) boardDoc = b.data();
-    nick = clean(boardDoc && boardDoc.name) || defaultNick(u);
+    nickSure = b !== false;
+    nick = clean(boardDoc && boardDoc.name) || clean(ls.get(NK + u.uid)) || defaultNick(u);
+    if (nickSure && boardDoc && clean(boardDoc.name)) ls.set(NK + u.uid, nick);
+    if (!nickSure) setTimeout(() => nickCheck(u.uid), 5000);
     const owner = ls.get(OWNER);
     let local = null; try { local = JSON.parse(ls.get(KEY) || "null") } catch (e) {}
     if (owner !== u.uid) local = null; // 別人的本機進度不沿用
@@ -171,8 +175,20 @@
     lastSave = now;
     try { const raw = ls.get(KEY); if (!raw) return; const { fs, db } = await boot(); const doc = { data: raw, at: fs.serverTimestamp() }; const pf = window.SEASIDE_PUSH?.field?.(); if (pf) doc.push = pf; await fs.setDoc(fs.doc(db, "saves", user.uid), doc); synced = Date.now(); window.__seaside?.renderCloud?.() } catch (e) { console.warn("save push", e) }
   }
+  // 排行榜資料沒讀到時再讀一次，確認雲端暱稱後才允許寫入排行榜
+  async function nickCheck(uid) {
+    if (nickSure || !user || user.uid !== uid) return nickSure;
+    try {
+      const { fs, db } = await boot(); const d = await fs.getDoc(fs.doc(db, "board", uid));
+      const n = d.exists() ? clean(d.data().name) : "";
+      if (n) { nick = n; ls.set(NK + uid, n) }
+      nickSure = true;
+    } catch (e) { console.warn("nick check", e); setTimeout(() => nickCheck(uid), 30000) }
+    return nickSure;
+  }
   async function pushBoard(force) {
     if (!user) return;
+    if (!nickSure && !(await nickCheck(user.uid))) return;
     const now = Date.now();
     if (!force && now - lastBoard < 30000) { if (!boardTimer) boardTimer = setTimeout(() => { boardTimer = null; pushBoard(true) }, 30000 - (now - lastBoard)); return }
     lastBoard = now;
@@ -231,7 +247,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
         if (k === "google") { await auth.linkWithPopup(au.currentUser, new auth.GoogleAuthProvider()); await au.currentUser.reload(); user = au.currentUser; manage(); M("Google 綁定好了", true) }
         else if (k === "email") mg.querySelector("#acEm").classList.add("on");
         else if (k === "emailgo") { const em = mg.querySelector("#acE").value.trim(), pw = mg.querySelector("#acP").value; await auth.linkWithCredential(au.currentUser, auth.EmailAuthProvider.credential(em, pw)); await au.currentUser.reload(); user = au.currentUser; manage(); M("Email 登入設定好了", true) }
-        else if (k === "nick") { const v = clean(mg.querySelector("#acNick").value); if (!v) { M("暱稱不能是空的"); return } nick = v; await pushBoard(true); M("暱稱已更新", true) }
+        else if (k === "nick") { const v = clean(mg.querySelector("#acNick").value); if (!v) { M("暱稱不能是空的"); return } nick = v; nickSure = true; ls.set(NK + user.uid, v); await pushBoard(true); M("暱稱已更新", true) }
         else if (k === "upd") checkUpdate(true);
         else if (k === "out") { await pushSave(true); await auth.signOut(au); ls.del(KEY); location.reload() }
         window.__seaside?.renderCloud?.();
@@ -316,6 +332,10 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     } catch (e) { console.warn("weekly", e) }
     return WDOC;
   }
+  // 結算時間過了但還沒拿到新結果（GitHub 排程常晚到），每 3 分鐘、回到遊戲時再查一次
+  const wkStale = () => !WDOC || (+WDOC.until || 0) < nextSettle();
+  setInterval(() => { if (user && wkStale()) { wAt = 0; weekly(true).then(() => { if (root && !root.hidden) wkBar() }) } }, 180000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && user && wkStale() && Date.now() - wAt > 60000) weekly(true) });
   const nextSettle = (t = Date.now()) => { const d = new Date(t), sun = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - d.getUTCDay(), 14); return sun > t ? sun : sun + 7 * 864e5 };
   const twWhen = t => { const d = new Date(t + 8 * 36e5); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${"日一二三四五六"[d.getUTCDay()]}）` };
   const curWin = () => WDOC && WDOC.win && Date.now() < (+WDOC.until || 0) ? WDOC.win : null;
@@ -378,7 +398,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     const cw = curWin(), c = cw && cw[w[0]];
     el.textContent = "";
     const b = document.createElement("b"); b.textContent = `🏆 每週日 22:00 結算・第一名得${w[2]}「${w[1]}」`; el.appendChild(b);
-    const sm = document.createElement("small"); sm.textContent = (c ? `本週冠軍：${clean(c.n) || "漁夫"}・` : "") + `下次結算 ${twWhen(nextSettle())}・點這裡看獎勵`; el.appendChild(sm);
+    const sm = document.createElement("small"); sm.textContent = (wAt && wkStale() ? "本週結算中，結果出來會自動發獎・" : c ? `本週冠軍：${clean(c.n) || "漁夫"}・` : "") + `下次結算 ${twWhen(nextSettle())}・點這裡看獎勵`; el.appendChild(sm);
   }
   function rewards() {
     const r = ui(), pf = r.querySelector(".pf"), el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e };
