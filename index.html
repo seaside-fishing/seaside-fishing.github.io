@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797782765"</script><script src="firebase-config.js?v=1797782765"></script><script src="account.js?v=1797782765"></script><script src="push.js?v=1797782765"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797782931"</script><script src="firebase-config.js?v=1797782931"></script><script src="account.js?v=1797782931"></script><script src="push.js?v=1797782931"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1323,12 +1323,14 @@ LOOKS.push(...C_LOOKS);BOATS.push(...C_BOATS);DECOR.push(...C_DECOR);
 // v78：只留看技巧、看比例的 6 個榜（不會因為玩比較久、解鎖比較多就贏）
 const WK_TITLE="我最多餘",WKCAT={hit:"完美收線率",run:"連續完美收線",ot:"訂單準時率",sat:"客人滿意率",spd:"上菜速度",sp:"特餐熱賣率"};
 const WKCAT_OLD={fish:"釣魚數",lv:"等級",earned:"總收入",ord:"接單數"};
-const WK_TTL={run:"穩如泰山",ot:"準時達人",sat:"人氣老闆",spd:"快手大廚",sp:"特餐之王",fish:"我最多餘"},WK_TNAMES=[...new Set(Object.values(WK_TTL))];
-const WK_ITEMS={lv:["boat",{k:"wk_whaleshark",n:"鯨鯊來襲",lv:1,wk:"hit",hull:"#3a5a78"}],
- earned:["look",{k:"wk_rich",n:"榮華富貴",lv:1,wk:"earned",skin:"#ffe0a8",shirt:"#e0a818",boat:"#c9391e",hat:"crown",hairc:"#c48a12",sw:["monarch",{"#6b3fa0":"#e0a818","#906fb7":"#f2c850","#553280":"#b07a10"}]}],
- ord:["rod",{k:"wk_burger",n:"單單漢堡",wk:"ord",type:"spin",len:1,c:"#d8902a",hl:"#ffd08a",grip:"#c9391e",reel:"#ffd23f",tip:"burger",d:"訂單準時王專屬・竿尖掛著一顆漢堡"}]};
-LOOKS.push(WK_ITEMS.earned[1]);BOATS.push(WK_ITEMS.lv[1]);
-const WK_REW={hit:WK_ITEMS.lv,lv:WK_ITEMS.lv,earned:WK_ITEMS.earned,ord:WK_ITEMS.ord};
+// 最難的 4 個榜各給一種外觀（漁船／釣竿／造型／店面），其餘給稱號
+const WK_TTL={ot:"準時達人",sp:"特餐之王",fish:"我最多餘"},WK_TNAMES=[...new Set(Object.values(WK_TTL))];
+const WK_ITEMS={lv:["boat",{k:"wk_whaleshark",n:"鯨鯊來襲",lv:1,wk:"run",hull:"#3a5a78"}],
+ earned:["look",{k:"wk_rich",n:"榮華富貴",lv:1,wk:"spd",skin:"#ffe0a8",shirt:"#e0a818",boat:"#c9391e",hat:"crown",hairc:"#c48a12",sw:["monarch",{"#6b3fa0":"#e0a818","#906fb7":"#f2c850","#553280":"#b07a10"}]}],
+ ord:["rod",{k:"wk_burger",n:"單單漢堡",wk:"hit",type:"spin",len:1,c:"#d8902a",hl:"#ffd08a",grip:"#c9391e",reel:"#ffd23f",tip:"burger",d:"收線率冠軍專屬・竿尖掛著一顆漢堡"}]};
+WK_ITEMS.sat=["decor",{k:"wk_chart",n:"七海航海圖",lv:1,wk:"sat",art:"med",bg:"linear-gradient(#efe3c4,#e0cfa4 58%,#2b6f9e 58%,#1f5a82)",ink:"#3a2a10"}];
+LOOKS.push(WK_ITEMS.earned[1]);BOATS.push(WK_ITEMS.lv[1]);DECOR.push(WK_ITEMS.sat[1]);
+const WK_REW={run:WK_ITEMS.lv,hit:WK_ITEMS.ord,spd:WK_ITEMS.earned,sat:WK_ITEMS.sat,lv:WK_ITEMS.lv,earned:WK_ITEMS.earned,ord:WK_ITEMS.ord};
 function wkId(t=Date.now()){const at=wkNext(t)-WKMS,d=new Date(at+8*36e5);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`}
 function WKS(){const w=wkId();if(!S.wk||S.wk.w!==w){if(S.wk&&S.wk.w)S.wkp=S.wk;S.wk={w,hit:0,tr:0,rn:0,run:0,ok:0,on:0,sv:0,ag:0,pt:0,sps:0}}return S.wk}
 const wkPack=x=>{if(!x||!x.w)return null;const r=(a,b)=>b?Math.round(a/b*1000)/10:0,sv=x.sv|0,cn=sv+(x.ag|0);return {w:String(x.w),hit:r(x.hit|0,x.tr|0),tr:x.tr|0,run:x.run|0,ot:r(x.ok|0,x.on|0),on:x.on|0,sat:r(sv,cn),cn,spd:sv?Math.round((x.pt|0)/sv*10)/10:0,sv,sp:r(x.sps|0,sv)}};

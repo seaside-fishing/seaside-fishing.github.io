@@ -325,7 +325,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
   const TABS = [["look.wk.hit", "收線率", v => v + "%", ["tr", 30]], ["look.wk.run", "連續完美", v => v + " 竿"], ["look.wk.ot", "準時率", v => v + "%", ["on", 5]], ["look.wk.sat", "滿意率", v => v + "%", ["cn", 30]], ["look.wk.spd", "上菜速度", v => v + " 分", ["sv", 30]], ["look.wk.sp", "特餐熱賣", v => v + "%", ["sv", 20]]];
   const val = (v, k) => k.split(".").reduce((o, x) => o && typeof o === "object" ? o[x] : undefined, v);
   // 每週日 22:00（台北）結算：GitHub Actions 把冠軍寫進 board/_weekly
-  const WK = { "look.wk.hit": ["hit", "鯨鯊來襲", "漁船"], "look.wk.run": ["run", "穩如泰山", "稱號"], "look.wk.ot": ["ot", "準時達人", "稱號"], "look.wk.sat": ["sat", "人氣老闆", "稱號"], "look.wk.spd": ["spd", "快手大廚", "稱號"], "look.wk.sp": ["sp", "特餐之王", "稱號"] };
+  const WK = { "look.wk.hit": ["hit", "單單漢堡", "釣竿"], "look.wk.run": ["run", "鯨鯊來襲", "漁船"], "look.wk.ot": ["ot", "準時達人", "稱號"], "look.wk.sat": ["sat", "七海航海圖", "店面"], "look.wk.spd": ["spd", "榮華富貴", "造型"], "look.wk.sp": ["sp", "特餐之王", "稱號"] };
   const WKDESC = { hit: "拉竿打在綠色區的比例（至少 30 竿）", run: "本週最多連續幾竿都打在綠色區", ot: "預訂訂單在期限內完成的比例（至少 5 張）", sat: "客人吃完才走、沒有生氣離開的比例（至少 30 位）", spd: "上菜時客人平均還剩多少耐心，滿分 100（至少 30 位）", sp: "上的菜裡有多少是今日特餐（至少 20 位）" };
   const curWeek = () => { const d = new Date(nextSettle() - 7 * 864e5 + 8 * 36e5); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}` };
   let WDOC = null, wAt = 0;
@@ -397,7 +397,7 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     });
     ol.appendChild(frag);
   }
-  const WKT = { run: "穩如泰山", ot: "準時達人", sat: "人氣老闆", spd: "快手大廚", sp: "特餐之王", fish: "我最多餘" }, WKTN = Object.values(WKT);
+  const WKT = { ot: "準時達人", sp: "特餐之王", fish: "我最多餘" }, WKTN = Object.values(WKT);
   const titleOf = (v, id) => { const t = v && v.look && typeof v.look === "object" ? clean(v.look.title).slice(0, 16) : ""; if (!WKTN.includes(t)) return t; const cw = curWin(); return cw && Object.keys(WKT).some(c => WKT[c] === t && cw[c] && cw[c].u === id) ? t : "" };
   // 排行榜上方：這個榜的週冠軍獎勵與本週冠軍
   function wkBar() {
@@ -412,14 +412,14 @@ ${row("oidc.line", "LINE", '<button disabled>準備中</button>')}
     pf.textContent = ""; pf.appendChild(el("button", "back", "← 回排行榜"));
     pf.appendChild(el("h3", "", "🏆 每週排行榜獎勵"));
     pf.appendChild(el("p", "note", `每週日晚上 10 點（台北時間）結算，六個榜都只看比例和技巧、只算這一週，結算後歸零重來。每個榜的第一名各得一份獎勵，只能用一週，到下次結算就收回。下次結算：${twWhen(nextSettle())} 22:00`));
-    let gear = {}; try { gear = window.__seaside?.gear?.({ boat: "wk_whaleshark" }) || {} } catch (e) {}
+    let gear = {}; try { gear = window.__seaside?.gear?.({ k: "wk_rich", boat: "wk_whaleshark", rod: "wk_burger", decor: "wk_chart" }) || {} } catch (e) {}
     const cw = curWin(), gd = el("div", "gear g4");
     const box = (lab, it, name, who, svg) => { const d = el("div"); const w = el("div"); w.innerHTML = svg || (it && it.svg) || ""; const s = w.querySelector("svg"); if (s) d.appendChild(s); d.appendChild(el("small", "", lab)); d.appendChild(el("span", "", name)); d.appendChild(el("small", "", who ? "本週：" + who : "")); gd.appendChild(d) };
     const tsvg = n => `<svg viewBox="0 0 100 56"><rect x="6" y="14" width="88" height="28" rx="14" fill="#ffd34d" stroke="#b07a10" stroke-width="3"/><text x="50" y="33" font-size="13" text-anchor="middle" fill="#5a3a00">${n}</text></svg>`;
     const wn = c => cw && cw[c] ? clean(cw[c].n) || "漁夫" : "";
-    TABS.forEach(([k, lab]) => { const [c, n, ty] = WK[k]; box(lab + "第一", ty === "漁船" ? gear.boat : null, `${ty}「${n}」`, wn(c), ty === "稱號" ? tsvg(n) : "") });
+    TABS.forEach(([k, lab]) => { const [c, n, ty] = WK[k]; box(lab + "第一", ty === "漁船" ? gear.boat : ty === "釣竿" ? gear.rod : ty === "造型" ? gear.look : ty === "店面" ? gear.decor : null, `${ty}「${n}」`, wn(c), ty === "稱號" ? tsvg(n) : "") });
     pf.appendChild(gd);
-    pf.appendChild(el("p", "note", "比例的榜要達到最低次數才會上榜（括號裡寫的）；同分時比次數多的。收線率第一名得漁船，其他榜第一名得稱號。"));
+    pf.appendChild(el("p", "note", "比例的榜要達到最低次數才會上榜（括號裡寫的）；同分時比次數多的。最難的四個榜（連續完美、收線率、上菜速度、滿意率）第一名各得一種外觀，其他榜得稱號。"));
     r.querySelector("ol").hidden = true; r.querySelector(".tabs").hidden = true; r.querySelector(".wk").hidden = true; pf.hidden = false; pf.scrollTop = 0;
   }
   function findRow(id) { for (const k of Object.keys(CACHE)) { const hit = CACHE[k] && CACHE[k].rows.find(x => x[0] === id); if (hit) return hit[1] } return null }
