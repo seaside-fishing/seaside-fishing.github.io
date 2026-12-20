@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797774221"</script><script src="firebase-config.js?v=1797774221"></script><script src="account.js?v=1797774221"></script><script src="push.js?v=1797774221"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797774345"</script><script src="firebase-config.js?v=1797774345"></script><script src="account.js?v=1797774345"></script><script src="push.js?v=1797774345"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2315,6 +2315,15 @@ function fitWall(){const fl=$("dfloor");if(fl)fl.classList.remove("fold");[["dwa
   if(!h)return;const v2=w*vh/h;sv.setAttribute("viewBox",`${(400-v2/2).toFixed(1)} 0 ${v2.toFixed(1)} ${vh}`);sv.setAttribute("preserveAspectRatio","xMidYMid meet")});if(fl&&fl.offsetParent){const dn=fl.parentElement;if(dn.scrollHeight>dn.clientHeight+1)fl.classList.add("fold")}}
 addEventListener("resize",()=>fitWall());
 document.addEventListener("click",e=>{if(e.target.closest("#earlyClose")&&O.open){O.t=0;O.so=0}});
+/* v75：預訂訂單左側的訂購人頭像，會依進度換表情，點一下會跟你說話 */
+function ordSeed(o){let x=Math.floor((o.id*1e4)%2147483647)||7;return()=>{x=(x*48271)%2147483647;return x/2147483647}}
+function ordGuest(o){const r=ordSeed(o),P=a=>a[Math.floor(r()*a.length)],h=S.inv[o.k]||0,ok=h>=o.n,m=10,pat=ok?m:o.days>1?m*.55:m*.2;
+ return {pat,max:m,face:P(FACE),hair:/伯|阿嬤|總幹事|主委/.test(o.who)?"#c9c2b8":P(HAIR),shirt:P(SHIRT),cap:P(SHIRT),hs:Math.floor(r()*4),type:""}}
+const ORDL={ok:["魚到了嗎？太好了！","謝謝你，就等這個！","我就知道找你沒錯！"],wait:["要 {n} 條{f}喔，拜託了！","{f}有新鮮的嗎？","不急，{d} 天內給我就好～"],late:["只剩最後一天了，拜託！","今天能交貨嗎？好急！"]};
+function ordLine(o,ok,h,i){const f=FM[o.k],L=ok?ORDL.ok:o.days<=1?ORDL.late:ORDL.wait,t=L[(i??Math.floor(o.id))%L.length];return t.replace("{n}",o.n).replace("{f}",f.n).replace("{d}",o.days)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-oav]");if(!b)return;const o=(S.orders||[]).find(x=>String(x.id)===b.dataset.oav);if(!o)return;
+ b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop");o._t=(o._t||0)+1;const h=S.inv[o.k]||0,bb=document.querySelector(`[data-ob="${CSS.escape(b.dataset.oav)}"]`);
+ if(bb){bb.textContent=ordLine(o,h>=o.n,h,Math.floor(o.id)+o._t);bb.classList.remove("say");void bb.offsetWidth;bb.classList.add("say")}try{sfx("bell")}catch(e){}});
 function seatMin(){const s=$("seats");if(!s.offsetParent)return;if(O.open){s.style.minHeight="";return}const cols=getComputedStyle(s).gridTemplateColumns.split(" ").filter(Boolean).length||1,rows=Math.ceil(O.seats.length/cols),rh=innerHeight<780?94:100;s.style.minHeight=rows*rh+(rows-1)*6+12+"px"}
 addEventListener("resize",()=>seatMin());
 function renderSeats(){
@@ -2426,7 +2435,7 @@ function renderStore(){
  $("menuN").textContent=`已解鎖 ${kn.length} / ${DISH.length} 道`;
  $("menu").innerHTML=DISH.filter(d=>d.rep&&S.rep<d.rep).map(d=>`<div style="opacity:.6"><span class="md" style="font-size:12px">🔒</span><div><b>${d.n}</b><small>評價 ${d.rep} 星解鎖</small></div><b class="num">$${d.p}</b></div>`).join("")+kn.map(d=>{const s=stars(d);return `<div><span class="md" style="font-size:12px">${s?"★"+s:"–"}</span><div><b>${d.n}</b><small>${Object.entries(d.need).map(([k,n])=>FM[k].n+"×"+n).join("、")}・做過 ${S.mast[d.n]||0} 次${s<4?`，${MST[s+1]} 次升星`:"，滿星"}</small></div><b class="num">$${base(d)}</b></div>`}).join("")||`<p class="note">還沒有料理，先去釣魚。</p>`;
  fillOrders();renderGacha();
- $("ords").innerHTML=S.orders.map(o=>{const f=FM[o.k],h=S.inv[o.k]||0,ok=h>=o.n;return `<div class="${ok?"ready":""}">${art(o.k,44)}<div><b>${o.who}：${f.n} ×${o.n}</b><small class="oloc">📍 ${(LOC.find(l=>l.k===f.loc)||{n:"？"}).n}${f.loc==="season"?"（季節魚）":""}・庫存 ${h}/${o.n}・剩 ${o.days} 天</small><small>報酬 $${o.r}・經驗 ${o.xp}・🐚2</small></div><button class="sb ${ok?"ok":""}" data-ord="${o.id}" ${ok?"":"disabled"}>${ok?"交貨":"不夠"}</button></div>`}).join("");
+ $("ords").innerHTML=S.orders.map(o=>{const f=FM[o.k],h=S.inv[o.k]||0,ok=h>=o.n,gc=ordGuest(o);return `<div class="${ok?"ready":""} ordw"><button class="oav" data-oav="${o.id}" aria-label="${o.who}">${avatar(gc)}</button><div><p class="obub" data-ob="${o.id}">${ordLine(o,ok,h)}</p><b>${art(o.k,26)}${o.who}：${f.n} ×${o.n}</b><small class="oloc">📍 ${(LOC.find(l=>l.k===f.loc)||{n:"？"}).n}${f.loc==="season"?"（季節魚）":""}・庫存 ${h}/${o.n}・剩 ${o.days} 天</small><small>報酬 $${o.r}・經驗 ${o.xp}・🐚2</small></div><button class="sb ${ok?"ok":""}" data-ord="${o.id}" ${ok?"":"disabled"}>${ok?"交貨":"不夠"}</button></div>`}).join("");
  {const E=ev(),N=E?null:nextEv(),od=(S.orders||[]).filter(canDeliver).length,sf=seasonFish().filter(f=>!S.st.caught[f.k]).length;
  const ss=curSeason(),sfl=seasonFish(),ic={
   winter:`<g stroke="#4fa8d6" stroke-width="2.4" stroke-linecap="round"><path d="M10 2 v16 M3 6 l14 8 M17 6 l-14 8"/></g>`,
@@ -3055,6 +3064,19 @@ if(window.SEASIDE_GATE)window.SEASIDE_START=()=>init(null);else window.claude?.h
 @keyframes ganspin{0%{opacity:0;transform:rotate(0)}15%{opacity:1}100%{opacity:.85;transform:rotate(90deg)}}
 @keyframes gantxt{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.gan *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* v75 預訂訂單頭像 */
+#ords .ordw{display:grid!important;grid-template-columns:54px minmax(0,1fr) auto!important;align-items:center;gap:10px}
+#ords .oav{width:54px;height:54px;border:2.5px solid var(--edge,#3a2a20);border-radius:50%;background:#e9f6fb;padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center}
+#ords .oav{align-items:end;justify-items:center}#ords .oav svg{width:64px!important;height:48px!important;margin:0!important;display:block;align-self:end}
+#ords .ordw.ready .oav{background:#dff5e3;border-color:#2f9e6e}
+#ords .oav.hop{animation:ohop .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes ohop{0%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-6deg)}100%{transform:none}}
+#ords .obub{position:relative;display:inline-block;margin:0 0 4px;background:#fff;border:2px solid #ead9b8;border-radius:10px;padding:3px 9px;font-size:13px;color:#3a2a20;max-width:100%}
+#ords .obub::before{content:"";position:absolute;left:-7px;top:9px;border:6px solid transparent;border-right-color:#ead9b8;border-left:0}
+#ords .obub.say{animation:osay .35s ease-out}
+@keyframes osay{0%{transform:scale(.85);opacity:.3}100%{transform:none;opacity:1}}
+#ords .ordw b{display:flex;align-items:center;gap:4px}#ords .ordw b svg{width:26px;height:auto;flex:none}
 </style>
 <script>
 (()=>{const mq=matchMedia("(orientation:portrait) and (max-width:700px)"),h=document.getElementById("rotHint");
