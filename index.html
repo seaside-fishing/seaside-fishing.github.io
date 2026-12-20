@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797776800"</script><script src="firebase-config.js?v=1797776800"></script><script src="account.js?v=1797776800"></script><script src="push.js?v=1797776800"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797782765"</script><script src="firebase-config.js?v=1797782765"></script><script src="account.js?v=1797782765"></script><script src="push.js?v=1797782765"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1320,23 +1320,22 @@ Object.entries(EVSET).forEach(([ev,[A,B,C,N,lb,art,rt,sym]])=>{const set=[],old=
 LOOKS.push(...C_LOOKS);BOATS.push(...C_BOATS);DECOR.push(...C_DECOR);
 // 每週排行榜冠軍獎勵（每週日晚上 10 點結算，第一名獲得；全部只能用一週，到下次結算收回）
 // v77：改成每週歸零的 7 個榜（看技巧與玩法，不再看累計總量）
-const WK_TITLE="我最多餘",WKCAT={big:"最大的魚",leg:"傳說魚",hit:"完美收線率",dbl:"一網打盡",spot:"跑遍釣場",storm:"暴風雨出海",ot:"訂單準時率"};
+// v78：只留看技巧、看比例的 6 個榜（不會因為玩比較久、解鎖比較多就贏）
+const WK_TITLE="我最多餘",WKCAT={hit:"完美收線率",run:"連續完美收線",ot:"訂單準時率",sat:"客人滿意率",spd:"上菜速度",sp:"特餐熱賣率"};
 const WKCAT_OLD={fish:"釣魚數",lv:"等級",earned:"總收入",ord:"接單數"};
-const WK_TTL={hit:"神準釣手",dbl:"我最多餘",fish:"我最多餘"},WK_TNAMES=[...new Set(Object.values(WK_TTL))];
-const WK_ITEMS={lv:["boat",{k:"wk_whaleshark",n:"鯨鯊來襲",lv:1,wk:"big",hull:"#3a5a78"}],
- earned:["look",{k:"wk_rich",n:"榮華富貴",lv:1,wk:"leg",skin:"#ffe0a8",shirt:"#e0a818",boat:"#c9391e",hat:"crown",hairc:"#c48a12",sw:["monarch",{"#6b3fa0":"#e0a818","#906fb7":"#f2c850","#553280":"#b07a10"}]}],
- ord:["rod",{k:"wk_burger",n:"單單漢堡",wk:"ot",type:"spin",len:1,c:"#d8902a",hl:"#ffd08a",grip:"#c9391e",reel:"#ffd23f",tip:"burger",d:"訂單準時王專屬・竿尖掛著一顆漢堡"}]};
-WK_ITEMS.storm=["boat",{k:"wk_thunder",n:"破浪雷霆號",lv:1,wk:"storm",hull:"#2a3a52",gen:{sail:"#5d6f88",flag:"#ffd23f",sym:"burst"}}];
-WK_ITEMS.spot=["decor",{k:"wk_chart",n:"七海航海圖",lv:1,wk:"spot",art:"med",bg:"linear-gradient(#efe3c4,#e0cfa4 58%,#2b6f9e 58%,#1f5a82)",ink:"#3a2a10"}];
-LOOKS.push(WK_ITEMS.earned[1]);BOATS.push(WK_ITEMS.lv[1],WK_ITEMS.storm[1]);DECOR.push(WK_ITEMS.spot[1]);
-const WK_REW={storm:WK_ITEMS.storm,spot:WK_ITEMS.spot,big:WK_ITEMS.lv,leg:WK_ITEMS.earned,ot:WK_ITEMS.ord,lv:WK_ITEMS.lv,earned:WK_ITEMS.earned,ord:WK_ITEMS.ord};
+const WK_TTL={run:"穩如泰山",ot:"準時達人",sat:"人氣老闆",spd:"快手大廚",sp:"特餐之王",fish:"我最多餘"},WK_TNAMES=[...new Set(Object.values(WK_TTL))];
+const WK_ITEMS={lv:["boat",{k:"wk_whaleshark",n:"鯨鯊來襲",lv:1,wk:"hit",hull:"#3a5a78"}],
+ earned:["look",{k:"wk_rich",n:"榮華富貴",lv:1,wk:"earned",skin:"#ffe0a8",shirt:"#e0a818",boat:"#c9391e",hat:"crown",hairc:"#c48a12",sw:["monarch",{"#6b3fa0":"#e0a818","#906fb7":"#f2c850","#553280":"#b07a10"}]}],
+ ord:["rod",{k:"wk_burger",n:"單單漢堡",wk:"ord",type:"spin",len:1,c:"#d8902a",hl:"#ffd08a",grip:"#c9391e",reel:"#ffd23f",tip:"burger",d:"訂單準時王專屬・竿尖掛著一顆漢堡"}]};
+LOOKS.push(WK_ITEMS.earned[1]);BOATS.push(WK_ITEMS.lv[1]);
+const WK_REW={hit:WK_ITEMS.lv,lv:WK_ITEMS.lv,earned:WK_ITEMS.earned,ord:WK_ITEMS.ord};
 function wkId(t=Date.now()){const at=wkNext(t)-WKMS,d=new Date(at+8*36e5);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`}
-function WKS(){const w=wkId();if(!S.wk||S.wk.w!==w){if(S.wk&&S.wk.w)S.wkp=S.wk;S.wk={w,big:0,leg:0,hit:0,tr:0,dbl:0,sp:[],st:0,ok:0,on:0}}return S.wk}
-const wkPack=x=>x&&x.w?{w:String(x.w),big:x.big|0,leg:x.leg|0,hit:x.tr?Math.round(x.hit/x.tr*1000)/10:0,tr:x.tr|0,dbl:x.dbl|0,sp:(x.sp||[]).length,st:x.st|0,ot:x.on?Math.round(x.ok/x.on*1000)/10:0,on:x.on|0}:null;
+function WKS(){const w=wkId();if(!S.wk||S.wk.w!==w){if(S.wk&&S.wk.w)S.wkp=S.wk;S.wk={w,hit:0,tr:0,rn:0,run:0,ok:0,on:0,sv:0,ag:0,pt:0,sps:0}}return S.wk}
+const wkPack=x=>{if(!x||!x.w)return null;const r=(a,b)=>b?Math.round(a/b*1000)/10:0,sv=x.sv|0,cn=sv+(x.ag|0);return {w:String(x.w),hit:r(x.hit|0,x.tr|0),tr:x.tr|0,run:x.run|0,ot:r(x.ok|0,x.on|0),on:x.on|0,sat:r(sv,cn),cn,spd:sv?Math.round((x.pt|0)/sv*10)/10:0,sv,sp:r(x.sps|0,sv)}};
 const OWNL=()=>S.owned||(S.owned=[]),owns=(ty,k)=>OWNL().includes(ty+":"+k);
 const srcOK=(ty,o,base)=>o.wk?wkHas(ty,o.k):(o.ev||o.price)?(owns(ty,o.k)||gOwn(o.k)):o.gacha?gOwn(o.k):base();
 const boatOK=b=>srcOK("boat",b,()=>level().n>=b.lv),decorOK=d=>srcOK("decor",d,()=>level().n>=d.lv),titleOK=t=>owns("title",t.k);
-const SRANK=o=>o.wk?2.2:o.ev?(ev()&&ev().k===o.ev?2.5:3):o.gacha?2:o.price?1:0,bySrc=a=>a.map((o,i)=>[o,i]).sort((x,y)=>SRANK(x[0])-SRANK(y[0])||(x[0].price||0)-(y[0].price||0)||x[1]-y[1]).map(x=>x[0]);
+const SRANK=o=>o.wk?2.2:o.ev?(ev()&&ev().k===o.ev?2.5:3):o.gacha?2:o.price?1:0,bySrc=a=>a.filter(o=>!o.wk||WKCAT[o.wk]||Object.values(S.wkr||{}).some(x=>x&&x.k===o.k&&Date.now()<x.until)).map((o,i)=>[o,i]).sort((x,y)=>SRANK(x[0])-SRANK(y[0])||(x[0].price||0)-(y[0].price||0)||x[1]-y[1]).map(x=>x[0]);
 const evItem=k=>E_ITEMS.find(x=>x[0]===k),evItemOf=(ty,k)=>E_ITEMS.find(x=>x[1]===ty&&x[2].k===k);
 const FACE=["#f3c7a1","#e0a982","#c68b62","#f6d5b8","#a8754f"],HAIR=["#3b2a20","#8a4a2a","#1d2630","#e0b04a","#6b4c9a","#c9c2b8"],SHIRT=["#ff8a5c","#4f86c6","#37b26c","#e86f8a","#f2c14e","#7a6ad8","#2fb5b0"];
 
@@ -2177,7 +2176,7 @@ function act(){
  }else if(FS.ph==="wait"){clearTimeout(FS.to);rodReel(false);done("拉太早了，魚被嚇跑。");sfx("miss")}
  else if(FS.ph==="bite"){
   cancelAnimationFrame(FS.raf);clearTimeout(FS.to);
-  const hit=FS.p>=FS.z0&&FS.p<=FS.z0+FS.zw,saved=!hit&&Math.random()<.04*L("grip");if(!TSAVE){const w=WKS();w.tr++;if(hit)w.hit++}
+  const hit=FS.p>=FS.z0&&FS.p<=FS.z0+FS.zw,saved=!hit&&Math.random()<.04*L("grip");if(!TSAVE){const w=WKS();w.tr++;if(hit){w.hit++;w.rn=(w.rn|0)+1;w.run=Math.max(w.run|0,w.rn)}else w.rn=0}
   if(hit||saved){rodReel(true,FS.fish);caught(FS.fish);if(saved)toast("拉力夠強，硬是拉上來了！")}else{rodReel(false);done("差一點！魚掙脫跑掉了。");sfx("miss")}
  }
 }
@@ -2193,7 +2192,6 @@ function caught(f){
  S.inv[k]=(S.inv[k]||0)+n;S.st.caught[k]=(S.st.caught[k]||0)+n;S.today.fish+=n;evCount(n);if(rec)S.st.big[k]=size;
  if(n>1)S.st.doubles=(S.st.doubles||0)+1;if(f.t===3){S.st.legend=(S.st.legend||0)+n;if(S.wx==="storm")S.st.stormLegend=(S.st.stormLegend||0)+1}
  S.st.maxLen=Math.max(S.st.maxLen||0,size);
- if(!TSAVE){const w=WKS();w.big=Math.max(w.big,size);if(f.t===3)w.leg+=n;if(n>1)w.dbl++;if(S.wx==="storm")w.st+=n;if(S.loc&&!w.sp.includes(S.loc))w.sp.push(S.loc)}
  const xpg=Math.round(TXP[f.t]*n*wx().xp*(EV().xp||1));gainXP(xpg,1);const sd=TSAVE?{n:0}:shellDrop(f);save();renderAll();sfx("catch");if(sd.box)setTimeout(()=>toast(`撈到漂流寶箱！貝殼 +${sd.box}`),900);
  if(first)toast(`圖鑑新增：${f.n}`);else if(n>1)toast(`漁網發威！一次兩條${f.n}`);
  const c=$("catch");
@@ -2369,6 +2367,7 @@ function serve(i,byStaff){
  leftOf(c).forEach(([k,n])=>S.inv[k]-=n);
  const fast=c.pat/c.max>.5,g=Math.round(price(c.d)*payMul(c)*(fast?1.15+.03*L("chef"):1))+(c.type==="regular"?10:0)-(c.paid||0);
  S.coins+=g;O.earned+=g;O.served++;O.seats[i]=null;O.cd[i]=gap();
+ if(!TSAVE){const w=WKS();w.sv=(w.sv|0)+1;w.pt=(w.pt|0)+Math.round(100*Math.max(0,c.pat)/c.max);if(O.sp&&c.d.n===O.sp)w.sps=(w.sps|0)+1}
  S.st.served++;S.st.earned+=g;S.today.served++;S.today.rev+=g;if(c.vip)S.st.vip=(S.st.vip||0)+1;
  S.rep=Math.min(5,S.rep+(fast?.04:.015)+(c.vip?.03:0)+(c.type==="critic"?(fast?.15:.05):0));
  const s0=stars(c.d);S.mast[c.d.n]=(S.mast[c.d.n]||0)+1;const s1=stars(c.d);
@@ -2404,8 +2403,8 @@ function openShop(force){if(S.seg.shop!=="main"){S.seg.shop="main";seg("segShop"
   if(L("staff")&&O.t>0){O.sg=(O.sg??staffGap(L("staff")))-.1;if(O.sg<=0){const cand=O.seats.map((c,i)=>[c,i]).filter(([c])=>c&&canFin(c)).sort((a,b)=>a[0].pat/a[0].max-b[0].pat/b[0].max)[0];if(cand){serve(cand[1],1);O.sg=staffGap(L("staff"))}else O.sg=.5}}
   O.seats.forEach((c,i)=>{
    if(c){if((c.pat-=.1)<=0){O.seats[i]=null;O.cd[i]=gap();
-     if(c.paid){S.today.angry++;S.rep=Math.max(1,S.rep-.03);$("dinerMsg").textContent="客人只吃到一部分，先走了";sfx("angry")}
-     else if(canMake(c.d)){S.today.angry++;S.rep=Math.max(1,S.rep-(c.type==="critic"?.3:.08));$("dinerMsg").textContent=c.type==="critic"?"評論家等太久，寫了負評……":"有客人等太久，生氣走掉了";sfx("angry")}
+     if(c.paid){S.today.angry++;if(!TSAVE){const w=WKS();w.ag=(w.ag|0)+1}S.rep=Math.max(1,S.rep-.03);$("dinerMsg").textContent="客人只吃到一部分，先走了";sfx("angry")}
+     else if(canMake(c.d)){S.today.angry++;if(!TSAVE){const w=WKS();w.ag=(w.ag|0)+1}S.rep=Math.max(1,S.rep-(c.type==="critic"?.3:.08));$("dinerMsg").textContent=c.type==="critic"?"評論家等太久，寫了負評……":"有客人等太久，生氣走掉了";sfx("angry")}
      else $("dinerMsg").textContent=`「${c.d.n}」今天做不出來，客人改天再來`}}
    else if(O.t>4&&!sold&&(O.cd[i]-=.1)<=0)O.seats[i]=newCustomer();
   });

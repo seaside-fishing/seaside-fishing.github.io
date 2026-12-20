@@ -1,14 +1,13 @@
 // 漁港海產店・每週排行榜結算
-// GitHub Actions 每週日 22:00（台北時間）跑：從 board 找出 7 個「本週」榜的第一名，寫進 board/_weekly。
+// GitHub Actions 每週日 22:00（台北時間）跑：從 board 找出 6 個「本週」榜的第一名，寫進 board/_weekly。
 // 玩家端把本週成績存在 board/{uid}.look.wk（上一週在 look.pw），每週日 22:00 歸零。
 // 遊戲打開時讀 board/_weekly，第一名的玩家自己領獎（都只能用一週）：
-//   最大的魚 → 漁船「鯨鯊來襲」、傳說魚 → 造型「榮華富貴」、訂單準時率 → 釣竿「單單漢堡」
-//   暴風雨出海 → 漁船「破浪雷霆號」、跑遍釣場 → 店面「七海航海圖」、完美收線率 → 稱號「神準釣手」、一網打盡 → 稱號「我最多餘」
+//   完美收線率 → 漁船「鯨鯊來襲」；連續完美收線、訂單準時率、客人滿意率、上菜速度、特餐熱賣率 → 各一個稱號
 // 需要 GitHub secret：FIREBASE_SERVICE_ACCOUNT（和推播通知共用）。
 process.env.TZ = "UTC";
 const WEEK = 7 * 864e5;
 // [榜, 欄位, 上榜門檻欄位, 最少]；同分時比門檻欄位（次數）多的
-export const CATS = [["big", "big"], ["leg", "leg"], ["hit", "hit", "tr", 30], ["dbl", "dbl"], ["spot", "sp"], ["storm", "st"], ["ot", "ot", "on", 5]];
+export const CATS = [["hit", "hit", "tr", 30], ["run", "run", "tr", 1], ["ot", "ot", "on", 5], ["sat", "sat", "cn", 30], ["spd", "spd", "sv", 30], ["sp", "sp", "sv", 20]];
 export const weekOf = at => { const tw = new Date(at + 8 * 36e5); return `${tw.getUTCFullYear()}-${String(tw.getUTCMonth() + 1).padStart(2, "0")}-${String(tw.getUTCDate()).padStart(2, "0")}` };
 
 // 最近一次「週日 22:00 台北」（= 週日 14:00 UTC），回傳 {id: "2026-12-20", at, until}
