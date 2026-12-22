@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797920785"</script><script src="firebase-config.js?v=1797920785"></script><script src="account.js?v=1797920785"></script><script src="push.js?v=1797920785"></script></head><body>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1f3b4d"><meta name="description" content="漁港海產店：出海釣魚、經營海產店的像素風休閒遊戲"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E"><style>html,body{margin:0}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="漁港海產店"><script>window.SEASIDE_BUILD="1797932319"</script><script src="firebase-config.js?v=1797932319"></script><script src="account.js?v=1797932319"></script><script src="push.js?v=1797932319"></script></head><body>
 <title>漁港海產店</title>
 <meta name="claude:search" content="一款慢步調的海邊經營遊戲：每天用有限體力出海釣魚，傍晚開海產店把魚做成料理賣給客人，打烊後結算營收、付店租、累積店鋪評價。七個釣點、75 種魚類圖鑑、天氣、魚餌、料理熟練度、水族箱、設備升級、目標與成就、漁夫造型、漁船外觀、店面裝潢和背景音樂都會隨等級慢慢解鎖，還有手把手的互動式新手教學。底部分頁導覽，明亮的海邊插畫風格，類似釣魚加餐廳經營的養成遊戲。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3172,6 +3172,17 @@ button,a,.look,.seat,.chip{touch-action:manipulation}
 #v-shop .diner.serving #seats.c4 .seat .bubble small{flex:1 1 0;min-width:0;overflow:hidden}
 #v-shop .diner.serving #seats.c4 .seat .serve{min-height:28px!important;font-size:13px!important}
 #v-shop .diner.serving #seats.c4 .seat:not(.empty){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"bub" "pat" "btn"!important}#v-shop .diner.serving #seats.c4 .seat>svg{display:none!important}
+
+/* v81：翻頁清單被別的樣式蓋過時，隱藏的那頁仍要藏起來（訂單第 2 頁原本還是顯示第 1 頁）；訂單卡片縮小不再亂換行 */
+#ords>.pgh,#menu>.pgh,#inv>.pgh,#ups>.pgh,#goals>.pgh,#achs>.pgh,#dex>.pgh,#looks>.pgh,#boats>.pgh,#decors>.pgh,#rods>.pgh,#titles>.pgh,#tracks>.pgh{display:none!important}
+#ords .ordw{grid-template-columns:44px minmax(0,1fr) auto!important;gap:8px!important;padding:8px 10px!important}
+#ords .ordw .oav{width:44px!important;height:44px!important}
+#ords .ordw .oav svg{width:40px!important;height:40px!important}
+#ords .ordw b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;display:block!important}
+#ords .ordw b svg{display:inline-block;vertical-align:middle;margin-right:3px;width:22px!important}
+#ords .ordw small{font-size:12px;line-height:1.4}
+#ords .ordw .obub{font-size:12px;padding:3px 9px;margin-bottom:3px}
+#ords .ordw>.sb{min-width:54px;padding:0 10px}
 </style>
 <script>
 (()=>{const mq=matchMedia("(orientation:portrait) and (max-width:700px)"),h=document.getElementById("rotHint");
